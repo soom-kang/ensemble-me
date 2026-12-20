@@ -1,0 +1,117 @@
+{
+  "skills": {
+    "beat-sync-editing": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "95879c7495282bb80eadfa27c93f465e0c706f086f118d9a86de5044b8435068",
+      "skillPath": "skills/beat-sync-editing/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "ffmpeg": {
+      "commit": "2e003e65fa99a0f329478a2c1cdcf26bc481933a",
+      "computedHash": "ff8e85c81bac9a0bc655b94893f06e60e34c42f3faa98ee60e2cdd51a0215013",
+      "skillPath": ".agents/skills/ffmpeg/SKILL.md",
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github"
+    },
+    "ffmpeg-skill": {
+      "commit": "69925be3fd4041630b760909738442b5b3cdc516",
+      "computedHash": "cab07c40773ade916bd9814f4d256b7e49698801be187cdf283ae8b67662617d",
+      "skillPath": "SKILL.md",
+      "source": "kajisho5/ffmpeg-skill",
+      "sourceType": "github"
+    },
+    "media-use": {
+      "commit": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+      "computedHash": "a04f23ccee0ae06d2dc06c9895e2d2f181feee3ffda024869d56908d326a3ddb",
+      "skillPath": "skills/media-use/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "music-to-video": {
+      "commit": "2e003e65fa99a0f329478a2c1cdcf26bc481933a",
+      "computedHash": "a92845f3a51a11d3792f8c08780c02411bc035bcd34d597db37951a078fa2af1",
+      "skillPath": ".agents/skills/music-to-video/SKILL.md",
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github"
+    },
+    "object-separation": {
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "computedHash": "8e0ceb86b61c1d416d4ef2619dc6ef33de862bb641d2cd43d3d23b30fa56602f",
+      "skillPath": "skills/object-separation/SKILL.md",
+      "source": "Barty-Bart/motion-graphics",
+      "sourceType": "github"
+    },
+    "openchatcut": {
+      "commit": "43f4e08c3155e14fc0b01545cf6aa1890edab5a5",
+      "computedHash": "82e01ff2cf05fbcccbb0697cd4d650bfdcdcef16034e245b51d0e18e20f2a760",
+      "skillPath": "skills/openchatcut/SKILL.md",
+      "source": "0xsline/OpenChatCut",
+      "sourceType": "github"
+    },
+    "remotion-best-practices": {
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "computedHash": "c19ef36c4ed94874ad98d846e01c9a16a996601e73f37ac473fd0e2e0f293b01",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-captions": {
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "computedHash": "d7d5b98b7f31c10030fe8e4056bfd149632e61b126cf7f34f714a5d2add6ad51",
+      "skillPath": "skills/remotion-captions/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-markup": {
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "computedHash": "20d7d176332a97bc9725db12ee05d864cefb2e002638e6a5287138f7bea243bd",
+      "skillPath": "skills/remotion-markup/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "taste-distillation": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "dddde968f78d3c2131b7f5caaa3add80673ca02648a653d706f422ece2b954b1",
+      "skillPath": "skills/taste-distillation/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "video-edit": {
+      "commit": "2e003e65fa99a0f329478a2c1cdcf26bc481933a",
+      "computedHash": "505895d8fa45a0325eacb0d577193664e2716887dc50627f489a7420d33fc509",
+      "skillPath": ".agents/skills/video-edit/SKILL.md",
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github"
+    },
+    "video-editing": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "b1a66c7e9337e7030cfef7c5a8b2a519123e63c8fef710105118eab89641e505",
+      "skillPath": "skills/video-editing/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "watch": {
+      "commit": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+      "computedHash": "26c7f5055f38651b6da2649506ad34f3d98ade4b540e417acb74efbf3258bf72",
+      "skillPath": "skills/watch/SKILL.md",
+      "source": "bradautomates/claude-video",
+      "sourceType": "github"
+    },
+    "yt-chapters": {
+      "commit": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
+      "computedHash": "06f1fae3421ebe9d8b47271ac7bebb7ee1aef4f7385966b7c6a2c8888c5544a1",
+      "skillPath": "skills/yt-chapters/SKILL.md",
+      "source": "Jakeschincariol/youtube-agent-skill",
+      "sourceType": "github"
+    },
+    "yt-edit": {
+      "commit": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
+      "computedHash": "be063a9812425d101f5f5b50273c1300314e0d44aee7d55ad1ec25b5bc416795",
+      "skillPath": "skills/yt-edit/SKILL.md",
+      "source": "Jakeschincariol/youtube-agent-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

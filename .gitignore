@@ -1,0 +1,10 @@
+/input
+/output
+/work
+.DS_Store
+/.venv/
+/remotion/node_modules/
+/remotion/out/
+__pycache__/
+
+/references/
