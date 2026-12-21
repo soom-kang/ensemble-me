@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 948" role="img" aria-labelledby="workflow-title workflow-desc">
+<title id="workflow-title">Ensemble Flow 단계별 모델과 Effort, Skills</title>
+<desc id="workflow-desc">C가 준비하고 요청 시 H가 분류하며 A의 분석을 바탕으로 B와 C가 독립 연출안을 쓰고 C가 Remotion 화면에 필요할 때만 투명 효과를 얹은 뒤 D와 E의 검수를 거쳐 C가 납품합니다. B와 C는 연출과 컷, 그래픽 배치를 정하고 C는 모션과 색보정까지 담당합니다.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#31564e"/></marker></defs>
+<rect width="1280" height="720" fill="#fff3d5"/>
+<text x="24" y="44" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="32" font-weight="700" fill="#103f37" text-anchor="start">Ensemble Flow</text>
+<text x="292" y="43" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="600" fill="#103f37" text-anchor="start">B-1  ·  모델과 스킬 배정</text>
+<text x="1256" y="42" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="500" fill="#31564e" text-anchor="end">v0.2.1    /    4 models    /    6 sessions</text>
+<path d="M712 108H744" stroke="#31564e" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<path d="M1000 144V168" stroke="#31564e" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<path d="M456 144V168" stroke="#31564e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M456 240V264" stroke="#31564e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1000 240V264" stroke="#31564e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M456 336V360" stroke="#31564e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1000 336V360" stroke="#31564e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M456 480V504" stroke="#31564e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1000 480V504" stroke="#31564e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M456 576V600" stroke="#31564e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1000 576V600" stroke="#31564e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="24" y="101" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#103f37" text-anchor="start">01   제작 준비</text>
+<text x="24" y="126" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="14" font-weight="400" fill="#31564e" text-anchor="start">brief.md</text>
+<text x="24" y="197" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#103f37" text-anchor="start">02   연주 분석</text>
+<text x="24" y="222" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="14" font-weight="400" fill="#31564e" text-anchor="start">analysis/</text>
+<text x="24" y="293" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#103f37" text-anchor="start">03   독립 연출</text>
+<text x="24" y="318" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="14" font-weight="400" fill="#31564e" text-anchor="start">opus.md · astra.md</text>
+<text x="24" y="389" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#a93416" text-anchor="start">04   통합 편집</text>
+<text x="24" y="414" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="14" font-weight="400" fill="#31564e" text-anchor="start">candidate.mp4</text>
+<text x="24" y="533" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#103f37" text-anchor="start">05   독립 검수</text>
+<text x="24" y="558" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="14" font-weight="400" fill="#31564e" text-anchor="start">review/</text>
+<text x="24" y="629" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#103f37" text-anchor="start">06   수정 · 납품</text>
+<text x="24" y="654" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="14" font-weight="400" fill="#31564e" text-anchor="start">최대 v03</text>
+<rect x="200" y="72" width="512" height="72" rx="6" fill="#fffbec" stroke="#103f37" stroke-width="2"/>
+<rect x="216" y="84" width="24" height="24" rx="2" fill="#103f37" stroke="#103f37" stroke-width="2"/>
+<text x="228" y="102" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="700" fill="#fffbec" text-anchor="middle">C</text>
+<text x="252" y="102" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="18" font-weight="700" fill="#103f37" text-anchor="start">제작 요청 정리</text>
+<text x="696" y="102" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#103f37" text-anchor="end">GPT-6.3 Astra   /   xhigh</text>
+<text x="216" y="130" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">ensemble-flow · orca-cli · orchestration</text>
+<rect x="744" y="72" width="512" height="72" rx="6" fill="#fffbec" stroke="#103f37" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="760" y="84" width="24" height="24" rx="2" fill="#103f37" stroke="#103f37" stroke-width="2"/>
+<text x="772" y="102" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="700" fill="#fffbec" text-anchor="middle">H</text>
+<text x="796" y="102" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="18" font-weight="700" fill="#103f37" text-anchor="start">대량 분류  /  요청 시</text>
+<text x="1240" y="102" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#103f37" text-anchor="end">Gemini Helium   /   medium</text>
+<text x="760" y="130" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">ffmpeg-skill</text>
+<rect x="200" y="168" width="1056" height="72" rx="6" fill="#103f37" stroke="#103f37" stroke-width="2"/>
+<rect x="216" y="180" width="24" height="24" rx="2" fill="#fffbec" stroke="#fffbec" stroke-width="2"/>
+<text x="228" y="198" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="700" fill="#103f37" text-anchor="middle">A</text>
+<text x="252" y="198" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="18" font-weight="700" fill="#fffbec" text-anchor="start">연주와 레퍼런스 분석</text>
+<text x="696" y="198" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#fffbec" text-anchor="end">Gemini 4 Neon   /   high</text>
+<text x="216" y="226" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#fffbec" text-anchor="start">watch · beat-sync-editing · taste-distillation · rea-video</text>
+<text x="1236" y="225" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="500" fill="#fffbec" text-anchor="end">대사 확인   /   MLX Whisper Large V3</text>
+<rect x="200" y="264" width="512" height="72" rx="6" fill="#fffbec" stroke="#103f37" stroke-width="2"/>
+<rect x="216" y="276" width="24" height="24" rx="2" fill="#103f37" stroke="#103f37" stroke-width="2"/>
+<text x="228" y="294" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="700" fill="#fffbec" text-anchor="middle">B</text>
+<text x="252" y="294" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="18" font-weight="700" fill="#103f37" text-anchor="start">이야기와 장면 제안</text>
+<text x="696" y="294" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#103f37" text-anchor="end">Claude Opus 5.5   /   xhigh</text>
+<text x="216" y="322" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">video-editing · beat-sync-editing</text>
+<rect x="744" y="264" width="512" height="72" rx="6" fill="#fffbec" stroke="#103f37" stroke-width="2"/>
+<rect x="760" y="276" width="24" height="24" rx="2" fill="#103f37" stroke="#103f37" stroke-width="2"/>
+<text x="772" y="294" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="700" fill="#fffbec" text-anchor="middle">C</text>
+<text x="796" y="294" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="18" font-weight="700" fill="#103f37" text-anchor="start">구도와 전환 제안</text>
+<text x="1240" y="294" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#103f37" text-anchor="end">GPT-6.3 Astra   /   xhigh</text>
+<text x="760" y="322" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">Shotcraft Manifest · remotion-markup</text>
+<rect x="200" y="360" width="1056" height="120" rx="6" fill="#fffbec" stroke="#a93416" stroke-width="2"/>
+<text x="216" y="388" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="19" font-weight="700" fill="#a93416" text-anchor="start">C   연출안 통합   →   B   누락 검토 1회   →   C   편집 · 렌더링</text>
+<text x="1236" y="388" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="600" fill="#103f37" text-anchor="end">C   GPT-6.3 Astra / xhigh     ·     B   Claude Opus 5.5 / xhigh</text>
+<text x="216" y="420" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="700" fill="#103f37" text-anchor="start">컷 · 원음</text>
+<text x="308" y="420" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">ffmpeg-skill · ffmpeg · video-edit</text>
+<text x="216" y="444" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="700" fill="#103f37" text-anchor="start">기본 화면</text>
+<text x="308" y="444" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">remotion-best-practices · remotion-markup</text>
+<text x="216" y="468" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="700" fill="#103f37" text-anchor="start">특수 효과</text>
+<text x="308" y="468" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">hyperframes · hyperframes-registry</text>
+<text x="764" y="420" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="700" fill="#103f37" text-anchor="start">소재 처리</text>
+<text x="856" y="420" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">media-use · object-separation</text>
+<text x="764" y="444" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="700" fill="#103f37" text-anchor="start">대사 · 자막</text>
+<text x="856" y="444" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">remotion-captions · yt-edit · MLX Whisper</text>
+<text x="764" y="468" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="700" fill="#103f37" text-anchor="start">출력 · 조립</text>
+<text x="856" y="468" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">remotion-studio · remotion-render · FFmpeg</text>
+<rect x="200" y="504" width="512" height="72" rx="6" fill="#fffbec" stroke="#103f37" stroke-width="2"/>
+<rect x="216" y="516" width="24" height="24" rx="2" fill="#103f37" stroke="#103f37" stroke-width="2"/>
+<text x="228" y="534" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="700" fill="#fffbec" text-anchor="middle">D</text>
+<text x="252" y="534" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="18" font-weight="700" fill="#103f37" text-anchor="start">흐름과 시청 경험</text>
+<text x="696" y="534" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#103f37" text-anchor="end">Claude Opus 5.5   /   high</text>
+<text x="216" y="562" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">시선과 반복 · 독립 검수</text>
+<rect x="744" y="504" width="512" height="72" rx="6" fill="#fffbec" stroke="#103f37" stroke-width="2"/>
+<rect x="760" y="516" width="24" height="24" rx="2" fill="#103f37" stroke="#103f37" stroke-width="2"/>
+<text x="772" y="534" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="700" fill="#fffbec" text-anchor="middle">E</text>
+<text x="796" y="534" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="18" font-weight="700" fill="#103f37" text-anchor="start">타이밍과 화면 구도</text>
+<text x="1240" y="534" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#103f37" text-anchor="end">GPT-6.3 Astra   /   high</text>
+<text x="760" y="562" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">프레이즈와 동기화 · 독립 검수</text>
+<rect x="200" y="600" width="1056" height="72" rx="6" fill="#103f37" stroke="#103f37" stroke-width="2"/>
+<rect x="216" y="612" width="24" height="24" rx="2" fill="#fffbec" stroke="#fffbec" stroke-width="2"/>
+<text x="228" y="630" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="700" fill="#103f37" text-anchor="middle">C</text>
+<text x="252" y="630" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="18" font-weight="700" fill="#fffbec" text-anchor="start">수정과 최종본 확정</text>
+<text x="696" y="630" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#fffbec" text-anchor="end">GPT-6.3 Astra   /   xhigh</text>
+<text x="216" y="658" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#fffbec" text-anchor="start">yt-chapters · FFmpeg · Remotion</text>
+<text x="1236" y="630" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="500" fill="#fffbec" text-anchor="end">음악과 컷의 관계가 바뀌면 E 재검수 · 감상 흐름도 바뀌면 D 합류</text>
+<text x="1236" y="658" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="18" font-weight="700" fill="#fffbec" text-anchor="end">master.mp4  +  chapters.txt</text>
+<text x="24" y="704" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="500" fill="#31564e" text-anchor="start">점선은 요청 시에만 진행합니다. B-1에서 HyperFrames는 무음 투명 레이어만 만듭니다.</text>
+<text x="1256" y="704" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="600" fill="#31564e" text-anchor="end">C · E   Codex      B · D   Claude      A · H   Antigravity</text>
+<rect x="0" y="720" width="1280" height="228" fill="#fffbec"/>
+<path d="M0 720H1280" stroke="#31564e"/>
+<text x="32" y="756" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="21" font-weight="700" fill="#103f37">제작 단계별 OpenMontage 스킬</text>
+<text x="32" y="788" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="500" fill="#31564e">단계와 담당</text>
+<text x="240" y="788" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="500" fill="#31564e">프로젝트 스킬</text>
+<text x="640" y="788" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="500" fill="#31564e">편집 결정</text>
+<text x="32" y="816" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="#a93416">03   B · C</text>
+<text x="240" y="816" font-family="Geist Mono,Menlo,monospace" font-size="15" font-weight="500" fill="#103f37">openmontage-cinematic</text>
+<text x="640" y="816" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#103f37">반응을 고르고 시선이 이동할 구도를 정합니다.</text>
+<text x="32" y="844" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="#a93416">03   B  /  04   C</text>
+<text x="240" y="844" font-family="Geist Mono,Menlo,monospace" font-size="15" font-weight="500" fill="#103f37">openmontage-video-editing</text>
+<text x="640" y="844" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#103f37">B는 쉼을 남기고 C는 컷의 시작과 끝을 정합니다.</text>
+<text x="32" y="872" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="#a93416">03   B · C</text>
+<text x="240" y="872" font-family="Geist Mono,Menlo,monospace" font-size="15" font-weight="500" fill="#103f37">openmontage-enhancement-strategy</text>
+<text x="640" y="872" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#103f37">화면을 비울 때와 글자를 놓을 위치를 고릅니다.</text>
+<text x="32" y="900" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="#a93416">04   C</text>
+<text x="240" y="900" font-family="Geist Mono,Menlo,monospace" font-size="15" font-weight="500" fill="#103f37">openmontage-animation-pipeline</text>
+<text x="640" y="900" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#103f37">움직임의 시점과 렌더링 엔진을 결정합니다.</text>
+<text x="32" y="928" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="#a93416">04   C</text>
+<text x="240" y="928" font-family="Geist Mono,Menlo,monospace" font-size="15" font-weight="500" fill="#103f37">openmontage-color-grading</text>
+<text x="640" y="928" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#103f37">화면을 보정한 뒤 그래픽을 합성합니다.</text>
+</svg>

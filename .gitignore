@@ -58,3 +58,20 @@ __pycache__/
 /.agents/skills/video-shotcraft/**/*.m4a
 /.agents/skills/video-shotcraft/**/*.ogg
 /.agents/skills/video-shotcraft/**/*.flac
+
+# Upstream test suites and evaluation tools are outside the production workflow.
+/.agents/skills/ffmpeg-skill/tests/
+/.agents/skills/ffmpeg-skill/benchmarks/
+/.agents/skills/ffmpeg-skill/evals/
+/.agents/skills/ffmpeg-skill/fuzz/
+/.agents/skills/ffmpeg-skill/.clusterfuzzlite/
+/.agents/skills/ffmpeg-skill/.github/workflows/benchmark.yml
+/.agents/skills/ffmpeg-skill/.github/workflows/cflite.yml
+/.agents/skills/ffmpeg-skill/.github/workflows/ci.yml
+/.agents/skills/ffmpeg-skill/.github/workflows/ffmpeg-next.yml
+/.agents/skills/ffmpeg-skill/.github/workflows/revert-proof.yml
+/.agents/skills/ffmpeg-skill/scripts/verify.py
+/.agents/skills/media-use/**/*.test.mjs
+/.agents/skills/media-use/**/*_test.py
+/.agents/skills/media-use/scripts/eval.mjs
+/.agents/skills/music-to-video/scripts/validate-plan.mjs

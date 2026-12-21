@@ -1,84 +1,76 @@
-# 연주에 맞춰 화면을 정하는 법
+# Let the performance guide the frame
 
-[README](../README.md) · [제작 순서와 모델 배정표](workflow.md) · [모델과 스킬](models-and-skills.md)
+**English** · [한국어](visual-direction.ko.md) · [README](../README.md) · [Workflow](workflow.md) · [Models and skills](models-and-skills.md)
 
-기타리스트가 마지막 음을 길게 끌며 드러머와 눈을 맞춥니다. 이때 바로 드럼을 확대하면 두 사람이 주고받은 신호가 사라집니다. **눈맞춤이 끝날 때까지 두 사람을 한 화면에 남기고, 드럼의 첫 응답에 맞춰 스틱으로 시선을 옮겨 봅니다.** 같은 곡이라도 눈맞춤이 없는 테이크라면 다른 구도가 어울릴 수 있습니다.
+The guitarist holds a note and looks at the drummer. A punch-in now would lose the exchange. **Hold both faces until the glance ends, then follow the sticks on the reply.** Another take of the same song may have no glance at all.
 
-![제작 요청에서 기준을 정하고 실제 연주에서 단서를 찾은 뒤 두 연출안을 비교해 구도를 고르고 검수 전과 수정 후에 확인합니다.](visual-direction.svg)
+![From the glance to an overlay on the first hit, followed by review](visual-direction.svg)
 
-[크게 보기](visual-direction.svg) · [HTML 원본](visual-direction.html)
+[Full size](visual-direction.svg) · [HTML](visual-direction.html)
 
-## 연출 기준을 정하고 검수에 넘기기
+## Set the direction
 
-1. **제작 요청을 정리할 때** C는 [스타일 가이드](../style/STYLE_GUIDE.md)와 [레퍼런스 활용법](../style/REFERENCE_PLAYBOOK.md)을 읽습니다. 사용자 요청, 프로젝트 스타일, 전역 기본값 순으로 적용하고 예외는 `brief.md`에 적습니다. 작업을 재개할 때는 앞서 승인한 내용을 먼저 확인합니다.
-2. **연출을 고를 때** A가 이번 촬영에서 확인한 소리와 동작을 바탕으로 B와 C가 각각 제안합니다. C는 두 안을 비교해 어떤 연주에 맞췄는지, 이번 곡에서는 무엇을 달리했는지, 어떤 반복을 피할지 `direction/edit.tsv`에 남깁니다.
-3. **검수 전과 수정 후** C는 [화면 품질 점검표](../style/VISUAL_QA.md)를 따라 색감, 글자의 위치, 원음과 화면의 동기를 확인합니다. D와 E에게는 장면을 유도하는 설명을 빼고 출력 조건과 중립적인 질문을 `review.md`로 전달합니다.
+1. C reads the [style guide](../style/STYLE_GUIDE.md) and [reference playbook](../style/REFERENCE_PLAYBOOK.md). Apply the request first, then project taste, then global defaults. Record exceptions in `brief.md`. Preserve approved choices on resume.
+2. B and C independently respond to A’s observations. C compares the proposals and records the cue, variation for this song and repetition to avoid in `direction/edit.tsv`.
+3. C uses the [visual checklist](../style/VISUAL_QA.md) before review and after changes. Give D and E neutral questions and output conditions in `review.md`.
 
-## 한 대의 카메라로 네 가지 연출을 시도하기
+## Four ways to use one camera
 
-표의 시각은 레퍼런스 영상의 재생 위치입니다. 현재 합주에서 비슷한 소리나 움직임이 나타나는 곳을 새로 찾습니다.
+The times below belong to the references. Find an equivalent gesture in the actual performance.
 
-| 레퍼런스와 관찰 시각 | 이번 연주에서 찾을 단서 | 한 카메라로 구현하는 방법 |
+| Reference | Cue | Single-camera adaptation |
 |---|---|---|
-| *Feels Like Forever* · 00:05–02:18 | 악기가 하나씩 합류합니다. | 같은 순간의 원본을 여러 영역으로 잘라 한 칸씩 엽니다. 손이 작아지면 두 칸만 쓰거나 한 화면에서 이동합니다. |
-| *Give Me Something* · 00:57–01:51 | 베이스가 같은 리프를 반복합니다. | 베이스에서 드럼으로 천천히 옮겼다가 마지막 타격에 화면을 넓힙니다. 원본에서 가려진 손은 확대해도 보이지 않습니다. |
-| *LAX* · 00:51–01:02 | 관악기가 긴 음을 유지합니다. | 빈 벽에 원형 글자를 돌리고 숨을 들이쉴 때 지웁니다. 손과 겹치면 원을 줄입니다. |
-| *Time Traveler* · 00:12–00:15 | 눈빛을 주고받은 뒤 짧은 응답이 나옵니다. | 표정 옆에 픽셀 글자와 화살표를 잠깐 띄웁니다. 다음 악기가 들어오기 전에 지웁니다. |
+| *Feels Like Forever* · 00:05–02:18 | Players enter one at a time. | Reveal simultaneous crops in sequence. Reduce to two panels or move within one frame if hands become too small. |
+| *Give Me Something* · 00:57–01:51 | The bass repeats a riff. | Drift from bass to drums and widen on the last hit. A crop cannot recover a hidden hand. |
+| *LAX* · 00:51–01:02 | A horn sustains a note. | Rotate circular type on an empty wall. Shrink it clear of hands and remove it on the breath. |
+| *Time Traveler* · 00:12–00:15 | A glance precedes a reply. | Flash pixel type and an arrow beside the expression. Clear them before the next entrance. |
 
-레퍼런스의 영상과 음원은 완성본에 넣지 않습니다. 기존 분석은 영상 ID, 상대 경로, 파일 크기, UTC 수정 시각, 분석 목적이 모두 같고 근거 자료가 남아 있을 때만 재사용합니다. 레퍼런스를 확인할 수 없다면 그 사실을 표시하고 이번 연주에서 확인한 장면을 기준으로 정합니다.
+Keep reference footage and audio out of the film. Reuse observations only when video ID, relative path, size, UTC modification time and analysis purpose match and the evidence survives. Disclose unavailable references and work from observed performance cues.
 
-## 같은 드럼 응답을 화면 분할로 보여 주기
+## A split screen for the reply
 
-![눈맞춤이 끝나면 기타와 드럼을 같은 시각의 두 칸으로 보여 주고 다시 합주 화면으로 돌아옵니다.](shotcraft.svg)
+![Hold the glance, show simultaneous guitar and drum crops, then return to the ensemble.](shotcraft.svg)
 
-[크게 보기](shotcraft.svg) · [HTML 원본](shotcraft.html) · [카드별 구현 색인](shotcraft.md)
+[Full size](shotcraft.svg) · [HTML](shotcraft.html) · [Source index](shotcraft.md)
 
-C는 [Manifest](../style/shotcraft-manifest.json)에서 `panel-grid-moves`와 `comic-panel-split`을 함께 찾습니다. [panel-grid-moves](../.agents/skills/video-shotcraft/references/shots/rhythm/panel-grid-moves.md)의 [ComicPanelSplit](../.agents/skills/video-shotcraft/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx)은 세 칸을 순서대로 여는 예입니다. 이 장면에서는 두 사람만 보여 주므로 두 칸으로 줄입니다. 기타의 잔향과 드럼의 첫 타격이 겹치는 동안 두 손이 함께 보이게 합니다. 손이 작아지거나 원본에서 가려져 있다면 넓은 화면을 유지합니다.
+C looks up `panel-grid-moves` and `comic-panel-split` together in the [manifest](../style/shotcraft-manifest.json). The [card](../.agents/skills/video-shotcraft/references/shots/rhythm/panel-grid-moves.md) leads to [ComicPanelSplit](../.agents/skills/video-shotcraft/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx). Reduce its three successive panels to two. Show both hands while the guitar decay overlaps the first drum hit. Stay wide if hands are hidden or too small.
 
-## B-1으로 드럼 응답에 짧은 문구 넣기
+## Type on the first hit
 
-같은 장면에 [OpenMontage 스킬 5개](models-and-skills.md#openmontage-기반-프로젝트-스킬-5개)를 적용해 봅니다. B와 C는 각각 연출을 제안하고, C가 두 안을 합쳐 화면을 만듭니다.
+The [five OpenMontage skills](models-and-skills.md#five-openmontage-skills) address five decisions in this shot.
 
-| 판단할 순간 | 스킬 | 이 장면에서의 선택 |
+| Moment | Guide | Direction |
 |---|---|---|
-| 두 사람이 눈을 맞출 때 | `openmontage-cinematic` | B는 드러머의 반응을 남기고, C는 두 표정이 함께 보이는 넓은 구도를 제안합니다. |
-| 기타의 마지막 음이 잦아들 때 | `openmontage-video-editing` | B는 응답을 기다리는 쉼을 남깁니다. C는 잔향과 첫 타격이 잘리지 않게 컷 경계를 잡습니다. |
-| 글자를 놓을 때 | `openmontage-enhancement-strategy` | B는 눈맞춤이 끝날 때까지 화면을 비웁니다. C는 스틱이 지나가지 않는 빈 벽을 찾습니다. |
-| 드럼이 응답할 때 | `openmontage-animation-pipeline` | C는 첫 타격에 맞춰 `YOUR TURN!`을 띄우고 다음 악기가 들어오기 전에 지웁니다. |
-| 글자를 합성하기 전 | `openmontage-color-grading` | C는 보정 전후의 피부와 심벌 색을 비교합니다. 심벌의 결이 사라지면 강도를 낮춥니다. |
+| Eye contact | `openmontage-cinematic` | B keeps the reaction. C frames both faces. |
+| Guitar decay | `openmontage-video-editing` | B leaves the rest. C protects the tail and the attack. |
+| Text placement | `openmontage-enhancement-strategy` | B leaves the glance clear. C finds empty wall beyond the stick path. |
+| Drum reply | `openmontage-animation-pipeline` | C shows `YOUR TURN!` on the first hit and removes it before the next entrance. |
+| Before compositing | `openmontage-color-grading` | C compares skin and cymbal color. Reduce the grade if cymbal texture disappears. |
 
-| 장면에서 필요한 표현 | C가 선택하는 방법 |
+Use Remotion’s `PixelCallout` for a short label and arrow or `CircularType` on a sustained note. For staggered letters, consult Shotcraft or cached registry metadata. Move, delay or omit a distracting label.
+
+C records the cue, skills, effect source, engine, alternative and rationale in `direction/edit.tsv` under `origin`. Put masks and proxies in fresh `cut/<V>/work/<method>/` paths and renders under that version’s `renders/`. Skip methods that overwrite existing work.
+
+[Prepare Chrome and optional HyperFrames 0.10.58](../README.md#choose-optional-tools) before production. B-1 passes only local graphics code, authorized fonts and layer-relative time to HyperFrames. It returns a silent, transparent straight-alpha PNG sequence at a fixed rate, starting at zero. C retains picture and sound. Use Remotion if offline isolation or telemetry suppression is uncertain.
+
+Grade once before graphics. Do not stack LUTs. For each final presentation time `t` in `[start,end)`, take overlay frame `floor((t-start)*fps)`. Keep original timing and sound across frame rate changes. See the [overlay contract in Korean](../style/OVERLAYS.md).
+
+## Watch the first cut
+
+| Focus | What to look for |
 |---|---|
-| 화살표와 짧은 픽셀 문구 | Remotion의 `PixelCallout`을 사용합니다. 긴 음에 원형 글자를 붙일 때는 `CircularType`을 씁니다. |
-| 글자마다 등장 속도가 다른 특수 효과 | Shotcraft 카드나 Registry의 로컬 자료에서 움직임을 참고합니다. HyperFrames를 선택하면 글자만 무음 투명 PNG 시퀀스로 출력합니다. |
-| 글자가 스틱을 가리거나 응답보다 먼저 눈에 들어오는 경우 | 위치를 옮기거나 등장 시점을 늦춥니다. 그래도 연주에서 시선이 벗어나면 문구를 뺍니다. |
+| Sound | Listen from the pickup through the final decay. Keep rests, levels and speed. |
+| Hands and faces | Show fingers, sticks and valves. Widen when reactions matter. |
+| Blue Jazz | Compare the original frame with strengths 0.5 and 1. Keep cool shadows without gray skin or lost brass and dark wood texture. |
+| Frame rate | Start at 24 fps. Consider 30 for moves or 60 for fast hands when supported. Keep 60000/1001 for suitable 59.94 footage. Never interpolate. |
+| Words | Distinguish editorial text from speech. Translate confirmed Korean dialogue into English and omit uncertain words. |
 
-C는 `direction/edit.tsv`의 `origin`에 음악적 단서와 선택한 스킬, 효과 출처, 엔진, 대안과 선택 이유를 적습니다. 마스크와 작업용 영상은 `cut/<V>/work/<method>/`에, 렌더링한 화면은 같은 버전의 `renders/`에 저장합니다. 기존 파일을 덮어써야 하는 방법은 건너뜁니다.
+Stop and establish capture settings if [Blue Jazz](../style/presets/blue_jazz.py) cannot identify the source color information. Pass every shared cue, including later sequences, to `defineGraphics` at module load before `registerRoot`.
 
-[실행 환경](../README.md#다른-mac에서-스킬-사용하기)에서 Chrome을 준비하고, 특수 그래픽이 필요하면 HyperFrames 0.10.58을 전역으로 설치합니다. HyperFrames에는 로컬 그래픽 코드, 허용된 글꼴과 레이어 시작점부터의 시간만 전달합니다. 영상과 원음은 C가 관리합니다. 외부 통신이나 사용 기록 전송을 막을 수 없으면 Remotion으로 구현합니다.
+## Use review notes
 
-C는 원본 색상 정보가 맞을 때 Blue Jazz로 색을 보정한 뒤 글자를 얹습니다. 같은 화면에 LUT를 중복 적용하지 않습니다. [레이어 합성](../style/OVERLAYS.md)에는 완성본의 표시 시각을 사용하므로 프레임률이 바뀌어도 원음의 속도는 유지합니다.
+C links only current frame sheets and includes final timestamps and output conditions. Withhold the brief, proposals and suggested samples. Ask D where attention shifted or wandered. Ask E whether the stick was visible at contact and whether each chapter begins with the music. Both report final timestamps and any gaps in coverage.
 
-## 첫 편집본을 볼 때
+Move an arrow that covers a hand. If transition timing changes, follow the [revision rules](workflow.md#who-reviews-a-revision). Carry a choice into project defaults only when it generalizes and the user agrees.
 
-| 확인할 것 | 판단 기준 |
-|---|---|
-| 프레이즈와 원음 | 첫 박 앞의 짧은 음부터 쉼과 마지막 잔향까지 듣습니다. 구도를 바꿔도 원음과 재생 속도는 유지합니다. |
-| 손과 표정 | 소리를 내는 손가락, 스틱, 밸브가 보이는지 확인합니다. 두 사람의 반응이 중요할 때는 화면을 넓게 유지합니다. |
-| Blue Jazz | 같은 프레임의 원본과 강도 0.5, 1을 비교합니다. 그림자는 푸르게 두되 피부가 회색으로 뜨거나 금관과 어두운 악기의 질감이 사라지면 강도를 낮춥니다. |
-| 프레임률 | 24fps로 시작합니다. 원본이 지원하면 이동에는 30fps, 빠른 손동작에는 60fps를 고려합니다. 원본이 59.94fps라면 고속 구간을 60000/1001fps로 유지할 수 있습니다. 프레임 보간은 하지 않습니다. |
-| 영어 문구와 대사 | `YOUR TURN!` 같은 편집 문구는 실제 발화와 구분합니다. 한국어 대사는 원음과 대조해 영어로 옮기고 불확실한 말은 뺍니다. |
-
-색 보정은 그래픽을 합성하기 전에 적용합니다. [Blue Jazz](../style/presets/blue_jazz.py)가 원본 색상 정보를 확인할 수 없으면 작업을 멈추고 촬영 설정을 확인합니다. 공통 그래픽은 뒤쪽 장면의 문구까지 모두 모아 `registerRoot` 호출 전에 모듈 최상위에서 `defineGraphics`로 검사합니다.
-
-## 검수 의견을 다음 컷에 반영하기
-
-C는 `review.md`에 출력 조건과 주요 장면의 완성본 시각을 적고 현재 버전의 프레임 모음만 연결합니다. 제작 요청서와 연출안, 추천 구간은 제외합니다.
-
-D에게는 “어디에서 시선이 자연스럽게 옮겨 갔고 어디에서 흐름을 놓쳤나요?”라고 묻습니다. E에게는 “첫 타격에서 손과 악기가 보이나요? 곡의 첫 음과 챕터 시작이 맞나요?”라고 묻습니다. 두 사람 모두 완성본 시각과 확인하지 못한 부분을 남깁니다.
-
-가령 화살표가 손을 가렸다면 C는 위치를 바꾸고 같은 순간을 다시 확인합니다. 전환 시점까지 바꿨다면 [재검수 기준](workflow.md#수정하면-누가-다시-보나요)에 따라 검수를 요청합니다. 한 곡에서 효과가 좋았던 선택은 다른 곡에도 맞고 사용자가 동의할 때 프로젝트 기본값에 반영합니다.
-
-## 완성본에서 직접 확인할 부분
-
-C가 전달한 재생 시각을 기준으로 효과가 나오기 직전부터 사라진 뒤까지 재생해 보세요. 글자 가장자리에 검은 테두리가 남는지, 스틱이 닿는 순간과 소리가 맞는지, 화면이 움직일 때 갑자기 끊기는지 살펴봅니다. 결과물은 사용자가 직접 확인합니다. B-2로 범위를 넓히려면 별도 승인이 필요합니다.
+Watch from before each effect until after it clears. Check for dark fringes, audible hits that miss the stick and motion that stutters at a rate change. The user evaluates the film directly. B-2 requires separate approval.

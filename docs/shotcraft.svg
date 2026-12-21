@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="392" viewBox="0 0 960 392" role="img" aria-labelledby="shotcraft-title shotcraft-desc">
-<title id="shotcraft-title">드럼이 응답할 때 화면을 둘로 나누는 과정</title>
-<desc id="shotcraft-desc">C는 기타와 드럼이 시선을 주고받는 순간을 찾고 Shotcraft 분할 효과를 골라 같은 시각의 두 구도를 원음에 맞춥니다.</desc>
+<title id="shotcraft-title">Split the frame on a drum reply</title>
+<desc id="shotcraft-desc">C finds the glance and uses two views of one frame with the original sound.</desc>
 <style>
 text{font:17px Geist,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;fill:#103f37}
 .step{font-size:21px;font-weight:700}
@@ -8,7 +8,7 @@ text{font:17px Geist,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;fill:#103f
 .mono{font:15px "Geist Mono",Menlo,monospace}
 </style>
 <rect width="960" height="392" fill="#fff3d5"/>
-<text x="32" y="48" style="font-size:28px;font-weight:700">드럼이 응답할 때 화면을 둘로 나누는 법</text>
+<text x="32" y="48" style="font-size:28px;font-weight:700">Split the frame on a drum reply</text>
 <text x="928" y="46" class="mono" text-anchor="end">SHOTCRAFT  /  124 CARDS  ·  150 STYLES</text>
 <path d="M60 104H272M292 104H504M524 104H736" fill="none" stroke="#31564e" stroke-width="2"/>
 <g fill="#103f37">
@@ -18,15 +18,15 @@ text{font:17px Geist,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;fill:#103f
 <text x="52" y="110" class="num">01</text><text x="284" y="110" class="num">02</text><text x="516" y="110" class="num">03</text><text x="748" y="110" class="num">04</text>
 </g>
 <g class="step">
-<text x="32" y="164" class="step">연주 단서 찾기</text>
-<text x="264" y="164" class="step" style="fill:#a93416">Manifest에서 찾기</text>
-<text x="496" y="164" class="step">분할 구도 적용</text>
-<text x="728" y="164" class="step">원음에 맞추기</text>
+<text x="32" y="164" class="step">Find the cue</text>
+<text x="264" y="164" class="step" style="fill:#a93416">Look up the style</text>
+<text x="496" y="164" class="step">Frame both</text>
+<text x="728" y="164" class="step">Keep sync</text>
 </g>
-<text x="32" y="200">기타의 마지막 음과</text><text x="32" y="226">드럼의 첫 타격을 찾습니다.</text>
+<text x="32" y="200">Find the last note</text><text x="32" y="226">and the first drum hit.</text>
 <text x="264" y="200" class="mono">panel-grid-moves</text><text x="264" y="226" class="mono">comic-panel-split</text>
-<text x="496" y="200">같은 프레임에서 기타와</text><text x="496" y="226">드럼을 따로 잡습니다.</text>
-<text x="728" y="200">첫 타격에 두 칸을 열고</text><text x="728" y="226">다음 구절에 넓힙니다.</text>
+<text x="496" y="200">Crop both players</text><text x="496" y="226">from the same frame.</text>
+<text x="728" y="200">Split on the hit.</text><text x="728" y="226">Go wide next phrase.</text>
 <rect x="32" y="260" width="896" height="100" rx="8" fill="#103f37"/>
 <g fill="#fff3d5">
 <rect x="52" y="280" width="244" height="60" rx="4"/>
@@ -34,5 +34,5 @@ text{font:17px Geist,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;fill:#103f
 <rect x="524" y="280" width="128" height="60" rx="4"/>
 <rect x="668" y="280" width="240" height="60" rx="4"/>
 </g>
-<g text-anchor="middle"><text x="174" y="316">넓은 화면 · 눈맞춤</text><text x="416" y="316">기타 · 잔향</text><text x="588" y="316">드럼 · 응답</text><text x="788" y="316">넓은 화면 · 합주</text></g>
+<g text-anchor="middle"><text x="174" y="316">Wide · Eye contact</text><text x="416" y="316">Guitar · Decay</text><text x="588" y="316">Drum hit</text><text x="788" y="316">Wide · Ensemble</text></g>
 </svg>
