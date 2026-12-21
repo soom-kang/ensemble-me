@@ -60,7 +60,7 @@
 <text x="772" y="294" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="700" fill="#fffbec" text-anchor="middle">C</text>
 <text x="796" y="294" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="18" font-weight="700" fill="#103f37" text-anchor="start">구도와 전환 제안</text>
 <text x="1240" y="294" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#103f37" text-anchor="end">GPT-6.3 Astra   /   xhigh</text>
-<text x="760" y="322" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">video-shotcraft · remotion-markup</text>
+<text x="760" y="322" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="start">video-shotcraft (124 cards) · remotion-markup</text>
 <rect x="200" y="360" width="1056" height="120" rx="6" fill="#fffbec" stroke="#a93416" stroke-width="2"/>
 <text x="216" y="388" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="19" font-weight="700" fill="#a93416" text-anchor="start">C   연출안 통합   →   B   누락 검토 1회   →   C   편집 · 렌더링</text>
 <text x="1236" y="388" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="600" fill="#103f37" text-anchor="end">C   GPT-6.3 Astra / xhigh     ·     B   Claude Opus 5.5 / xhigh</text>

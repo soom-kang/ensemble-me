@@ -85,7 +85,9 @@ mkdir -p input references
 - **taste-distillation**은 프로젝트 Python 환경에서 오프라인으로만 사용합니다. **OpenChatCut**은 사용자가 요청하고 로컬 편집기를 준비한 경우에만 연결합니다.
 - **rea-video**로 정밀 분석할 때는 [설치 안내](.agents/skills/rea-video/references/setup.md)에 따라 CLI를 별도로 준비합니다. CLI 없이도 기존 관찰 도구로 분석할 수 있습니다.
 
-[설치 기록](skills-lock.json)은 원본 스킬의 출처와 버전을 가리킵니다. 저장소에는 [Shotcraft 효과 카드](.agents/skills/video-shotcraft/references/shots/)와 카탈로그, B-1 예시인 `type-rhythm-sync`의 TSX 소스와 공통 구성 요소를 포함합니다. 다른 카드의 구현 소스와 독립 작업대는 필요할 때 설치 기록에 적힌 버전에서 별도로 준비하세요. 외부 테스트 코드와 데모 영상·음원은 제외했습니다.
+[Shotcraft 구현 색인](docs/shotcraft.md)에서 **10개 분류의 카드 124개와 스타일 150개**를 살펴보고 해당 TSX 소스를 바로 열 수 있습니다. 저장소를 복제하면 공통 컴포넌트와 배치 정보도 함께 받습니다. 선택한 효과만 현재 컷에 옮겨 사용합니다. 일부 효과에는 대체 이미지나 별도 패키지가 필요합니다.
+
+[설치 기록](skills-lock.json)은 원본 출처와 버전을 가리킵니다. 폐기된 효과, 회귀 테스트, 데모 영상·음원, 화면 캡처와 독립 작업대는 제외했습니다.
 
 원본을 미리 보려면 `SOURCE=02.MP4 npm --prefix remotion run studio`를 실행합니다. `SOURCE`를 생략하면 번호가 가장 작은 원본을 엽니다.
 

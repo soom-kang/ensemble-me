@@ -27,6 +27,14 @@
 
 레퍼런스의 영상과 음원은 완성본에 넣지 않습니다. 기존 분석은 영상 ID, 상대 경로, 파일 크기, UTC 수정 시각, 분석 목적이 모두 같고 근거 자료가 남아 있을 때만 재사용합니다. 레퍼런스를 확인할 수 없다면 그 사실을 표시하고 이번 연주에서 확인한 장면을 기준으로 정합니다.
 
+## 같은 드럼 응답을 화면 분할로 보여 주기
+
+![눈맞춤이 끝나면 기타와 드럼을 같은 시각의 두 칸으로 보여 주고 다시 합주 화면으로 돌아옵니다.](shotcraft.svg)
+
+[크게 보기](shotcraft.svg) · [HTML 원본](shotcraft.html) · [카드별 구현 색인](shotcraft.md)
+
+[panel-grid-moves](../.agents/skills/video-shotcraft/references/shots/rhythm/panel-grid-moves.md)의 [ComicPanelSplit](../.agents/skills/video-shotcraft/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx)은 세 칸을 순서대로 여는 예입니다. 이 장면에서는 두 사람만 보여 주므로 두 칸으로 줄입니다. 기타의 잔향과 드럼의 첫 타격이 겹치는 동안 두 손이 함께 보이게 합니다. 손이 작아지거나 원본에서 가려져 있다면 넓은 화면을 유지합니다.
+
 ## B-1으로 드럼 응답에 짧은 문구 넣기
 
 같은 장면에 [OpenMontage 스킬 5개](models-and-skills.md#openmontage-기반-프로젝트-스킬-5개)를 적용해 봅니다. B와 C는 각각 연출을 제안하고, C가 두 안을 합쳐 화면을 만듭니다.

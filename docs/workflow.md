@@ -47,8 +47,8 @@ B와 D는 Opus를, C와 E는 Astra를 씁니다. D와 E는 각각 새 세션에�
 | 01 선택 | H가 연주와 대화의 경계를 표시합니다. 요청했다면 H가 끝난 뒤 A가 시작합니다. | `ffmpeg-skill` | `ingest.tsv` |
 | 02 분석 | A가 곡별로 주도 악기, 응답, 시선과 가림을 기록하고 레퍼런스를 확인합니다. | `watch`, `beat-sync-editing`, `music-to-video`, `taste-distillation`, MLX Whisper | `analysis/index.md`, `analysis/S001.tsv` 등, `analysis/references.md` |
 | 03 독립 연출 | B가 누구의 반응을 언제 보여 줄지 제안합니다. | `video-editing`, `beat-sync-editing` | `direction/opus.md` |
-| 03 독립 연출 | C가 구도와 움직임을 정하고 자신의 안을 저장한 뒤 B의 안을 읽습니다. | `beat-sync-editing`, `remotion-markup` | `direction/astra.md` |
-| 04 통합 | C가 중심 콘셉트를 고릅니다. B가 한 번만 검토해 빠진 아이디어를 최대 세 개 짚으면 C가 반영 여부를 기록합니다. | `ensemble-flow` | `direction/edit.tsv`, `direction/objections.md` |
+| 03 독립 연출 | C가 [카드와 구현 소스](shotcraft.md)에서 구도와 움직임을 고르고 자신의 안을 저장한 뒤 B의 안을 읽습니다. | `beat-sync-editing`, `remotion-markup`, `video-shotcraft` | `direction/astra.md` |
+| 04 통합 | C가 중심 콘셉트를 고르고 채택한 카드와 구현명, 엔진, 대안을 `origin`에 적습니다. B가 한 번만 검토해 빠진 아이디어를 최대 세 개 짚으면 C가 반영 여부를 기록합니다. | `ensemble-flow` | `direction/edit.tsv`, `direction/objections.md` |
 | 04 편집 | C가 화면을 자르고 그래픽과 자막을 얹은 뒤 원음에 맞춥니다. | `ffmpeg-skill`, `remotion-best-practices`, `remotion-markup`, `remotion-captions` | `cut/v01/`의 `candidate.mp4`, `timeline.tsv`, `review.md`, `frames/`, `chapters.txt` |
 | 05 독립 검수 | D가 집중이 흐트러지는 지점과 반복 효과를 찾습니다. | 지정된 검수 자료만 사용 | `review/v01/creative.md` |
 | 05 독립 검수 | E가 프레이즈 끝, 손과 악기의 가림, 챕터 시작을 확인합니다. | 필요 시 FFprobe로 시각 확인 | `review/v01/editorial.md` |

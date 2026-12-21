@@ -7,8 +7,8 @@ B-1과 B-2는 렌더링 범위를 나타낸다. 연출 세션 B와는 별개다.
 C가 컷과 원음, 최종 타임라인을 관리한다. Remotion을 기본으로 사용한다. 복잡한 글자 움직임이나 특수 오버레이에 한해 HyperFrames의 로컬 HTML 장면을 검토한다. 같은 효과를 두 번 합성하지 않는다.
 
 1. H(Gemini Helium)는 요청 시 원본만 분류한다. A(Gemini 4 Neon)는 [캐시 조건](REFERENCE_PLAYBOOK.md)을 충족하지 못할 때 허용된 레퍼런스의 샷과 레이어를 조사한다. 로컬 rea-video 역분석 도구를 쓸 수 있으면 결과를 직접 프레임과 대조한다. 없으면 watch와 taste-distillation으로 확인한 범위만 analysis/references.md에 남긴다. 재제작과 외부 VLM은 사용하지 않는다.
-2. B(Opus)는 반응을 보여 줄 순간과 비울 구간을 정한다. C(Astra)는 독립적으로 구도와 움직임을 정한다. video-shotcraft에서는 개별 카드와 실제 TSX 예제만, hyperframes-registry에서는 캐시된 효과 정보만 참고한다. 전체 홍보 영상 제작 절차를 시작하지 않는다.
-3. C가 direction/edit.tsv의 origin에 음악 단서, 효과 출처, 엔진, 대안과 선택 이유를 적고 B가 누락을 한 번 확인한다. 예를 들어 드럼 응답에는 type-rhythm-sync의 글자 굵기 변화를 참고하되 실제 타격 시각을 쓴다.
+2. B(Opus)는 반응을 보여 줄 순간과 비울 구간을 정한다. C(Astra)는 독립적으로 구도와 움직임을 정한다. video-shotcraft에서는 [전체 카드 색인](../docs/shotcraft.md)에서 고른 카드의 실제 TSX와 필요한 공통 소스만, hyperframes-registry에서는 캐시된 효과 정보만 참고한다. 전체 홍보 영상 제작 절차를 시작하지 않는다.
+3. C가 direction/edit.tsv의 origin에 음악 단서, 효과 출처, 엔진, 대안과 선택 이유를 적고 B가 누락을 한 번 확인한다. 화면 분할은 같은 시각의 원본을 사용한다. 예를 들어 드럼 응답에는 type-rhythm-sync의 글자 굵기 변화를 참고하되 실제 타격 시각을 쓴다.
 4. C는 remotion-studio로 미리 보고 remotion-render로 구간 직전·시작·최대 변화·끝·직후를 확인한다. 기존 Remotion 설정을 유지한다. Blue Jazz 색보정 후 그래픽을 합성한다. media-use는 허가된 로컬 처리에 한정하며 LUT를 중복 적용하지 않는다.
 5. C가 원음과 최종 화면을 결합하고 [자체 점검](VISUAL_QA.md)을 마친다. D(Opus)는 시선과 밀도, E(Astra)는 가림과 동기화를 각각 고정된 후보본으로 검수한다. 검수자에게 연출안이나 이 문서를 넘기지 않는다.
 
