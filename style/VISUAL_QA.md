@@ -2,6 +2,10 @@
 
 The user tests the rendered deliverable directly. Do not create or run test or verification code.
 
+## C · before review and after changes
+
+Compare the cut with the brief and cue sheets. Does the opening earn its time? Can we follow each solo, the accompaniment and both sides of each trade without losing the phrase or sync? Which shot carries the emotion, and where does a repeated move distract? Identify one choice specific to each tune and how the reference ideas changed to fit this performance. Compare with earlier films only when authorized and available. Keep these direction checks in C. Share neutral questions only.
+
 ## Blue Jazz
 
 ```sh

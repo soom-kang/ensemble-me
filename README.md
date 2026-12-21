@@ -24,13 +24,11 @@ Use it in Orca with the global [ensemble-flow v0.2.1 skill](https://github.com/s
 
 ## Start an edit
 
-1. After [setup](#set-up-a-mac), open this project in Orca. Put original recordings in `input/` in shooting order, such as `01.MP4` and `02.mp4`. Put the videos named in your brief in `references/`.
-2. Select Codex `gpt-6.3-astra` with `xhigh` effort at the project root. In that session, send the command and your full production request together. Include names, credits, reference choices and intended output.
+1. After [setup](#set-up-a-mac), open this project in Orca. Put original recordings in `input/` in shooting order, such as `01.MP4` and `02.mp4`. Put reference videos in `references/`. The [playbook](style/REFERENCE_PLAYBOOK.md) covers all seven defaults and reuse of valid observations.
+2. Select Codex `gpt-6.3-astra` with `xhigh` effort at the project root. Give today’s instruments and credits. Add any exceptions to the project defaults.
 
 ```text
-/ensemble-flow
-
-[Your full production brief]
+$ensemble-flow Edit today’s session with double bass (GUEST), drums (GUEST) and piano (GUEST).
 ```
 
 One edit is a **Run**. Look in `output/ensemble-flow/<run-id>/` for `master.mp4` and `chapters.txt` with song starts for YouTube. Nothing is published automatically. To resume, give the original session the Run ID. It uses the records and cuts under `work/ensemble-flow/<run-id>/`.

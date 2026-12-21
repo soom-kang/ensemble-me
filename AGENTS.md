@@ -2,11 +2,15 @@
 
 Do not create or run verification scripts, automated tests or test fixtures in this project. The user tests rendered deliverables directly. Keep editorial review separate from user acceptance.
 
-When the user invokes `/ensemble-flow` with the original production prompt, session C follows the global `ensemble-flow` skill and its Orca guides. If you received a Task and Dispatch, follow that packet only. Stay within its inputs, outputs and review boundaries. Never launch a second flow.
+When the user requests an edit with `$ensemble-flow` or `/ensemble-flow`, even with just today’s lineup, session C follows the global `ensemble-flow` skill and its Orca guides. If you received a Task and Dispatch, follow that packet only. Stay within its inputs, outputs and review boundaries. Never launch a second flow.
 
 ## Project style for a new edit
 
 C reads [the style guide](style/STYLE_GUIDE.md) and [reference playbook](style/REFERENCE_PLAYBOOK.md) before writing the brief. Apply the current user request first, then project taste, then global visual defaults. Carry the concrete choices and exceptions into the brief for A and B. Keep the proposals independent. Record the musical cue, this film's variation and repetition to avoid when combining direction. For common graphics, pass the complete cue list to defineGraphics at module load before registerRoot, including cues inside later Sequences. Use [visual QA](style/VISUAL_QA.md) before review and after changes. Put neutral questions and output conditions in the cut's review.md. Never expand a worker's packet or give reviewers direction files.
+
+For a new edit, adapt the installed skill’s `references/brief.md` into `work/ensemble-flow/<run-id>/brief.md`. A short request activates the same defaults as a full brief. Accept natural language instrument–credit pairs in any order. Preserve supplied spelling and literal GUEST. Ask only about missing or ambiguous pairs before assigning credits. Never import a previous lineup. On resume keep the Run’s approved brief unless the user changes it.
+
+Before dispatching A, C records this session’s credits, all numbered input MP4s, authorized photos and their purpose, selection and visual decisions, reference inventory and cache eligibility from the playbook, output and exceptions. Resolve any omissions before dispatch. Default to one chronological long-form YouTube film with original sound and copy-ready song starts. C checks the cut before independent review by D (viewing) and E (timing and framing), then follows the installed skill’s `references/finish.md` for revisions and delivery. Check `chapters.txt` against the selected master’s timeline, one timestamp and title per line, starting at 00:00. Label a separate opening when needed. Report unresolved serious defects as blockers.
 
 ## Project skill bindings
 

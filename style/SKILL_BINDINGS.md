@@ -17,6 +17,7 @@ Use the `ffmpeg-skill` guide and Project/.venv/bin/python -B with Project/.agent
 
 ### A · performance and reference evidence
 Read R/brief.md and use only its authorized sources, optional ingest and named eligible cache entries. Put all generated intermediates under R/analysis/evidence/<method>/ including temporary files. If a tool cannot stay there, skip it. Use read-only local playback or decoded frames instead. Cite source times and uncertainty in index, cue rows or references.md.
+- Map each take’s head, leads, accompaniment, trades and ending from observed cues. Mark uncertain forms unknown. Account for every selected reference in R/analysis/references.md including reuse and coverage limits.
 - Use watch for gestures and uncertain boundaries only with --engine local --no-whisper and confined output. Never auto-select an engine. Use the `ffmpeg` skill for local working proxies or audio extraction when needed.
 - Use beat-sync-editing for phrase endings and trades. For precise attacks use only the bundled music-to-video analyzer at Project/.agents/skills/music-to-video/scripts/analyze-beatgrid.py via Project/.venv/bin/python. Set TMPDIR to the assigned evidence directory for temporary audio. Treat the grid as hints. No tempo changes or interpolation.
 - For unclear speech only, use cached mlx-community/whisper-large-v3-mlx via Project/.venv/bin/mlx_whisper with HF_HUB_OFFLINE=1 on Metal, Korean JSON and a confined output directory. Confirm by ear, add source offset, omit full transcripts. Report unavailable speech evidence.
@@ -25,12 +26,12 @@ Read R/brief.md and use only its authorized sources, optional ingest and named e
 ## opus
 
 ### B · independent proposal
-Use video-editing for story structure and beat-sync-editing for the timing of reveals. Apply openmontage-cinematic to reactions, openmontage-video-editing to distinguish rests from dialogue and openmontage-enhancement-strategy to decide where to leave the picture clear. Tie decisions to A's cue IDs in R/direction/opus.md. No rendering or implementation research. Keep C's proposal closed.
+Propose a distinct idea per tune from the brief and observed solo or ensemble cues. Use video-editing for story structure and beat-sync-editing for the timing of reveals. Apply openmontage-cinematic to reactions, openmontage-video-editing to distinguish rests from dialogue and openmontage-enhancement-strategy to decide where to leave the picture clear. Tie decisions to A's cue IDs in R/direction/opus.md. No rendering or implementation research. Keep C's proposal closed.
 
 ## coordinator
 
 ### C · preparation and independent proposal
-Read AGENTS.md and style/OVERLAYS.md. Put eligible cache paths and IDs in the brief. Save direction/astra.md before opening B's work. Use beat-sync-editing for lead changes, openmontage-cinematic for eye trace and openmontage-enhancement-strategy for placement. Use remotion-markup and video-shotcraft for motion ideas.
+Read AGENTS.md and style/OVERLAYS.md. Apply the project brief defaults even for a lineup-only edit. Check reference coverage before direction. Independently propose a visual response to each tune and carry selected cues through edit and delivery. Put eligible cache paths and IDs in the brief. Save direction/astra.md before opening B's work. Use beat-sync-editing for lead changes, openmontage-cinematic for eye trace and openmontage-enhancement-strategy for placement. Use remotion-markup and video-shotcraft for motion ideas.
 For Shotcraft, look up the chosen card + style in [the manifest](shotcraft-manifest.json). Read the card at root/references/shots/<category>/<card>.md for intent. Use the manifest's source or alternate under root, never template paths or preview URLs. C may read the corresponding imports, catalog and docs/shotcraft.md. Skip unmatched entries. Preserve source and imports paths under cut/<V>/remotion/shotcraft/. Follow needs and the cut image instructions in docs/shotcraft.md. Adapt motion to the live cue and frame rate. Simplify or omit if resources are unavailable. No upstream workflows or installs. Record card/style and chosen file in edit.tsv origin during integration.
 
 ### C · combine and implement

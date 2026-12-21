@@ -9,10 +9,31 @@ The timestamps below belong to the reference videos. Look for the corresponding 
 | LAX · `NzxW8nxgENA` · 00:51–01:02, 01:31, 02:48 | The camera moves as letters stretch around the frame on a sustained syllable. | Rotate a phrase on a blank wall for the length of a horn note. Clear it on the breath. Shrink the ring if it crosses a player's hands. |
 | Time Traveler · `yhtcG79kPNw` · 00:12–00:15, 02:51, 03:22 | Narrow pixel labels and horizontal arrows identify players. Brief cheers and symbols respond to expressions. | After a real glance, place a short English aside beside the face. Clear it before the next entrance. Let the live exchange set the pace rather than copying the multicamera cut rate. |
 
+## Default reference coverage
+
+Unless the user specifies a selection, C lists every local reference video in `references/` in the brief with ID and path. The current seven are below. Preserve the global relative weights as creative influence only. Leave supporting references and new additions unweighted. Never allocate seconds or distribute a remainder.
+
+| Reference | ID | Influence |
+|---|---|---|
+| The Consouls | eu13tcc_nRs | 30 |
+| LAX | NzxW8nxgENA | 5 |
+| Time Traveler (KNOWER) | yhtcG79kPNw | 20 |
+| Feels Like Forever | M-Og8FKeBaI | 15 |
+| Give Me Something | MGH41AsjUp8 | 10 |
+| Phenom | DGwQZrDNLO8 | Supporting |
+| music genre： video game 2 | P3MBQciFeHo | Supporting |
+
+Use this exact analysis purpose across lineups unless the requested analysis changes:
+
+> Identify how a musical handoff, reaction or release motivates framing, timing, type, color and sound in a single-camera jazz film.
+
+Pass A the inventory, purpose, cache path and eligible IDs. For fresh analysis consider story, shot selection, pacing, dialogue continuity, transitions, typography, sound design, grade and atmosphere. Ask for the strongest one or two observed techniques per video, with timestamps, evidence, musical triggers, adaptations and limits. Keep creative choices separate from cached observations.
+
 ## Check the evidence before reuse
 
 1. C locates the video by ID in `references/`. Reuse an entry from `work/ensemble-flow/_refs/references.md` only if the ID, relative path, size in bytes, UTC modification time and analysis purpose all match and the supporting evidence is still available.
 2. A rechecks any other entries against footage authorized for the task. If a reference is missing, mark the observation unverified and base the decision on the current performance.
-3. Use the observations to direct the edit. Keep reference video and audio out of the finished film.
+3. After A returns, C accounts for every selected ID in `R/analysis/references.md` as reused, freshly analyzed or unverified with a reason. Resolve unexplained gaps before direction. Recheck uncertain matches, including missing evidence. Merge only supported entries into the shared cache, preserving unrelated entries and excluding session credits.
+4. Use the observations to direct the edit. Keep reference video and audio out of the finished film.
 
 These notes draw on `analysis/references.md` and `direction/rev03-direction.md` from `run_2005dd9c1e91`. In *Room for Three* rev.3, pixel asides stood apart from bold serif titles, framing followed individual players, and color and rhythm tied the shots together. New edits can use those ideas without access to the old Run.

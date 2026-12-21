@@ -2,6 +2,14 @@
 
 For each new Run, C writes the choices that suit this performance into `brief.md`. Follow the user's request first, then the project style, then the global visual defaults. Preserve the source footage and existing review boundaries. When resuming a Run, check what the user has already approved.
 
+## Build the film around the performance
+
+Review the full source inventory before editing. Note gaps in what could be heard or seen. Use photos only for their assigned purpose. Keep complete ensemble performances in recording order, including space left for a soloist. Remove tuning, false starts, unrelated conversation and stray practice sounds outside the music. A short exchange or rehearsal moment can open the film if it sets up what we hear next. Protect pickups, quiet passages and the room sound through the last decay.
+
+Follow the head, lead changes, bass chorus, trades and return as heard. A horn, piano or guitar may lead first, another may answer, then bass and drum exchanges may follow. Skip absent sections. Give each actual solo a visible point of focus. Try a moving crop into the attack, a rhythmic cut to the answering player or type shaped by the instrument’s phrase. During trades let the length of each reply determine when attention moves.
+
+Aim for the relaxed confidence of a live jazz room. Let each retained shot earn its place through story, emotion, rhythm or visual detail. Explore techniques beyond the examples below when the music suggests a better idea.
+
 ## What the first cut should show
 
 - **Musical phrasing.** Listen before cutting. Keep the pickup, rests, accompanied solos and final decay. Preserve the original audio and playback speed through every change of framing.

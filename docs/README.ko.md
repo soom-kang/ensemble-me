@@ -25,13 +25,11 @@ Orca에서 전역 스킬 [ensemble-flow v0.2.1](https://github.com/soom-kang/ens
 ## 새 합주 영상 편집하기
 
 1. Orca에서 이 프로젝트를 열고 `input/`에 촬영 순서대로 `01.MP4`, `02.MP4`처럼 번호를 붙인 원본을 넣습니다. 확장자는 대소문자를 구분하지 않습니다.
-2. `references/`에 제작 프롬프트에서 지정한 영상을 넣습니다. 촬영분마다 달라지는 연주자 이름, 크레딧, 원하는 연출은 프롬프트에 적습니다.
+2. `references/`에 레퍼런스 영상을 넣습니다. 기본 7개를 포함해 모든 영상을 분석하며 [재사용 기준](../style/REFERENCE_PLAYBOOK.md)을 충족하는 분석 결과는 다시 사용합니다. 오늘의 악기와 연주자 이름을 적고 이번에 바꿀 조건만 덧붙이세요.
 3. 프로젝트 루트에서 Codex의 `gpt-6.3-astra` 모델과 `xhigh` Effort를 선택하고 같은 세션에서 아래 형식으로 제작 요청을 입력합니다. 한 번의 제작 작업을 **Run**이라고 부릅니다.
 
 ```text
-/ensemble-flow
-
-[기존 영상 제작 프롬프트 전문]
+$ensemble-flow 오늘 연주자는 더블 베이스 (GUEST), 드럼 (GUEST), 피아노 (GUEST)야. 편집 진행해줘.
 ```
 
 완성된 영상 `master.mp4`와 YouTube 설명란에 넣을 곡별 시작 시각 `chapters.txt`는 `output/ensemble-flow/<run-id>/`에 저장합니다. 영상과 작업 기록은 로컬에 보관하며 YouTube에 자동으로 게시하지 않습니다.
