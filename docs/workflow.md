@@ -12,7 +12,7 @@
 
 [전역 스킬 설치 및 업데이트](../README.md#새-mac에서-환경-준비하기) · [아키텍처 그림](architecture.svg)
 
-저장소의 [전역 스킬 원본](../global-skills/ensemble-flow/)을 설치하면 C는 설치된 폴더에서 [역할별 지침](../global-skills/ensemble-flow/references/)과 [배포 스크립트](../global-skills/ensemble-flow/scripts/dispatch.sh)를 찾습니다. 실행 위치는 영상 프로젝트 루트입니다. Run 경로와 현재 프로젝트가 다르면 스크립트가 작업을 보내기 전에 중단합니다.
+별도 저장소의 [전역 스킬 원본](https://github.com/soom-kang/ensemble-flow/tree/e815eb69b5d4c738b5df6f5634783007bdbe0c2f/)을 설치하면 C는 설치된 폴더에서 [역할별 지침](https://github.com/soom-kang/ensemble-flow/tree/e815eb69b5d4c738b5df6f5634783007bdbe0c2f/references/)과 [배포 스크립트](https://github.com/soom-kang/ensemble-flow/blob/e815eb69b5d4c738b5df6f5634783007bdbe0c2f/scripts/dispatch.sh)를 찾습니다. 실행 위치는 영상 프로젝트 루트입니다. Run 경로와 현재 프로젝트가 다르면 스크립트가 작업을 보내기 전에 중단합니다.
 
 전역 `ensemble-flow`가 모델과 Effort, 작업 순서를 정합니다. 프로젝트의 [스킬 배정표](../style/SKILL_BINDINGS.md)는 각 역할이 어떤 판단을 내릴 때 어떤 스킬을 읽을지 정합니다. 작업에 필요한 지침과 읽거나 쓸 수 있는 파일을 묶은 문서를 **작업 패킷**이라고 부릅니다.
 
@@ -24,7 +24,7 @@
 
 ## 한 모델이 두 번 등장하는 이유
 
-한 편의 제작 작업을 Run이라고 부릅니다. 아래는 전역 `ensemble-flow` v0.2.0의 배정표입니다. Effort는 각 세션에 지정한 추론 강도입니다. C는 처음부터 납품까지 같은 세션을 유지합니다. H는 대량 분류를 요청할 때만 참여합니다.
+한 편의 제작 작업을 Run이라고 부릅니다. 아래는 전역 `ensemble-flow` v0.2.1의 배정표입니다. Effort는 각 세션에 지정한 추론 강도입니다. C는 처음부터 납품까지 같은 세션을 유지합니다. H는 대량 분류를 요청할 때만 참여합니다.
 
 | 세션 | 역할 | Orca Agent | Model ID | Effort |
 |---|---|---|---|---|

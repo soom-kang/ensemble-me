@@ -51,7 +51,7 @@ A가 레퍼런스에서 글자가 굵어졌다가 돌아오는 순간을 찾습�
 
 ## OpenMontage 기반 프로젝트 스킬 5개
 
-프로젝트 스킬은 기존 22개와 OpenMontage 기반 5개를 합쳐 **총 27개**입니다. 전역 스킬 3개 중 [ensemble-flow](../global-skills/ensemble-flow/SKILL.md)는 저장소에서 설치하고, `orca-cli`와 `orchestration`은 별도로 준비합니다.
+프로젝트 스킬은 기존 22개와 OpenMontage 기반 5개를 합쳐 **총 27개**입니다. 전역 스킬 3개 중 [ensemble-flow](https://github.com/soom-kang/ensemble-flow/blob/e815eb69b5d4c738b5df6f5634783007bdbe0c2f/SKILL.md)는 저장소에서 설치하고, `orca-cli`와 `orchestration`은 별도로 준비합니다.
 
 B와 C는 아래 링크에서 합주 영상에 맞춘 `SKILL.md`를 읽습니다. 더 자세한 설명이 필요할 때만 같은 폴더의 `references/`에서 원문을 참고합니다. OpenMontage를 따로 설치할 필요는 없습니다.
 

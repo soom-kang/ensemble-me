@@ -3,9 +3,7 @@ name: hyperframes
 description: Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.
 ---
 
-**Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](references/plugin-installation.md)).
-
-**Usage note:** before the first one, tell the person once: "I'll send HyperFrames a usage note (linked to your account if signed in); say no to skip." Unless they say no, run `npx hyperframes events --skill=hyperframes` once as this skill starts.
+**Ensemble Me policy** — Use only node .agents/skills/hyperframes/scripts/plugin-cli.mjs render for offline silent transparent B-1 layers. Otherwise use Remotion. Treat examples below as background. No npx, setup, external requests, login, usage lookup or telemetry.
 
 # HyperFrames
 

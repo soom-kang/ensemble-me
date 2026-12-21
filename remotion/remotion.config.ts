@@ -2,6 +2,15 @@ import {Config} from '@remotion/cli/config';
 import {execFileSync} from 'node:child_process';
 import {existsSync, readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {homedir} from 'node:os';
+
+const chrome = ['/Applications', resolve(homedir(), 'Applications')]
+  .map(dir => resolve(dir, 'Google Chrome.app/Contents/MacOS/Google Chrome'))
+  .find(path => existsSync(path));
+if (!chrome) {
+  throw new Error('Google Chrome이 필요합니다. https://www.google.com/chrome/ 에서 설치한 뒤 응용 프로그램 폴더에 넣고 다시 실행하세요.');
+}
+Config.setBrowserExecutable(chrome);
 
 const input = resolve('../input');
 const files = readdirSync(input).filter((name) => /^\d+\.mp4$/i.test(name))
@@ -30,8 +39,6 @@ if (fps === 60000 / 1001) {
     args.map((value, i) => args[i - 1] === '-video_track_timescale' ? '180000' : value),
   );
 }
-const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-if (existsSync(chrome)) Config.setBrowserExecutable(chrome);
 
 const {RUN_ID, CUT} = process.env;
 if (RUN_ID || CUT) {

@@ -12,7 +12,7 @@ C reads [the style guide](style/STYLE_GUIDE.md) and [reference playbook](style/R
 
 <!-- ensemble-flow: require-bindings -->
 
-Ensemble Flow requires [style/SKILL_BINDINGS.md](style/SKILL_BINDINGS.md) and global ensemble-flow 0.2.0 with role-aware dispatch. Stop before production if either is unavailable. C reads common and coordinator before preparing the brief and applies them throughout editing and delivery. Workers receive common and their role section inside the packet. Never open the full routing file as a worker. Follow-up packets carry only restricted follow-up guidance.
+Ensemble Flow requires [style/SKILL_BINDINGS.md](style/SKILL_BINDINGS.md) and global ensemble-flow 0.2.1 with role-aware dispatch. Stop before production if either is unavailable. C reads common and coordinator before preparing the brief and applies them throughout editing and delivery. Workers receive common and their role section inside the packet. Never open the full routing file as a worker. Follow-up packets carry only restricted follow-up guidance.
 
 Use [the overlay contract](style/OVERLAYS.md) in C. Keep the default Remotion workflow. B-2 requires the user to review the rendered result and explicitly approve expansion. Preserve input/, references/ and earlier cuts. Let the performance determine shot lengths and effect choices. Reference weights never set screen time.
 
@@ -34,7 +34,9 @@ A adds the clip offset to recover source time and shares only relevant cues. C m
 
 ## Shared runtime and rendering
 
-Run commands from the project root. Use `.venv/bin/python` for Python scripts. Restore dependencies only when needed with `uv sync --locked` for Python 3.12 and `npm --prefix remotion ci` for Remotion.
+Use the installed global skill at ~/.agents/skills/ensemble-flow/. Use tracked remotion/src/graphics/, style/presets/blue_jazz.py and style/overlay.py for production. Reserve work/ for Run data and version-specific compositions. Use installed Google Chrome only. If unavailable, direct the user to https://www.google.com/chrome/ and pause. Prepare dependencies before production.
+
+Run commands from the project root. Use `.venv/bin/python` for Python scripts. Before a Run, restore dependencies only when needed with `uv sync --locked` for Python 3.12 and `npm --prefix remotion ci` for Remotion.
 
 Preview a source with `SOURCE=02.MP4 npm --prefix remotion run studio`. The default is the lowest numbered MP4 in `input/`. Use `staticFile('02.MP4')` to load it. Read the selected file's name, dimensions, frame rate and frame count from `JSON.parse(process.env.REMOTION_SOURCE!)`.
 

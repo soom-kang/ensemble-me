@@ -1,26 +1,13 @@
 #!/usr/bin/env bash
 set -eu
 umask 077
-
-repo=$(cd "$(dirname "$0")/.." && pwd)
-parent="${HOME:?}/.agents/skills"
-target="$parent/ensemble-flow"
-mkdir -p "$parent"
-stage=$(mktemp -d "$parent/.ensemble-install.XXXXXX")
-cp -R "$repo/global-skills/ensemble-flow" "$stage/ensemble-flow"
-
-backup=
-if [[ -e "$target" || -L "$target" ]]; then
-  mkdir -p "$HOME/.agents/backups"
-  backup=$(mktemp -d "$HOME/.agents/backups/ensemble-flow.XXXXXX")
-  mv "$target" "$backup/ensemble-flow"
-  printf 'Previous installation: %s\n' "$backup/ensemble-flow"
-fi
-if ! mv "$stage/ensemble-flow" "$target"; then
-  if [[ -n "$backup" && ! -e "$target" && ! -L "$target" ]]; then
-    mv "$backup/ensemble-flow" "$target"
-  fi
-  exit 1
-fi
-rmdir "$stage"
-printf 'Installed: %s\n' "$target"
+# ensemble-flow v0.2.1
+revision=e815eb69b5d4c738b5df6f5634783007bdbe0c2f
+temp=$(mktemp -d)
+trap 'rm -rf -- "${temp:?}"' EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+git clone --quiet --no-checkout https://github.com/soom-kang/ensemble-flow.git "$temp/source"
+git -C "$temp/source" checkout --quiet --detach "$revision"
+bash "$temp/source/scripts/install.sh"
