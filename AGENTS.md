@@ -2,6 +2,10 @@
 
 When the user invokes `/ensemble-flow` with the original production prompt, session C follows the global `ensemble-flow` skill and its Orca guides. If you received a Task and Dispatch, follow that packet only. Stay within its inputs, outputs and review boundaries. Never launch a second flow.
 
+## Project style for a new edit
+
+C reads [the style guide](style/STYLE_GUIDE.md) and [reference playbook](style/REFERENCE_PLAYBOOK.md) before writing the brief. Apply the current user request first, then project taste, then global visual defaults. Carry the concrete choices and exceptions into the brief for A and B. Keep the proposals independent. Record the musical cue, this film's variation and repetition to avoid when combining direction. For common graphics, pass the complete cue list to defineGraphics at module load before registerRoot, including cues inside later Sequences. Use [visual QA](style/VISUAL_QA.md) before review and after changes. Put neutral questions and output conditions in the cut's review.md. Never expand a worker's packet or give reviewers direction files.
+
 ## Choose skills as you work
 
 Find your session and current task below. Treat the skill names in the prompt as options. Open `.agents/skills/<name>/SKILL.md` when it helps you make a specific decision. Follow only the references needed for that decision. Skip the rest, even if another session used them.
