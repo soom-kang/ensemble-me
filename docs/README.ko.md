@@ -2,9 +2,9 @@
 
 # Ensemble Me
 
-[English](../README.md) · **한국어** · [v1.0.0 릴리즈](https://github.com/soom-kang/ensemble-me/releases/tag/v1.0.0) · [설치와 업데이트](#새-mac에서-환경-준비하기) · [MIT](../LICENSE)
+[English](../README.md) · **한국어** · [v1.1.0 릴리즈](https://github.com/soom-kang/ensemble-me/releases/tag/v1.1.0) · [설치와 업데이트](#새-mac에서-환경-준비하기) · [MIT](../LICENSE)
 
-**Ensemble Me v1.0.0은 AI로 합주 영상을 편집하는 하네스입니다.** 고정 카메라 한 대로 촬영한 재즈 합주에서 연주자의 눈맞춤과 악기 간 응답을 찾아 구도와 컷을 정합니다. 연주 속도와 원음은 그대로 유지합니다.
+**Ensemble Me v1.1.0은 AI로 합주 영상을 편집하는 하네스입니다.** 고정 카메라 한 대로 촬영한 재즈 합주에서 연주자의 눈맞춤과 악기 간 응답을 찾아 구도와 컷을 정합니다. 연주 속도와 원음은 그대로 유지합니다.
 
 Orca에서 전역 스킬 [ensemble-flow v0.2.1](https://github.com/soom-kang/ensemble-flow/tree/e815eb69b5d4c738b5df6f5634783007bdbe0c2f)와 함께 사용합니다. 전역 스킬은 모델과 작업 순서를 정하고, Ensemble Me는 스킬 27개의 사용 조건과 연출 기준, 렌더링 환경을 제공합니다.
 

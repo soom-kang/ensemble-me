@@ -2,9 +2,9 @@
 
 # Ensemble Me
 
-**English** · [한국어](docs/README.ko.md) · [v1.0.0 release](https://github.com/soom-kang/ensemble-me/releases/tag/v1.0.0) · [Mac setup](#set-up-a-mac) · [MIT](LICENSE)
+**English** · [한국어](docs/README.ko.md) · [v1.1.0 release](https://github.com/soom-kang/ensemble-me/releases/tag/v1.1.0) · [Mac setup](#set-up-a-mac) · [MIT](LICENSE)
 
-**Ensemble Me v1.0.0 is an AI editing harness for rehearsal videos.** It turns a single fixed-camera recording into a film and a chapter list. A glance between players can hold a wide shot. A drum reply can bring both hands into a split screen. The edit preserves the original sound and performance speed.
+**Ensemble Me v1.1.0 is an AI editing harness for rehearsal videos.** It turns a single fixed-camera recording into a film and a chapter list. A glance between players can hold a wide shot. A drum reply can bring both hands into a split screen. The edit preserves the original sound and performance speed.
 
 Use it in Orca with the global [ensemble-flow v0.2.1 skill](https://github.com/soom-kang/ensemble-flow/tree/e815eb69b5d4c738b5df6f5634783007bdbe0c2f). The skill assigns models and sequences the work. Ensemble Me supplies the editing rules, 27 project skills and local rendering tools.
 

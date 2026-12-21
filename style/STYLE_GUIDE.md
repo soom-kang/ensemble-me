@@ -1,27 +1,29 @@
 # Ensemble Me · Retro Jazz Session
 
-For each new Run, C writes the choices that suit this performance into `brief.md`. Follow the user's request first, then the project style, then the global visual defaults. Preserve the source footage and existing review boundaries. When resuming a Run, check what the user has already approved.
+Before every new brief, C reads all four guides and the [reference playbook](REFERENCE_PLAYBOOK.md). These defaults apply to new Runs even with just a lineup. On resume keep the existing Run’s brief even for unapproved cuts. Apply new defaults only where explicitly requested.
 
-## Build the film around the performance
+- [Editing foundation](EDITING_FOUNDATION.md) covers take selection, solos, framing, split screens and cadence.
+- [Typography](TYPOGRAPHY.md) covers English lettering, motion and distribution.
+- [Humor and personality](HUMOR_AND_PERSONALITY.md) covers the moment, target and voice of a comment.
+- [Mood and feel](MOOD_AND_FEEL.md) covers the room’s atmosphere, color and pacing.
 
-Review the full source inventory before editing. Note gaps in what could be heard or seen. Use photos only for their assigned purpose. Keep complete ensemble performances in recording order, including space left for a soloist. Remove tuning, false starts, unrelated conversation and stray practice sounds outside the music. A short exchange or rehearsal moment can open the film if it sets up what we hear next. Protect pickups, quiet passages and the room sound through the last decay.
+Resolve creative conflicts in this order. Keep compatible choices from every level. Preserve original audio, speed and packet boundaries throughout.
 
-Follow the head, lead changes, bass chorus, trades and return as heard. A horn, piano or guitar may lead first, another may answer, then bass and drum exchanges may follow. Skip absent sections. Give each actual solo a visible point of focus. Try a moving crop into the attack, a rhythmic cut to the answering player or type shaped by the instrument’s phrase. During trades let the length of each reply determine when attention moves.
+1. Explicit direction for this Run. If “no captions” is ambiguous, C asks whether it includes titles and editorial graphics.
+2. Retro English lettering, KNOWER-led individual cuts and 24 fps base cadence.
+3. Bold Blue Jazz, synchronized panels for entrances or overlapping replies and frequent kinetic graphics.
+4. Overall reference influence and ensemble balance.
+5. Global visual defaults.
 
-Aim for the relaxed confidence of a live jazz room. Let each retained shot earn its place through story, emotion, rhythm or visual detail. Explore techniques beyond the examples below when the music suggests a better idea.
+## Run context
 
-## What the first cut should show
+C coordinates and edits using the installed ensemble-flow references/brief.md as the global template. A analyzes sources and assigns cue IDs. B proposes direction independently of C. D reviews the viewing experience and E reviews timing and framing. Each worker follows only its assigned instructions and authorized inputs (packet).
 
-- **Musical phrasing.** Listen before cutting. Keep the pickup, rests, accompanied solos and final decay. Preserve the original audio and playback speed through every change of framing.
-- **Individual players.** Favor close-ups. Follow a glance across the room or pull back from an instrument to a face. Some loss of sharpness is fine. Reframe if the viewer loses sight of the fingers, sticks or valves making the sound. Stay wide when a shared glance tells the story.
-- **Ensemble entrances.** Open one panel as each player joins. Every panel must show the same instant. If the hands become hard to read, use two panels or follow the handoff in one moving shot.
-- **Color.** Pair blue shadows with warm highlights. Compare the same frame untreated and at [Blue Jazz](VISUAL_QA.md) strengths 0.5 and 1. Back off if skin turns gray or fine detail disappears in brass or dark instruments.
-- **Motion.** Start at 24 fps. Consider 30 fps for a moving crop and 60 fps for a fast gesture where the source supports it. For 59.94 fps footage, the high-rate sections can stay at 60000/1001 fps. Derive presentation times from the original audio clock. Never interpolate frames or change playback speed.
-- **English on-screen text.** Keep rhythmic graphics in play throughout the performance. Let circular lettering unfold over a sustained note. Answer a short fill with pixel lettering and an arrow. Leave room for moving hands. Verify dialogue against the recording before translating it into English. Keep editorial asides distinct from quotations. Omit uncertain words.
+R is `work/ensemble-flow/<run-id>`, V the cut version and songId A’s performance ID (such as S001). Find timeline.tsv and review.md in `R/cut/<V>/`. See [project instructions](../AGENTS.md) for setup and rendering.
 
 ## Find a different idea for each tune
 
-Start with something A saw or heard in this take. Then consult the [reference playbook](REFERENCE_PLAYBOOK.md). B and C each develop a proposal before opening the other's. When combining them, C records the cue, the chosen variation and the repetition to avoid in the Run's existing direction notes.
+Start with something A saw or heard in this take. Then consult the [reference playbook](REFERENCE_PLAYBOOK.md). B and C each develop a proposal before opening the other's. When combining them, C records the cue, the chosen variation and the repetition to avoid in the matching cueId row of `direction/edit.tsv` under `origin`.
 
 | Musical cue | Variation for this take | Repetition to avoid |
 | --- | --- | --- |
@@ -32,6 +34,12 @@ Use fresh techniques when the performance calls for them. Leave shot ratios and 
 
 ## Sample passage for `brief.md`
 
-> Keep the phrases intact and preserve the original audio. Move between faces and hands, then open up the frame when another player joins. Keep the shadows blue and the skin tones and brass warm. Use English text and rhythmic graphics throughout the set. Start at 24 fps and consider 30 or 60 fps for movement and fast gestures where the footage allows. For this take, find the glance before the reply and mark when the reply actually begins.
+In the Run’s `brief.md` Editing item specify the default shot, split trigger, wide entry and return, and scoped exceptions (for example, a requested full view for one tune only). Before analysis, write one decision per area, its reference question and any exception. Leave source timing open until A supplies evidence.
+
+> - Editing — Start with KNOWER singles at 24 fps. Add Feels Like Forever panels for overlapping answers. Where does a whole-band gesture require a brief wide, and when can we return to one player? Use The Consouls for layout and Give Me Something for timing.
+> - Typography — Carry large English lettering beyond the opening. How does LAX release a held note?
+> - Humor — Watch for a reply that earns an arrow. How long does KNOWER wait after the cut?
+> - Mood — Keep Blue Jazz bold. Where does Feels Like Forever hold on a reaction?
+> - Run exception — Keep the opening exchange clear of editorial text.
 
 Add the lineup, source paths, credits, analysis purpose and any exceptions requested for this Run. Follow the [review checklist](VISUAL_QA.md). Carry feedback into the project defaults only when it applies across tunes and the user agrees.

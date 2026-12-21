@@ -6,7 +6,7 @@ When the user requests an edit with `$ensemble-flow` or `/ensemble-flow`, even w
 
 ## Project style for a new edit
 
-C reads [the style guide](style/STYLE_GUIDE.md) and [reference playbook](style/REFERENCE_PLAYBOOK.md) before writing the brief. Apply the current user request first, then project taste, then global visual defaults. Carry the concrete choices and exceptions into the brief for A and B. Keep the proposals independent. Record the musical cue, this film's variation and repetition to avoid when combining direction. For common graphics, pass the complete cue list to defineGraphics at module load before registerRoot, including cues inside later Sequences. Use [visual QA](style/VISUAL_QA.md) before review and after changes. Put neutral questions and output conditions in the cut's review.md. Never expand a worker's packet or give reviewers direction files.
+Before writing the brief for every new edit, C reads [the style guide](style/STYLE_GUIDE.md), all four guides listed there and the [reference playbook](style/REFERENCE_PLAYBOOK.md). If any required guide is missing, report its path and stop before dispatch. Apply the current user request first, then project taste, then global visual defaults. Carry the concrete choices and exceptions into the brief for A and B. Keep the proposals independent. Record the musical cue, this film's variation and repetition to avoid when combining direction. For common graphics, pass the complete cue list to defineGraphics at module load before registerRoot, including cues inside later Sequences. Use [visual QA](style/VISUAL_QA.md) before review and after changes. Put neutral questions and output conditions in the cut's review.md. Never expand a worker's packet or give reviewers direction files.
 
 For a new edit, adapt the installed skill’s `references/brief.md` into `work/ensemble-flow/<run-id>/brief.md`. A short request activates the same defaults as a full brief. Accept natural language instrument–credit pairs in any order. Preserve supplied spelling and literal GUEST. Ask only about missing or ambiguous pairs before assigning credits. Never import a previous lineup. On resume keep the Run’s approved brief unless the user changes it.
 
@@ -40,7 +40,7 @@ A adds the clip offset to recover source time and shares only relevant cues. C m
 
 Use the installed global skill at ~/.agents/skills/ensemble-flow/. Use tracked remotion/src/graphics/, style/presets/blue_jazz.py and style/overlay.py for production. Reserve work/ for Run data and version-specific compositions. Use installed Google Chrome only. If unavailable, direct the user to https://www.google.com/chrome/ and pause. Prepare dependencies before production.
 
-Run commands from the project root. Use `.venv/bin/python` for Python scripts. Before a Run, restore dependencies only when needed with `uv sync --locked` for Python 3.12 and `npm --prefix remotion ci` for Remotion.
+Run commands from the project root. Use `.venv/bin/python` for Python scripts. Only during pre-Run setup, C may restore missing dependencies with `uv sync --locked` for Python 3.12 and `npm --prefix remotion ci` for Remotion. If setup cannot finish, pause before starting. During a Run, no role installs dependencies.
 
 Preview a source with `SOURCE=02.MP4 npm --prefix remotion run studio`. The default is the lowest numbered MP4 in `input/`. Use `staticFile('02.MP4')` to load it. Read the selected file's name, dimensions, frame rate and frame count from `JSON.parse(process.env.REMOTION_SOURCE!)`.
 
