@@ -27,7 +27,7 @@ C는 [카탈로그](../.agents/skills/video-shotcraft/gallery/api/library.json)�
 
 ### 컷별 이미지 경로
 
-`staticFile()`은 `input/`을 기준으로 읽습니다. 원본 폴더는 그대로 두고 허용된 이미지를 `cut/<V>/remotion/assets/`에 둡니다. 예를 들어 같은 컷의 `remotion/index.ts`에서 `import stage from './assets/stage.png'`로 가져온 URL을 장면에 전달합니다. 다른 폴더에서 가져올 때는 상대 경로를 맞춥니다.
+`staticFile()`은 현재 시도의 `media/`에서 읽습니다. 기존 미리보기에서는 `input/`을 사용합니다. 원본 폴더는 그대로 두고 허용된 이미지를 `cut/<V>/attempts/<attempt>/remotion/assets/`에 둡니다. 예를 들어 같은 컷의 `remotion/index.ts`에서 `import stage from './assets/stage.png'`로 가져온 URL을 장면에 전달합니다. 다른 폴더에서 가져올 때는 상대 경로를 맞춥니다.
 
 - 일반 이미지와 CSS 배경은 가져온 URL을 직접 씁니다. 파일명이 동적으로 바뀌면 이름별로 가져온 URL을 매핑합니다.
 - [PageCam2D](../.agents/skills/video-shotcraft/demos/_fixtures/PageCam2D.tsx)는 `src={{ imported: stage }}`로 받습니다. 문자열을 넘기면 기존처럼 `staticFile()`을 사용합니다. 하위 요소의 `staticFile()`도 각각 교체합니다.

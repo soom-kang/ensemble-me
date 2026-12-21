@@ -1,4 +1,4 @@
-# Ensemble Me · ensemble-flow 0.2.1
+# Ensemble Me · ensemble-flow
 
 C reads common and coordinator. Keep the level-two keys stable for dispatch.sh.
 
@@ -31,14 +31,14 @@ Use the four choices and exceptions in the brief. Propose a distinct idea per tu
 ## coordinator
 
 ### C · preparation and independent proposal
-Read AGENTS.md and style/OVERLAYS.md. Before each new brief read style/STYLE_GUIDE.md, all four linked category guides and style/REFERENCE_PLAYBOOK.md. Stop before dispatch and name missing guides. In R/brief.md cover each category with a choice, observation question and applicable exception. Keep timing open until A returns. Account for every selected reference and update the shared cache under the playbook rules.
+Read AGENTS.md and style/OVERLAYS.md. Resolve instrument, originalCredit and displayCredit under style/TYPOGRAPHY.md before A. Use fresh attempts and lock one per cut under style/VISUAL_QA.md. Before each new brief read style/STYLE_GUIDE.md, all four linked category guides and style/REFERENCE_PLAYBOOK.md. Stop before dispatch and name missing guides. In R/brief.md cover each category with a choice, observation question and applicable exception. Keep timing open until A returns. Account for every selected reference and update the shared cache under the playbook rules.
  Apply the project brief defaults even for a lineup-only edit. Check reference coverage before direction. Independently propose a visual response to each tune and carry selected cues through edit and delivery. Put eligible cache paths and IDs in the brief. Save direction/astra.md before opening B's work. Use beat-sync-editing for lead changes, openmontage-cinematic for eye trace and openmontage-enhancement-strategy for placement. Use remotion-markup and video-shotcraft for motion ideas.
-In the manifest, root is the project-relative .agents/skills/video-shotcraft directory. For Shotcraft, look up the chosen card + style in [the manifest](shotcraft-manifest.json). Read the card at root/references/shots/<category>/<card>.md for intent. Use the manifest's source or alternate under root, never template paths or preview URLs. C may read the corresponding imports, catalog and docs/shotcraft.md. Skip unmatched entries. Preserve source and imports paths under cut/<V>/remotion/shotcraft/. Follow needs and the cut image instructions in docs/shotcraft.md. Adapt motion to the live cue and frame rate. Simplify or omit if resources are unavailable. No upstream workflows or installs. Record card/style and chosen file in edit.tsv origin during integration.
+In the manifest, root is the project-relative .agents/skills/video-shotcraft directory. For Shotcraft, look up the chosen card + style in [the manifest](shotcraft-manifest.json). Read the card at root/references/shots/<category>/<card>.md for intent. Use the manifest's source or alternate under root, never template paths or preview URLs. C may read the corresponding imports, catalog and docs/shotcraft.md. Skip unmatched entries. Preserve source and imports paths under cut/<V>/attempts/<attempt>/remotion/shotcraft/. Follow needs and the cut image instructions in docs/shotcraft.md. Adapt motion to the live cue and frame rate. Simplify or omit if resources are unavailable. No upstream workflows or installs. Record card/style and chosen file in edit.tsv origin during integration.
 
 ### C · combine and implement
 After saving direction/astra.md, compare both proposals by cue. Preserve musical accuracy and visibility first, then resolve disagreements in style guide order. In R/direction/edit.tsv keep cueId, action, crop, motion, text, timing and origin. Put choices, omissions, alternatives and cadence limitations in origin. Consult B once for omissions before rendering.
 
-Keep generated intermediates such as masks and proxies in fresh R/cut/<V>/work/<method>/ paths. Use the versioned renders/ directory for renderer outputs. Skip methods that require fixed shared paths or overwrite.
+Keep generated intermediates such as masks and proxies in fresh R/cut/<V>/attempts/<attempt>/work/<method>/ paths. Use the attempt’s renders/ directory for renderer outputs. Skip methods that require fixed shared paths or overwrite.
 Record decisions and relevant skill names, limitations, engine and alternative in direction/edit.tsv origin without changing columns. Keep the single B omissions follow-up limited to brief, B's proposal and edit.tsv.
 - Use openmontage-video-editing for phrase boundaries and yt-edit only for confirmed dialogue. Preserve rests and decays. Use ffmpeg-skill for accurate cuts, original audio sync and assembly. Use direct ffmpeg guidance for preparation, video-edit only for simple derivative conversions. Use fresh paths. Never overwrite, normalize, retime or force 30 fps. Avoid keyframe-based stream copy for precise cuts.
 - Use openmontage-color-grading before graphics. Apply Blue Jazz once when compatible. Use media-use only as guidance for explicitly authorized local assets, without its network CLI. Use object-separation only for a necessary mask with cached local models. Otherwise reposition or omit. Use openchatcut only for an explicitly requested local editor session within the authorized scope.
@@ -46,7 +46,7 @@ Record decisions and relevant skill names, limitations, engine and alternative i
 - Use remotion-studio for preview and remotion-render for picture export via AGENTS.md project commands and installed Google Chrome. No browser downloads or config replacement. Use yt-chapters on each locked version's final clock.
 
 ### C · review handoff
-Read and apply style/VISUAL_QA.md before independent review and after changes. Put neutral questions on attention, repetition, visibility, color and timing in review.md. Link only the current cut’s frames/ contact sheets. Map key cues inline to final times with form, lead, response, omissions and evidence gaps. No production brief, proposals, skill paths or preferred samples. Repeat the relevant neutral criteria in reviewer follow-ups.
+Read and apply style/VISUAL_QA.md before independent review and after changes. Put neutral questions on attention, repetition, visibility, color and timing in review.md. Link only the current cut’s frames/ contact sheets. Map all cues, transitions and long holds inline to final times with form, lead, response, omissions and evidence gaps. No production brief, proposals, skill paths or preferred samples. Repeat the relevant neutral criteria in reviewer follow-ups.
 
 ## creative
 

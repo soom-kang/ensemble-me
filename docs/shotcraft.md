@@ -27,7 +27,7 @@ Read `needs` for each selected style.
 
 ### Images for one cut
 
-`staticFile()` reads from `input/`. Keep that folder untouched. Put authorized images in `cut/<V>/remotion/assets/`. In that cut’s `remotion/index.ts`, use `import stage from './assets/stage.png'` and pass the URL to the scene. Adjust relative paths in nested files.
+`staticFile()` reads from the current attempt’s `media/` (legacy preview uses `input/`). Keep that folder untouched. Put authorized images in `cut/<V>/attempts/<attempt>/remotion/assets/`. In that cut’s `remotion/index.ts`, use `import stage from './assets/stage.png'` and pass the URL to the scene. Adjust relative paths in nested files.
 
 - Use imported URLs directly for ordinary images and CSS backgrounds. Map dynamic names to imported URLs.
 - Pass `src={{ imported: stage }}` to [PageCam2D](../.agents/skills/video-shotcraft/demos/_fixtures/PageCam2D.tsx). A string still goes through `staticFile()`. Replace nested calls as well.

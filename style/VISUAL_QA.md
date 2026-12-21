@@ -16,7 +16,7 @@ Before independent review and after changes, inspect every full and group shot w
 
 Check splits for matching instants, readable hands, eye continuity and a natural return to the lead. No tune needs a prescribed mix. Identify any unchecked ranges and keep editorial reasoning private. D and E receive only neutral questions and authorized review material.
 
-The shell snippets below are standalone examples outside a Run. During production use the actual source and fresh directories under `R/cut/<V>/work/<method>/` instead of system temporary paths. Keep outputs under the version’s `renders/` directory.
+The preview and transparent example commands below are for use outside a Run. During production use the actual source and fresh directories under `R/cut/<V>/attempts/<attempt>/work/<method>/` instead of system temporary paths. Keep outputs under the attempt’s `renders/` directory.
 
 ## Blue Jazz
 
@@ -39,7 +39,7 @@ For a production cut, use [blue_jazz.py](presets/blue_jazz.py) before compositin
 
 ## Transparent graphics
 
-Run this example with both `RUN_ID` and `CUT` unset.
+Run this example with `RUN_ID`, `CUT` and `ATTEMPT` unset.
 
 ```sh
 D=$(mktemp -d)
@@ -49,10 +49,10 @@ mkdir "$D/empty"
   --public-dir="$D/empty" --concurrency=3)
 ```
 
-The [example](../remotion/src/graphics/example.tsx) renders a six-second transparent layer at 960×540 and 24 fps. For a real cut, use the cut’s Root to register the composition at the selected picture dimensions and output cadence, with duration derived from the cut timeline. Follow the [project render commands](../AGENTS.md#shared-runtime-and-rendering). The following fragment defines the graphics layer only. Put the following TSX in `work/ensemble-flow/<run-id>/cut/<version>/remotion/` and call `registerRoot(Root)` directly in that cut's `index.ts`.
+The [example](../remotion/src/graphics/example.tsx) renders a six-second transparent layer at 960×540 and 24 fps. For a real cut, use the cut’s Root to register the composition at the selected picture dimensions and output cadence, with duration derived from the cut timeline. Follow the [project render commands](../AGENTS.md#shared-runtime-and-rendering). The following fragment defines the graphics layer only. Put the following TSX in `work/ensemble-flow/<run-id>/cut/<version>/attempts/<attempt>/remotion/` and call `registerRoot(Root)` directly in that attempt's `index.ts`. Only a legacy cut without attempts uses six parent traversals instead of eight.
 
 ```tsx
-import {defineGraphics, PixelCallout, CircularType} from '../../../../../../remotion/src/graphics';
+import {defineGraphics, PixelCallout, CircularType} from '../../../../../../../../remotion/src/graphics';
 
 const cues = defineGraphics([
   {kind: 'circle', text: 'LOW END • LOW END • ', x: 0.23, y: 0.37, size: 34,
@@ -91,3 +91,27 @@ In `review.md`, supply the actual resolution, frame rates by section and song st
 C shares only materials allowed by each packet. Keep the direction notes and the other reviewer's comments private. For each final-cut timestamp, record the observation, why the shot stayed or changed, the recheck result and anything still unverified.
 
 Check for abrupt color shifts between tunes. Look beyond the opening for individual shots and graphics. Ask what musical event justifies each repeated effect. At the first screening, ask the user whether the choices feel fresh and hold their attention.
+
+## Production and lock
+
+Use the attempt directory A from [AGENTS.md](../AGENTS.md) for new Runs. Preserve the original contract for existing Runs. Only C stages and locks outputs.
+
+1. List only brief-authorized numbered recordings needed for this attempt. Reserve 12,000,000 bytes per second of each complete source (80 Mbit/s plus 20%) and additional space for picture, candidate, confirmed copies and other assets. Estimate using FFprobe durations and available storage on the attempt volume. Stop on insufficient space and report the required space and path. Keep earlier attempts.
+2. Choose strength from the comparisons above. Run the production command for each used original, matching filename and case. For example:
+
+```sh
+.venv/bin/python scripts/prepare-grade.py input/01.MP4 "$A/media/01.MP4" --strength 1
+```
+
+3. Require exit 0 and Prepared for every source. Record strength, fps, frame count and videoMinusAudioSec in direction/edit.tsv origin. The silent full-length intermediate starts at zero. Nonzero exit blocks rendering. Investigate missing metadata, cadence, space or encoding errors before another attempt. Never retag, force VFR to CFR or fall back to ungraded originals. Stage only additional authorized stills as regular files. Use this media for both Studio and render. Compare skin, brass, shadows and graphic contrast directly. Use fresh attempts on quality loss.
+4. Render as in AGENTS.md. Keep the 24 fps default. For 60000/1001 inspect actual FFmpeg arguments and output PTS. SOURCE selects metadata for one recording, not proof of composition cadence. At 180000 ticks/s expect 3003 ticks per frame. If unsupported, return to 24 fps and inspect sync. Do not change speed.
+5. Build timeline.tsv in the attempt using half-open integer millisecond ranges. Map each retained passage once in playback order. Overlapping reactions never duplicate audio. Use the original first audio stream. Convert source boundaries relative to first video PTS to seconds from the first audio sample using sourceMs/1000 + videoMinusAudioSec. Check coverage including internal gaps. Report missing ranges and pause for user direction. Preserve recorded silence. Never pad or move audio to hide missing coverage.
+6. For each boundary use floor(seconds × sample_rate + 0.5), sharing the same rounded sample at adjacent cuts. Apply FFmpeg atrim start_sample/end_sample and asetpts=PTS-STARTPTS, then concat in playback order. Map only picture video (copy) and joined original sound (AAC) into a fresh candidate.mp4 with -n. Never normalize, retime or use -shortest. Listen and inspect the opening, joins, song endings and last frame. Unresolved sync blocks locking.
+7. In the same attempt write chapters.txt with one timestamp and title per line from final song starts rounded down to seconds. Start at 00:00, identify a separate opening when needed and number unknown titles Performance 01 onward. Create frames/ contact sheets named by final start ms, covering transitions and long holds. In review.md link only relative frames/ paths. Include the neutral questions above and every cue, transition and long hold inline with columns cueId, finalInMs, finalOutMs, form, lead, response, status, limits. Distinguish split rows by start. Use retained or omitted and leave omitted times blank. Keep timeline, attempts, brief, authorship, directions, other reports and preferred samples private.
+8. After each change repeat C's review above. Record the attempt, times, decision, recheck and limits in R/direction/edit.tsv origin. Before copying, record the selected attempt and copy start there. Copy candidate.mp4, timeline.tsv, chapters.txt, frames/ and review.md from that one attempt into the cut root without replacement. After interruption require the same source record and direct comparison of existing items. Fill only missing items. Stop on mismatch, unknown origin or an existing lock. When complete, write the marker last.
+
+```sh
+(set -C; printf '%s\n' "$attempt" > "$R/cut/$V/selected-attempt.txt")
+```
+
+9. Only request review when marker and all five items agree. Freeze the cut and reports. Start both reviewers once for v01. On later versions ask E for occlusion, framing, motion, type, grade continuity, sync, chapters or timing, D for reactions, pacing, humor or reveals, both for overlapping or uncertain impact. Only a typo preserving meaning, length and layout can skip both. Disclose skipped coverage. Include adjacent cuts and all affected tunes for global grading. Use restricted follow packets with neutral questions. Finish requested reviews even at v03. Withhold the master for serious defects. Otherwise copy the selected candidate as master.mp4 with matching chapters.txt to a fresh output/ensemble-flow/<run-id>/ and disclose limits. User acceptance follows direct viewing. Do not publish.

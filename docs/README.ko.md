@@ -2,11 +2,11 @@
 
 # Ensemble Me
 
-[English](../README.md) · **한국어** · [v1.1.0 릴리즈](https://github.com/soom-kang/ensemble-me/releases/tag/v1.1.0) · [설치와 업데이트](#새-mac에서-환경-준비하기) · [MIT](../LICENSE)
+[English](../README.md) · **한국어** · [v1.1.2 릴리즈](https://github.com/soom-kang/ensemble-me/releases/tag/v1.1.2) · [설치와 업데이트](#새-mac에서-환경-준비하기) · [MIT](../LICENSE)
 
-**Ensemble Me v1.1.0은 AI로 합주 영상을 편집하는 하네스입니다.** 고정 카메라 한 대로 촬영한 재즈 합주에서 연주자의 눈맞춤과 악기 간 응답을 찾아 구도와 컷을 정합니다. 연주 속도와 원음은 그대로 유지합니다.
+**Ensemble Me v1.1.2은 AI로 합주 영상을 편집하는 하네스입니다.** 고정 카메라 한 대로 촬영한 재즈 합주에서 연주자의 눈맞춤과 악기 간 응답을 찾아 구도와 컷을 정합니다. 연주 속도와 원음은 그대로 유지합니다.
 
-Orca에서 전역 스킬 [ensemble-flow v0.2.1](https://github.com/soom-kang/ensemble-flow/tree/e815eb69b5d4c738b5df6f5634783007bdbe0c2f)와 함께 사용합니다. 전역 스킬은 모델과 작업 순서를 정하고, Ensemble Me는 스킬 27개의 사용 조건과 연출 기준, 렌더링 환경을 제공합니다.
+Orca에서 전역 스킬 [ensemble-flow](https://github.com/soom-kang/ensemble-flow)와 함께 사용합니다. 전역 스킬은 모델과 작업 순서를 정하고, Ensemble Me는 스킬 27개의 사용 조건과 연출 기준, 렌더링 환경을 제공합니다.
 
 ![전역 스킬과 프로젝트 지침을 읽은 C가 각 세션에 작업을 배정합니다.](architecture.ko.svg)
 
@@ -38,7 +38,7 @@ $ensemble-flow 오늘 연주자는 더블 베이스 (GUEST), 드럼 (GUEST), 피
 
 ## 새 Mac에서 환경 준비하기
 
-[전역 ensemble-flow v0.2.1](https://github.com/soom-kang/ensemble-flow/tree/e815eb69b5d4c738b5df6f5634783007bdbe0c2f)은 별도 저장소에서 관리합니다. 이 프로젝트에는 [스킬 27개](../.agents/skills/)와 [역할별 배정표](../style/SKILL_BINDINGS.md)가 들어 있습니다. 처음 설치하거나 업데이트할 때 두 저장소에 Git HTTPS로 접근할 수 있어야 합니다.
+[전역 ensemble-flow](https://github.com/soom-kang/ensemble-flow)은 별도 저장소에서 관리합니다. 이 프로젝트에는 [스킬 27개](../.agents/skills/)와 [역할별 배정표](../style/SKILL_BINDINGS.md)가 들어 있습니다. 처음 두 저장소를 받을 때는 양쪽의 Git HTTPS 접근 권한이 필요합니다. 이후 전역 스킬 업데이트에는 ensemble-flow 저장소 접근만 필요합니다.
 
 ### 전역 스킬 설치
 
@@ -50,17 +50,17 @@ cd ensemble-me
 bash scripts/install-ensemble-flow.sh
 ```
 
-[설치 스크립트](../scripts/install-ensemble-flow.sh)는 전역 저장소의 지정 커밋 `e815eb6`을 임시 폴더에 받아 `~/.agents/skills/ensemble-flow/`에 설치합니다. 기존 설치본은 `~/.agents/backups/` 아래에 보관하고 위치를 출력합니다. 로컬 수정은 자동으로 합치지 않습니다. 교체 중 오류가 발생하면 설치 경로가 비어 있을 때 기존 설치본을 복원합니다. 동시에 두 번 실행하지 마세요.
+[설치 스크립트](../scripts/install-ensemble-flow.sh)는 전역 저장소의 설치 시점의 최신 `main` 커밋을 임시 폴더에 받아 `~/.agents/skills/ensemble-flow/`에 설치합니다. 기존 설치본은 `~/.agents/backups/` 아래에 보관하고 위치를 출력합니다. 로컬 수정은 자동으로 합치지 않습니다. 교체 중 오류가 발생하면 설치 경로가 비어 있을 때 기존 설치본을 복원합니다. 동시에 두 번 실행하지 마세요.
 
 ### 전역 스킬 업데이트
 
-진행 중인 제작을 마친 뒤 저장소의 `main` 브랜치에서 실행합니다.
+진행 중인 모든 제작을 마친 뒤 프로젝트 루트에서 실행합니다.
 
 ```sh
-git pull --ff-only && bash scripts/install-ensemble-flow.sh
+bash scripts/install-ensemble-flow.sh
 ```
 
-`git pull`만 실행하면 프로젝트 파일과 설치할 버전 정보만 갱신됩니다. 설치까지 마친 뒤 Orca에서 새 세션을 열어 주세요. 같은 계정의 다른 프로젝트에서도 이 전역 설치본을 사용합니다.
+프로젝트를 pull할 필요가 없습니다. Selected main은 선택한 커밋입니다. Installed main과 종료 코드 0을 확인하세요. 잠금이 남으면 설치가 모두 종료됐는지 확인하고 빈 ~/.agents/ensemble-flow-install.lock 폴더만 제거하세요. 호환 문제가 있으면 현재 설치를 별도로 보존하고 확인한 백업을 빈 설치 경로에 복원하세요. 출처가 불명확하면 중단하세요. 새 Run은 설치된 기능을 오프라인으로 확인합니다. 설치까지 마친 뒤 Orca에서 새 세션을 열어 주세요. 같은 계정의 다른 프로젝트에서도 이 전역 설치본을 사용합니다.
 
 ### Orca와 영상 도구 준비
 

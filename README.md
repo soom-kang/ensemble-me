@@ -2,11 +2,11 @@
 
 # Ensemble Me
 
-**English** · [한국어](docs/README.ko.md) · [v1.1.0 release](https://github.com/soom-kang/ensemble-me/releases/tag/v1.1.0) · [Mac setup](#set-up-a-mac) · [MIT](LICENSE)
+**English** · [한국어](docs/README.ko.md) · [v1.1.2 release](https://github.com/soom-kang/ensemble-me/releases/tag/v1.1.2) · [Mac setup](#set-up-a-mac) · [MIT](LICENSE)
 
-**Ensemble Me v1.1.0 is an AI editing harness for rehearsal videos.** It turns a single fixed-camera recording into a film and a chapter list. A glance between players can hold a wide shot. A drum reply can bring both hands into a split screen. The edit preserves the original sound and performance speed.
+**Ensemble Me v1.1.2 is an AI editing harness for rehearsal videos.** It turns a single fixed-camera recording into a film and a chapter list. A glance between players can hold a wide shot. A drum reply can bring both hands into a split screen. The edit preserves the original sound and performance speed.
 
-Use it in Orca with the global [ensemble-flow v0.2.1 skill](https://github.com/soom-kang/ensemble-flow/tree/e815eb69b5d4c738b5df6f5634783007bdbe0c2f). The skill assigns models and sequences the work. Ensemble Me supplies the editing rules, 27 project skills and local rendering tools.
+Use it in Orca with the global [ensemble-flow skill](https://github.com/soom-kang/ensemble-flow). The skill assigns models and sequences the work. Ensemble Me supplies the editing rules, 27 project skills and local rendering tools.
 
 ![C combines the installed global skill with local role bindings to dispatch work in Orca.](docs/architecture.svg)
 
@@ -37,7 +37,7 @@ One edit is a **Run**. Look in `output/ensemble-flow/<run-id>/` for `master.mp4`
 
 ### Install or update the global skill
 
-You need Git HTTPS access to both private repositories. If you already have the project, run only the last command from its root.
+Initial setup needs Git HTTPS access to both private repositories. Skill updates only need access to ensemble-flow. If you already have the project, run only the last command from its root.
 
 ```sh
 git clone https://github.com/soom-kang/ensemble-me.git
@@ -45,15 +45,15 @@ cd ensemble-me
 bash scripts/install-ensemble-flow.sh
 ```
 
-The [installer](scripts/install-ensemble-flow.sh) fetches commit `e815eb6` into a temporary directory and installs the global skill at `~/.agents/skills/ensemble-flow/`. It prints the backup location under `~/.agents/backups/`. Local changes stay in the backup. If replacement fails and the destination is empty, the installer restores the previous copy. Run one installation at a time.
+The [installer](scripts/install-ensemble-flow.sh) selects the latest official `main` commit once per invocation into a temporary directory and installs the global skill at `~/.agents/skills/ensemble-flow/`. It prints the backup location under `~/.agents/backups/`. Local changes stay in the backup. If replacement fails and the destination is empty, the installer restores the previous copy. Run one installation at a time.
 
-To update, finish active Runs and use the following command on `main`.
+Finish all active Runs before updating. Run from the project root.
 
 ```sh
-git pull --ff-only && bash scripts/install-ensemble-flow.sh
+bash scripts/install-ensemble-flow.sh
 ```
 
-Pulling alone updates the project and its pin. Reinstall to update the shared copy for all projects on this account, then start a new Orca session.
+No project pull is required. Selected main identifies the checkout. Wait for Installed main and exit 0 before starting a fresh Orca session. The shared installation applies to all projects. Never run installers concurrently. If the lock persists, first confirm no installer is running. Remove only the empty ~/.agents/ensemble-flow-install.lock directory. On incompatibility pause, preserve the current installation separately and restore the identified backup to the empty destination. Stop if its identity is unclear. New Runs check installed capabilities offline.
 
 ### Prepare the runtime
 

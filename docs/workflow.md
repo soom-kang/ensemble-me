@@ -10,7 +10,7 @@ A guitarist looks across the room. The drummer answers. Do we hold the glance or
 
 ## How instructions reach a session
 
-[Install the global skill](../README.md#set-up-a-mac) first. C uses its [role guides](https://github.com/soom-kang/ensemble-flow/tree/e815eb69b5d4c738b5df6f5634783007bdbe0c2f/references/) and [dispatcher](https://github.com/soom-kang/ensemble-flow/blob/e815eb69b5d4c738b5df6f5634783007bdbe0c2f/scripts/dispatch.sh) from the video project root. A Run path outside the selected project stops dispatch.
+[Install the global skill](../README.md#set-up-a-mac) first. C uses its [role guides](https://github.com/soom-kang/ensemble-flow/tree/main/references/) and [dispatcher](https://github.com/soom-kang/ensemble-flow/blob/main/scripts/dispatch.sh) from the video project root. A Run path outside the selected project stops dispatch.
 
 The global skill sets the sequence, models and effort. The [project bindings](../style/SKILL_BINDINGS.md) specify which guides a role may consult. Each **packet** names one task, its permitted inputs and its outputs.
 
@@ -20,7 +20,7 @@ The global skill sets the sequence, models and effort. The [project bindings](..
 
 ## Session map
 
-A Run covers one production. C stays in the same session through delivery. H joins only for requested bulk indexing. Effort is the reasoning setting assigned by Ensemble Flow v0.2.1.
+A Run covers one production. C stays in the same session through delivery. H joins only for requested bulk indexing. Effort is the reasoning setting assigned by Ensemble Flow.
 
 | Session | Role | Orca agent | Model ID | Effort |
 |---|---|---|---|---|
@@ -62,8 +62,9 @@ A **retry** requires confirmed failure. C matches the Run, task, model and effor
 
 C groups notes by final timestamp and uses `timeline.tsv` to trace a missing attack back to the source. One clear observation is enough to warrant a fix. Keep earlier versions.
 
-- E revisits changes to the timeline or the relation between music and cuts.
-- D joins when the change also affects pacing or the reveal.
-- If neither changes, C may skip another review and reports the scope skipped.
+- E checks occlusion, framing, motion, readability, color continuity, timing, chapters and sync. D checks pacing, humor, reactions and reveals. Use both for overlapping or uncertain changes.
+- C checks every attempt. Only a typo preserving meaning, length and layout can skip both reviewers. Disclose that choice.
+
+Keep each render under `cut/<V>/attempts/<attempt>/`. [Lock one attempt](../style/VISUAL_QA.md#production-and-lock) before review. If C proves a launch never occurred or a message was never sent, follow the installed recovery procedure once for only that role or key (`recover-start` or `recover-follow`). Stop if uncertain.
 
 The normal revision limit is `v03`. If a serious defect remains, C identifies the candidate and issue and withholds the master. Approved files go to `output/ensemble-flow/<run-id>/`. Publication is separate.

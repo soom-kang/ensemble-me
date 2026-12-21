@@ -8,7 +8,7 @@ When the user requests an edit with `$ensemble-flow` or `/ensemble-flow`, even w
 
 Before writing the brief for every new edit, C reads [the style guide](style/STYLE_GUIDE.md), all four guides listed there and the [reference playbook](style/REFERENCE_PLAYBOOK.md). If any required guide is missing, report its path and stop before dispatch. Apply the current user request first, then project taste, then global visual defaults. Carry the concrete choices and exceptions into the brief for A and B. Keep the proposals independent. Record the musical cue, this film's variation and repetition to avoid when combining direction. For common graphics, pass the complete cue list to defineGraphics at module load before registerRoot, including cues inside later Sequences. Use [visual QA](style/VISUAL_QA.md) before review and after changes. Put neutral questions and output conditions in the cut's review.md. Never expand a worker's packet or give reviewers direction files.
 
-For a new edit, adapt the installed skill’s `references/brief.md` into `work/ensemble-flow/<run-id>/brief.md`. A short request activates the same defaults as a full brief. Accept natural language instrument–credit pairs in any order. Preserve supplied spelling and literal GUEST. Ask only about missing or ambiguous pairs before assigning credits. Never import a previous lineup. On resume keep the Run’s approved brief unless the user changes it.
+For a new edit, adapt the installed skill’s `references/brief.md` into `work/ensemble-flow/<run-id>/brief.md`. A short request activates the same defaults as a full brief. Accept natural language instrument–credit pairs in any order. Preserve supplied spelling and literal GUEST. Resolve missing or ambiguous pairs and unsupported display names before assigning credits under style/TYPOGRAPHY.md. Never import a previous lineup. On resume keep the Run’s approved brief unless the user changes it.
 
 Before dispatching A, C records this session’s credits, all numbered input MP4s, authorized photos and their purpose, selection and visual decisions, reference inventory and cache eligibility from the playbook, output and exceptions. Resolve any omissions before dispatch. Default to one chronological long-form YouTube film with original sound and copy-ready song starts. C checks the cut before independent review by D (viewing) and E (timing and framing), then follows the installed skill’s `references/finish.md` for revisions and delivery. Check `chapters.txt` against the selected master’s timeline, one timestamp and title per line, starting at 00:00. Label a separate opening when needed. Report unresolved serious defects as blockers.
 
@@ -16,7 +16,7 @@ Before dispatching A, C records this session’s credits, all numbered input MP4
 
 <!-- ensemble-flow: require-bindings -->
 
-Ensemble Flow requires [style/SKILL_BINDINGS.md](style/SKILL_BINDINGS.md) and global ensemble-flow 0.2.1 with role-aware dispatch. Stop before production if either is unavailable. C reads common and coordinator before preparing the brief and applies them throughout editing and delivery. Workers receive common and their role section inside the packet. Never open the full routing file as a worker. Follow-up packets carry only restricted follow-up guidance.
+Ensemble Flow requires [style/SKILL_BINDINGS.md](style/SKILL_BINDINGS.md) and the installed global ensemble-flow with role-aware dispatch. Stop before production if either is unavailable. C reads common and coordinator before preparing the brief and applies them throughout editing and delivery. Workers receive common and their role section inside the packet. Never open the full routing file as a worker. Follow-up packets carry only restricted follow-up guidance.
 
 Use [the overlay contract](style/OVERLAYS.md) in C. Keep the default Remotion workflow. B-2 requires the user to review the rendered result and explicitly approve expansion. Preserve input/, references/ and earlier cuts. Let the performance determine shot lengths and effect choices. Reference weights never set screen time.
 
@@ -44,11 +44,23 @@ Run commands from the project root. Use `.venv/bin/python` for Python scripts. O
 
 Preview a source with `SOURCE=02.MP4 npm --prefix remotion run studio`. The default is the lowest numbered MP4 in `input/`. Use `staticFile('02.MP4')` to load it. Read the selected file's name, dimensions, frame rate and frame count from `JSON.parse(process.env.REMOTION_SOURCE!)`.
 
-C registers the composition in `work/ensemble-flow/<run-id>/cut/<version>/remotion/index.ts`. See `remotion/src/` for the source preview. Set `run_id` and `composition` to the actual IDs. For revisions, change `CUT` in both commands to the new version.
+Before a new Run read the installed SKILL.md, scripts/dispatch.sh and references/finish.md offline. Require role-scoped dispatch with eight unique nonempty project sections, restricted follow, recover-start and recover-follow (or documented equivalents), locked cut paths and impact-based review. Report missing capabilities and pause before Run creation. Finish active Runs before an explicit `bash scripts/install-ensemble-flow.sh` update. Never compare version numbers or fetch during production. Resume only under the original Run contract. Reconcile owner, brief, packet, receipts and locked cut first. If incompatible, stop at the last known successful step and identify the required backup.
+
+For a new cut C sets R to the absolute Run path. Set V to v01, v02 or v03. Allocate a fresh attempt (a01, a02, ...). Stop on any creation error. Never reuse a partial attempt or modify a locked cut.
 
 ```sh
-RUN_ID="$run_id" CUT=v01 npm --prefix remotion run studio
-RUN_ID="$run_id" CUT=v01 npm --prefix remotion run render -- "$composition"
+run_id=$(basename "$R")
+V=v01
+attempt=a01
+A="$R/cut/$V/attempts/$attempt"
+mkdir -p "$R/cut/$V/attempts" && mkdir "$A" && mkdir "$A/media" "$A/remotion" "$A/renders"
 ```
 
-The default render lands in `renders/picture.mp4` under that cut. Sync the picture with the original audio in `candidate.mp4`. Derive song starts from the final times in the same cut's `timeline.tsv`.
+Follow [production and lock](style/VISUAL_QA.md#production-and-lock) for all used sources before Studio. Keep the composition and its imports in the attempt, starting at `$A/remotion/index.ts`. Use staticFile with the exact staged filename. Choose the registered Composition id as composition. SOURCE, if set, must name a staged file.
+
+```sh
+RUN_ID="$run_id" CUT="$V" ATTEMPT="$attempt" npm --prefix remotion run studio
+RUN_ID="$run_id" CUT="$V" ATTEMPT="$attempt" npm --prefix remotion run render -- "$composition"
+```
+
+Inspect the selected composition in Studio. Require render exit 0 and a new `$A/renders/picture.mp4`. Assemble original audio and lock the five outputs before review. Only legacy Runs that began without ATTEMPT retain the cut-level remotion/index.ts, input/ and renders/picture.mp4 layout.

@@ -37,7 +37,7 @@ H reads `probe.py` output and writes only `ingest.tsv`. Unclear boundaries go to
 
 ## Three global skills
 
-[ensemble-flow](https://github.com/soom-kang/ensemble-flow/tree/e815eb69b5d4c738b5df6f5634783007bdbe0c2f) sets the order, role boundaries and resume rules. C uses `orca-cli` to identify the local environment and workspace, then `orchestration` to send tasks and receive results from separate sessions. These three sit outside the project count.
+[ensemble-flow](https://github.com/soom-kang/ensemble-flow) sets the order, role boundaries and resume rules. C uses `orca-cli` to identify the local environment and workspace, then `orchestration` to send tasks and receive results from separate sessions. These three sit outside the project count.
 
 ## Five OpenMontage skills
 

@@ -12,7 +12,7 @@
 
 [전역 스킬 설치 및 업데이트](README.ko.md#새-mac에서-환경-준비하기) · [아키텍처 그림](architecture.ko.svg)
 
-별도 저장소의 [전역 스킬 원본](https://github.com/soom-kang/ensemble-flow/tree/e815eb69b5d4c738b5df6f5634783007bdbe0c2f/)을 설치하면 C는 설치된 폴더에서 [역할별 지침](https://github.com/soom-kang/ensemble-flow/tree/e815eb69b5d4c738b5df6f5634783007bdbe0c2f/references/)과 [배포 스크립트](https://github.com/soom-kang/ensemble-flow/blob/e815eb69b5d4c738b5df6f5634783007bdbe0c2f/scripts/dispatch.sh)를 찾습니다. 실행 위치는 영상 프로젝트 루트입니다. Run 경로와 현재 프로젝트가 다르면 스크립트가 작업을 보내기 전에 중단합니다.
+별도 저장소의 [전역 스킬 원본](https://github.com/soom-kang/ensemble-flow/tree/main/)을 설치하면 C는 설치된 폴더에서 [역할별 지침](https://github.com/soom-kang/ensemble-flow/tree/main/references/)과 [배포 스크립트](https://github.com/soom-kang/ensemble-flow/blob/main/scripts/dispatch.sh)를 찾습니다. 실행 위치는 영상 프로젝트 루트입니다. Run 경로와 현재 프로젝트가 다르면 스크립트가 작업을 보내기 전에 중단합니다.
 
 전역 `ensemble-flow`가 모델과 Effort, 작업 순서를 정합니다. 프로젝트의 [스킬 배정표](../style/SKILL_BINDINGS.md)는 각 역할이 어떤 판단을 내릴 때 어떤 스킬을 읽을지 정합니다. 작업에 필요한 지침과 읽거나 쓸 수 있는 파일을 묶은 문서를 **작업 패킷**이라고 부릅니다.
 
@@ -24,7 +24,7 @@
 
 ## 한 모델이 두 번 등장하는 이유
 
-한 편의 제작 작업을 Run이라고 부릅니다. 아래는 전역 `ensemble-flow` v0.2.1의 배정표입니다. Effort는 각 세션에 지정한 추론 강도입니다. C는 처음부터 납품까지 같은 세션을 유지합니다. H는 대량 분류를 요청할 때만 참여합니다.
+한 편의 제작 작업을 Run이라고 부릅니다. 아래는 전역 `ensemble-flow`의 배정표입니다. Effort는 각 세션에 지정한 추론 강도입니다. C는 처음부터 납품까지 같은 세션을 유지합니다. H는 대량 분류를 요청할 때만 참여합니다.
 
 | 세션 | 역할 | Orca Agent | Model ID | Effort |
 |---|---|---|---|---|
@@ -66,8 +66,9 @@ B와 D는 Opus를, C와 E는 Astra를 씁니다. D와 E는 각각 새 세션에�
 
 C는 두 보고서의 지적을 완성본 시각별로 모읍니다. 예를 들어 드럼의 첫 타격이 잘렸다면 `timeline.tsv`에서 원본 위치를 찾아 확인합니다. 한 사람만 발견해도 근거가 명확하면 고칩니다. 이전 버전은 보존합니다.
 
-- 타임라인이나 음악과 컷의 관계가 달라졌다면 E가 해당 구간을 다시 확인합니다.
-- 같은 수정이 장면의 호흡이나 반응을 드러내는 시점에도 영향을 주면 D도 참여합니다.
-- 둘 다 그대로라면 재검수를 생략할 수 있습니다. C는 납품할 때 생략한 범위를 알립니다.
+- E는 가림, 구도, 움직임, 가독성, 색 연속성, 타이밍, 챕터와 싱크를 확인합니다. D는 호흡, 유머, 반응과 연출 시점을 확인합니다. 영향이 겹치거나 불분명하면 두 사람이 참여합니다.
+- C는 매번 직접 확인합니다. 의미와 길이, 배치가 같은 오탈자만 독립 재검수를 생략할 수 있으며 그 사실을 알립니다.
+
+각 렌더링은 `cut/<V>/attempts/<attempt>/`에 보존하고 [한 시도를 확정](../style/VISUAL_QA.md#production-and-lock)한 뒤 검수합니다. C가 작업 미생성 또는 미전송을 입증한 경우에만 전역 지침에 따라 해당 역할이나 키를 한 번 복구합니다(`recover-start`, `recover-follow`). 불명확하면 중단합니다.
 
 기본 수정은 `v03`에서 마칩니다. 중대한 결함이 남으면 후보 파일과 문제를 알리고 마스터 확정을 보류합니다. 확정본은 `output/ensemble-flow/<run-id>/`에 저장합니다. 온라인 게시까지 자동으로 진행하지 않습니다.

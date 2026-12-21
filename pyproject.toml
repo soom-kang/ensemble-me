@@ -1,6 +1,6 @@
 [project]
 name = "ensemble-me"
-version = "1.1.0"
+version = "1.1.2"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "librosa",
