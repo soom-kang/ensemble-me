@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="960" height="600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="visual-direction-title visual-direction-desc" id="visual-direction-root">
+<title id="visual-direction-title">눈맞춤에서 첫 타격까지</title>
+<desc id="visual-direction-desc">제작 요청과 실제 연주를 바탕으로 연출을 고르고 화면과 원음이 맞는지 점검합니다.</desc>
+  <defs>
+      <style>#visual-direction-root { color: #103f37; }
+      #visual-direction-root figure { margin:0; overflow-x:auto }
+      @media print {
+#visual-direction-root figure { overflow:visible }
+}</style>
+  </defs>
+<rect width="960" height="600" fill="#fff3d5"/>
+<text x="36" y="52" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="28" font-weight="700" fill="#103f37" text-anchor="start">눈맞춤에서 첫 타격까지</text>
+<text x="36" y="86" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="18" font-weight="500" fill="#31564e" text-anchor="start">기타가 마지막 음을 끌고 드럼이 답하는 장면을 예로 들어 봅니다.</text>
+<rect x="32" y="208" width="224" height="48" fill="#103f37" fill-opacity="0.05"/>
+<text x="144" y="148" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="20" font-weight="700" fill="#103f37" text-anchor="middle">01</text>
+<path d="M144 160V196" stroke="#103f37"/><circle cx="144" cy="232" r="36" fill="#103f37"/>
+<text x="144" y="239" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#fffbec" text-anchor="middle">C</text>
+<text x="144" y="316" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="22" font-weight="700" fill="#103f37" text-anchor="middle">기준 정하기</text>
+<text x="144" y="354" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#31564e" text-anchor="middle">원음과 연주 속도를</text>
+<text x="144" y="380" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#31564e" text-anchor="middle">그대로 유지합니다.</text>
+<text x="144" y="444" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="600" fill="#103f37" text-anchor="middle">C · 제작 준비</text>
+<text x="144" y="472" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="middle">brief.md</text>
+<rect x="256" y="208" width="224" height="48" fill="#103f37" fill-opacity="0.09"/>
+<text x="368" y="148" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="20" font-weight="700" fill="#103f37" text-anchor="middle">02</text>
+<path d="M368 160V196" stroke="#103f37"/><circle cx="368" cy="232" r="36" fill="#103f37"/>
+<text x="368" y="239" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#fffbec" text-anchor="middle">A</text>
+<text x="368" y="316" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="22" font-weight="700" fill="#103f37" text-anchor="middle">단서 찾기</text>
+<text x="368" y="354" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#31564e" text-anchor="middle">눈맞춤과 첫 타격을</text>
+<text x="368" y="380" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#31564e" text-anchor="middle">따로 기록합니다.</text>
+<text x="368" y="444" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="600" fill="#103f37" text-anchor="middle">A · 연주 분석</text>
+<text x="368" y="472" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="middle">analysis/S001.tsv</text>
+<rect x="480" y="208" width="224" height="48" fill="#a93416" fill-opacity="0.05"/>
+<path d="M480 208h224M480 256h224" stroke="#a93416"/>
+<text x="592" y="148" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="20" font-weight="700" fill="#a93416" text-anchor="middle">03</text>
+<path d="M592 160V196" stroke="#a93416"/><circle cx="592" cy="232" r="36" fill="#a93416"/>
+<text x="592" y="239" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#fffbec" text-anchor="middle">B + C</text>
+<text x="592" y="316" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="22" font-weight="700" fill="#a93416" text-anchor="middle">구도 고르기</text>
+<text x="592" y="354" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#31564e" text-anchor="middle">둘을 함께 보여 주다</text>
+<text x="592" y="380" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#31564e" text-anchor="middle">첫 타격에 손을 비춥니다.</text>
+<text x="592" y="444" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="600" fill="#a93416" text-anchor="middle">B · C 독립 제안, C 통합</text>
+<text x="592" y="472" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="middle">direction/edit.tsv</text>
+<rect x="704" y="208" width="224" height="48" fill="#103f37" fill-opacity="0.09"/>
+<text x="816" y="148" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="20" font-weight="700" fill="#103f37" text-anchor="middle">04</text>
+<path d="M816 160V196" stroke="#103f37"/><circle cx="816" cy="232" r="36" fill="#103f37"/>
+<text x="816" y="239" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#fffbec" text-anchor="middle">D · E</text>
+<text x="816" y="316" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="22" font-weight="700" fill="#103f37" text-anchor="middle">다시 확인하기</text>
+<text x="816" y="354" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#31564e" text-anchor="middle">표정과 스틱이 보이고</text>
+<text x="816" y="380" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#31564e" text-anchor="middle">소리와 맞는지 봅니다.</text>
+<text x="816" y="444" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="600" fill="#103f37" text-anchor="middle">C 점검 후 D · E 검수</text>
+<text x="816" y="472" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="middle">review.md</text>
+<path d="M32 516H928" stroke="#31564e"/>
+<text x="480" y="560" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#31564e" text-anchor="middle">검수 전과 수정 후에는 같은 장면을 다시 봅니다. 손이 가려지면 구도를 넓히거나 글자를 옮깁니다.</text>
+</svg>
