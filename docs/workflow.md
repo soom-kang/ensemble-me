@@ -20,6 +20,18 @@
 
 D와 E의 독립 검수 후 C는 사용한 엔진과 효과가 나온 재생 시각을 사용자에게 전달합니다. **사용자가 완성본을 직접 확인하고 별도로 승인할 때까지 장면 전체의 엔진을 고르는 B-2는 보류합니다.** [B-1 합성 기준](../style/OVERLAYS.md)
 
+## OpenMontage 스킬은 언제 쓰나요?
+
+B와 C는 A가 찾은 같은 연주 장면을 보고 각자 연출안을 만듭니다. **B는 누구의 반응을 남길지, C는 그 반응을 어떻게 보여 줄지 정합니다.** 두 안을 합친 뒤에는 C가 컷의 경계와 그래픽의 움직임, 색감을 결정합니다.
+
+| 단계 | 담당 | 사용하는 스킬과 기록할 내용 |
+|---|---|---|
+| 03 이야기 제안 | B · Opus | `openmontage-cinematic`으로 주목할 반응을 고릅니다. `openmontage-video-editing`으로 남길 쉼을, `openmontage-enhancement-strategy`로 글자를 띄우지 않을 순간을 정해 `opus.md`에 적습니다. |
+| 03 구도 제안 | C · Astra | `openmontage-cinematic`으로 시선의 이동을 설계하고 `openmontage-enhancement-strategy`로 손과 얼굴을 피할 위치를 정합니다. `astra.md`를 저장한 뒤 B의 제안을 읽습니다. |
+| 04 통합 편집 | C · Astra | `openmontage-video-editing`으로 컷 경계를 정하고 `openmontage-animation-pipeline`으로 효과의 시각과 엔진을 고릅니다. `openmontage-color-grading`으로 화면을 보정한 뒤 그래픽을 합성합니다. 선택한 이유는 `edit.tsv`에 남깁니다. |
+
+D와 E는 [다섯 스킬의 연출 지침](models-and-skills.md#openmontage-기반-프로젝트-스킬-5개)을 전달받지 않습니다. 두 사람은 같은 후보본을 보고 각자 발견한 문제를 완성본 시각과 함께 기록합니다.
+
 ## 한 모델이 두 번 등장하는 이유
 
 한 편의 제작 작업을 Run이라고 부릅니다. 아래는 전역 `ensemble-flow` v0.1.0의 배정표입니다. Effort는 각 세션에 지정한 추론 강도입니다. C는 처음부터 납품까지 같은 세션을 유지합니다. H는 대량 분류를 요청할 때만 참여합니다.

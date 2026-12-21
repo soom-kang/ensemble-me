@@ -33,19 +33,29 @@ A가 레퍼런스에서 글자가 굵어졌다가 돌아오는 순간을 찾습�
 
 기존 `PixelCallout`으로 충분하면 C는 Remotion에서 마무리합니다. 여러 글자를 서로 다른 속도로 움직여야 한다면 `hyperframes-registry`에서 후보를 찾고 `hyperframes`로 글자만 렌더링할 수 있습니다. `media-use`는 허용된 로컬 소재 처리에 한해 사용합니다.
 
-### OpenMontage 문서에서 가져온 판단 기준
+## OpenMontage 기반 프로젝트 스킬 5개
 
-다섯 문서는 연출 참고 자료입니다. 아래 원칙은 원문 파일이나 OpenMontage 실행 환경 없이도 적용할 수 있습니다.
+프로젝트 스킬은 기존 22개와 OpenMontage 기반 5개를 합쳐 **총 27개**입니다. 제작을 지휘하는 전역 스킬 3개는 별도로 관리합니다.
 
-| 문서 | 담당과 적용 시점 | 합주에 적용하는 방법 |
+B와 C는 아래 링크에서 합주 영상에 맞춘 `SKILL.md`를 읽습니다. 더 자세한 설명이 필요할 때만 같은 폴더의 `references/`에서 원문을 참고합니다. OpenMontage를 따로 설치할 필요는 없습니다.
+
+| 스킬 | 담당과 적용 시점 | 합주에 적용하는 방법 |
 |---|---|---|
-| `cinematic.md` | B·C 연출 제안 | 분위기를 시선의 이동, 구도, 화면을 유지할 프레이즈로 설명합니다. |
-| `video-editing.md` | B 장면 선택 | 대화의 군말과 연주 중의 쉼을 구별합니다. 침묵의 길이만으로 자르지 않습니다. |
-| `enhancement-strategy.md` | B·C 그래픽 배치 | 표정과 손동작이 중요한 구간은 비워 두고 효과의 반복을 줄입니다. |
-| `animation-pipeline.md` | C 모션 구현 | 등장 간격과 감속을 실제 연주 시각에 맞춥니다. |
-| `color-grading.md` | C 색보정 | 피부와 금관, 어두운 악기의 질감을 비교하고 보정 후 글자가 잘 읽히는지 봅니다. |
+| [openmontage-cinematic](../.agents/skills/openmontage-cinematic/SKILL.md) | B·C 연출 제안 | 분위기를 시선의 이동, 구도, 화면을 유지할 프레이즈로 설명합니다. |
+| [openmontage-video-editing](../.agents/skills/openmontage-video-editing/SKILL.md) | B 장면 선택·C 컷 편집 | 대화의 군말과 연주 중의 쉼을 구별합니다. 침묵의 길이만으로 자르지 않습니다. |
+| [openmontage-enhancement-strategy](../.agents/skills/openmontage-enhancement-strategy/SKILL.md) | B·C 그래픽 배치 | 표정과 손동작이 중요한 구간은 비워 두고 효과의 반복을 줄입니다. |
+| [openmontage-animation-pipeline](../.agents/skills/openmontage-animation-pipeline/SKILL.md) | C 모션 구현 | 등장 간격과 감속을 실제 연주 시각에 맞춥니다. |
+| [openmontage-color-grading](../.agents/skills/openmontage-color-grading/SKILL.md) | C 색보정 | 피부와 금관, 어두운 악기의 질감을 비교하고 보정 후 글자가 잘 읽히는지 봅니다. |
 
-## 로컬 작업 환경에 설치된 스킬 22개
+### 이름이 비슷한 스킬을 고르는 법
+
+- **이야기와 컷** · 기존 `video-editing`으로 곡 전체의 이야기 구조를 잡습니다. 두 연주자 사이의 짧은 침묵을 남길지 결정할 때는 `openmontage-video-editing`을 씁니다.
+- **표현과 구현** · `openmontage-animation-pipeline`으로 글자가 움직일 시각과 엔진을 고릅니다. C가 선택한 방식에 따라 Remotion이나 HyperFrames로 구현합니다.
+- **보정과 합성** · `openmontage-color-grading`으로 보정 강도를 정합니다. C는 Blue Jazz를 적용한 화면 위에 글자를 얹습니다.
+
+D와 E는 연출 자료를 열지 않습니다. D는 관객의 시선이 어디로 향하는지, E는 연주 동작과 화면이 맞는지 독립적으로 살핍니다.
+
+## 기존 영상 제작 스킬 22개
 
 [세션별 선택 기준](../AGENTS.md)과 각 스킬의 `SKILL.md`를 대조했습니다. 아래 분류는 현재 로컬 설치와 사용 지침을 보여 줍니다. 다른 Mac에서도 저장소에 포함된 스킬을 사용할 수 있습니다. [환경 준비 안내](../README.md#다른-mac에서-스킬-사용하기)에서 별도로 설치할 CLI를 확인하세요. 개별 Run에서 실제로 어떤 스킬을 열었는지는 이 목록만으로 확인할 수 없습니다.
 

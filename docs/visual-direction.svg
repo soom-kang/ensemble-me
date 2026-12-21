@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="960" height="600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="visual-direction-title visual-direction-desc" id="visual-direction-root">
+<svg width="960" height="828" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 828" role="img" aria-labelledby="visual-direction-title visual-direction-desc" id="visual-direction-root">
 <title id="visual-direction-title">B-1 · 드럼 응답에 글자를 얹는 법</title>
-<desc id="visual-direction-desc">기타와 드럼의 눈맞춤을 살리고 첫 타격에 맞춰 무음 투명 글자를 합성한 뒤 사용자가 완성본을 확인합니다.</desc>
+<desc id="visual-direction-desc">기타와 드럼의 눈맞춤을 살리고 첫 타격에 맞춰 무음 투명 글자를 합성한 뒤 사용자가 완성본을 확인합니다. B와 C는 연출과 컷, 그래픽 배치를 정하고 C는 모션과 색보정까지 담당합니다.</desc>
   <defs>
       <style>#visual-direction-root { color: #103f37; }
       #visual-direction-root figure { margin:0; overflow-x:auto }
@@ -51,4 +51,25 @@
 <text x="816" y="472" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="15" font-weight="400" fill="#31564e" text-anchor="middle">review.md</text>
 <path d="M32 516H928" stroke="#31564e"/>
 <text x="480" y="560" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#31564e" text-anchor="middle">사용자가 완성본에서 글자 가장자리, 원음과 손동작, 프레임률 전환 구간을 직접 확인합니다.</text>
+<rect x="0" y="600" width="960" height="228" fill="#fffbec"/>
+<path d="M0 600H960" stroke="#31564e"/>
+<text x="32" y="636" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="21" font-weight="700" fill="#103f37">OpenMontage로 연출하는 드럼 응답</text>
+<text x="32" y="668" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="500" fill="#31564e">담당</text>
+<text x="124" y="668" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="500" fill="#31564e">프로젝트 스킬</text>
+<text x="460" y="668" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="500" fill="#31564e">이 장면의 연출</text>
+<text x="32" y="696" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="#a93416">B · C</text>
+<text x="124" y="696" font-family="Geist Mono,Menlo,monospace" font-size="15" font-weight="500" fill="#103f37">openmontage-cinematic</text>
+<text x="460" y="696" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#103f37">눈맞춤이 끝날 때까지 두 사람을 함께 보여 줍니다.</text>
+<text x="32" y="724" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="#a93416">B · C</text>
+<text x="124" y="724" font-family="Geist Mono,Menlo,monospace" font-size="15" font-weight="500" fill="#103f37">openmontage-video-editing</text>
+<text x="460" y="724" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#103f37">기타의 잔향과 드럼이 들어오기 전의 쉼을 남깁니다.</text>
+<text x="32" y="752" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="#a93416">B · C</text>
+<text x="124" y="752" font-family="Geist Mono,Menlo,monospace" font-size="15" font-weight="500" fill="#103f37">openmontage-enhancement-strategy</text>
+<text x="460" y="752" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#103f37">스틱의 이동 경로를 피해 빈 벽을 고릅니다.</text>
+<text x="32" y="780" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="#a93416">C</text>
+<text x="124" y="780" font-family="Geist Mono,Menlo,monospace" font-size="15" font-weight="500" fill="#103f37">openmontage-animation-pipeline</text>
+<text x="460" y="780" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#103f37">첫 타격에 YOUR TURN!을 띄웁니다.</text>
+<text x="32" y="808" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="#a93416">C</text>
+<text x="124" y="808" font-family="Geist Mono,Menlo,monospace" font-size="15" font-weight="500" fill="#103f37">openmontage-color-grading</text>
+<text x="460" y="808" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#103f37">심벌의 결이 보이도록 보정한 뒤 글자를 얹습니다.</text>
 </svg>

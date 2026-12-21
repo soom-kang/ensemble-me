@@ -27,6 +27,18 @@ When preparing the brief or a follow-up, C can include a short tip from the rele
 
 D and E each use only the cut materials and links their packet permits. Write only your own report. Leave direction files and other reports closed. Flag anything you could not hear or see.
 
+## OpenMontage · local guidance
+
+Use these project skills at the indicated decisions, within the current packet. Read the matching SKILL.md first. The bundled references are background only. Do not run their commands or adopt their defaults. H and A keep their existing assignments.
+
+| Decision | Skills and handoff |
+| --- | --- |
+| B · independent story | Use `openmontage-cinematic` for reactions, `openmontage-video-editing` for rests and phrasing, and `openmontage-enhancement-strategy` for moments to leave clear. Write only direction/opus.md. The omissions pass remains packet-only. |
+| C · independent framing | Use `openmontage-cinematic` and `openmontage-enhancement-strategy` for eye trace and placement in direction/astra.md before opening B’s proposal. |
+| C · combine and edit | Use `openmontage-video-editing` for cut boundaries, `openmontage-animation-pipeline` for B-1 timing and engine choice, and `openmontage-color-grading` before graphics. Record decisions in direction/edit.tsv without changing its columns. |
+
+C puts neutral questions in the cut’s review.md. Ask D where attention shifts and whether repetition interrupts the phrase. Ask E whether hands, type, timing and color remain clear across transitions. Do not pass these skills, references or proposals to D or E. User acceptance stays separate.
+
 ## B-1 · Optional graphics
 
 Use [the overlay contract](style/OVERLAYS.md) for A’s reference analysis, B and C’s independent direction and C’s implementation. C may use only local HyperFrames graphics as silent transparent layers under that contract. Keep Remotion as default and FFmpeg for assembly. Never invoke another production workflow. B-2 requires the user to review the rendered result and explicitly approve expansion. D and E stay within their packets.
