@@ -8,29 +8,15 @@
 
 [크게 보기](workflow.svg) · [HTML 원본](workflow.html)
 
-## B-1에서 달라지는 작업
+## 작업 지침은 어떻게 전달되나요?
 
-**C는 Remotion으로 기본 화면을 만들고, 복잡한 글자 움직임이나 특수 효과에만 HyperFrames를 선택합니다.** B-1은 그래픽을 합성하는 방식의 이름입니다. 연출을 맡은 세션 B와는 구분합니다.
+전역 `ensemble-flow`가 모델과 Effort, 작업 순서를 정합니다. 프로젝트의 [스킬 배정표](../style/SKILL_BINDINGS.md)는 각 역할이 어떤 판단을 내릴 때 어떤 스킬을 읽을지 정합니다. 작업에 필요한 지침과 읽거나 쓸 수 있는 파일을 묶은 문서를 **작업 패킷**이라고 부릅니다.
 
-1. A는 기존 분석으로 설명하기 어려운 레퍼런스 장면을 골라 `rea-video`로 전환과 그래픽을 살핍니다. 도구를 쓸 수 없으면 직접 확인한 범위만 기록합니다.
-2. B는 반응을 보여 줄 순간과 화면을 비워 둘 구간을 제안합니다. C는 `video-shotcraft`의 개별 카드와 데모를 참고해 독립적으로 구도를 정합니다.
-3. C는 두 안을 합치고 `direction/edit.tsv`의 `origin`에 음악적 계기, 효과 출처, 엔진과 대안을 남깁니다. 필요하면 `hyperframes-registry`의 로컬 캐시에서 효과를 찾습니다.
-4. C는 색보정한 화면에 무음 투명 레이어를 얹습니다. HyperFrames에는 원본 영상과 음원을 넘기지 않습니다. 레이어를 쓸 수 없다면 Remotion으로 전환하고 변경 사항을 알립니다.
-5. C는 `remotion-studio`로 미리 보고 `remotion-render`로 화면을 출력합니다. FFmpeg로 원음을 결합한 뒤 D와 E에게 같은 후보본을 전달합니다.
+1. C는 프로젝트 루트에서 세션과 모델을 확인하고 배정표의 `common`과 `coordinator`를 읽습니다. 배정표가 없거나 여덟 구역 중 하나라도 빠지거나 중복되거나 비어 있으면 작업을 멈춥니다.
+2. 전역 `scripts/dispatch.sh`는 각 작업 패킷에 공통 제한과 해당 역할의 지침만 덧붙입니다. H는 `ingest`, A는 `analysis`, B는 `opus`를 받습니다.
+3. C가 후보본을 확정하면 D와 E는 각각 `creative`와 `editorial` 지침을 받습니다. 두 지침을 모두 불러온 뒤 병렬로 검수를 요청합니다. 두 사람은 같은 후보본에서 살펴볼 구간을 직접 고릅니다.
 
-D와 E의 독립 검수 후 C는 사용한 엔진과 효과가 나온 재생 시각을 사용자에게 전달합니다. **사용자가 완성본을 직접 확인하고 별도로 승인할 때까지 장면 전체의 엔진을 고르는 B-2는 보류합니다.** [B-1 합성 기준](../style/OVERLAYS.md)
-
-## OpenMontage 스킬은 언제 쓰나요?
-
-B와 C는 A가 찾은 같은 연주 장면을 보고 각자 연출안을 만듭니다. **B는 누구의 반응을 남길지, C는 그 반응을 어떻게 보여 줄지 정합니다.** 두 안을 합친 뒤에는 C가 컷의 경계와 그래픽의 움직임, 색감을 결정합니다.
-
-| 단계 | 담당 | 사용하는 스킬과 기록할 내용 |
-|---|---|---|
-| 03 이야기 제안 | B · Opus | `openmontage-cinematic`으로 주목할 반응을 고릅니다. `openmontage-video-editing`으로 남길 쉼을, `openmontage-enhancement-strategy`로 글자를 띄우지 않을 순간을 정해 `opus.md`에 적습니다. |
-| 03 구도 제안 | C · Astra | `openmontage-cinematic`으로 시선의 이동을 설계하고 `openmontage-enhancement-strategy`로 손과 얼굴을 피할 위치를 정합니다. `astra.md`를 저장한 뒤 B의 제안을 읽습니다. |
-| 04 통합 편집 | C · Astra | `openmontage-video-editing`으로 컷 경계를 정하고 `openmontage-animation-pipeline`으로 효과의 시각과 엔진을 고릅니다. `openmontage-color-grading`으로 화면을 보정한 뒤 그래픽을 합성합니다. 선택한 이유는 `edit.tsv`에 남깁니다. |
-
-D와 E는 [다섯 스킬의 연출 지침](models-and-skills.md#openmontage-기반-프로젝트-스킬-5개)을 전달받지 않습니다. 두 사람은 같은 후보본을 보고 각자 발견한 문제를 완성본 시각과 함께 기록합니다.
+[스킬 27개의 사용 조건](models-and-skills.md)과 [B-1 그래픽 합성 사례](visual-direction.md#b-1으로-드럼-응답에-짧은-문구-넣기)는 각 가이드에서 확인할 수 있습니다.
 
 ## 한 모델이 두 번 등장하는 이유
 
@@ -51,7 +37,7 @@ B와 D는 Opus를, C와 E는 Astra를 씁니다. D와 E는 각각 새 세션에�
 
 [제작 요청](../README.md#새-합주-영상-편집하기)을 보내면 작업 파일이 `work/ensemble-flow/<run-id>/`에 쌓입니다. 아래 경로는 이 폴더를 기준으로 합니다. 각 세션은 판단에 필요한 스킬만 골라 씁니다.
 
-| 단계 | 담당과 작업 | 스킬과 도구 | 다음 단계에 넘기는 파일 |
+| 단계 | 담당과 작업 | 대표 스킬과 도구 | 다음 단계에 넘기는 파일 |
 |---|---|---|---|
 | 01 준비 | C가 원본, 크레딧, 연출 요청과 출력 조건을 정리합니다. | `ensemble-flow`, `orca-cli`, `orchestration` | `brief.md` |
 | 01 선택 | H가 연주와 대화의 경계를 표시합니다. 요청했다면 H가 끝난 뒤 A가 시작합니다. | `ffmpeg-skill` | `ingest.tsv` |
@@ -60,9 +46,17 @@ B와 D는 Opus를, C와 E는 Astra를 씁니다. D와 E는 각각 새 세션에�
 | 03 독립 연출 | C가 구도와 움직임을 정하고 자신의 안을 저장한 뒤 B의 안을 읽습니다. | `beat-sync-editing`, `remotion-markup` | `direction/astra.md` |
 | 04 통합 | C가 중심 콘셉트를 고릅니다. B가 한 번만 검토해 빠진 아이디어를 최대 세 개 짚으면 C가 반영 여부를 기록합니다. | `ensemble-flow` | `direction/edit.tsv`, `direction/objections.md` |
 | 04 편집 | C가 화면을 자르고 그래픽과 자막을 얹은 뒤 원음에 맞춥니다. | `ffmpeg-skill`, `remotion-best-practices`, `remotion-markup`, `remotion-captions` | `cut/v01/`의 `candidate.mp4`, `timeline.tsv`, `review.md`, `frames/`, `chapters.txt` |
-| 05 독립 검수 | D가 집중이 흐트러지는 지점과 반복 효과를 찾습니다. | 후보본만 독립 검수 | `review/v01/creative.md` |
+| 05 독립 검수 | D가 집중이 흐트러지는 지점과 반복 효과를 찾습니다. | 지정된 검수 자료만 사용 | `review/v01/creative.md` |
 | 05 독립 검수 | E가 프레이즈 끝, 손과 악기의 가림, 챕터 시작을 확인합니다. | 필요 시 FFprobe로 시각 확인 | `review/v01/editorial.md` |
 | 06 납품 | C가 수정한 버전의 영상과 곡 시작 시각을 맞춥니다. | FFmpeg, Remotion, `yt-chapters` | `master.mp4`, `chapters.txt` |
+
+## 후속 요청과 재시도는 어떻게 다른가요?
+
+**후속 요청**은 성공한 작업에 질문을 더하는 절차입니다. C는 해당 역할의 최근 성공한 Dispatch ID로 요청을 보냅니다. 패킷에는 `common`과 `follow`가 붙습니다. B는 제작 요청서와 자신의 제안, 통합 편집표만 보고 누락을 한 번 짚습니다. D와 E는 지정된 수정 구간만 다시 봅니다. 모두 스킬 파일은 열지 않습니다.
+
+**재시도**는 실패가 확인된 작업에만 적용합니다. C는 Run과 작업, 모델, Effort가 일치하고 기존 패킷도 여전히 유효한지 확인합니다. 원인을 해결한 뒤 Orca가 허용할 때 한 번만 같은 작업을 다시 요청합니다. 이미 성공한 작업은 그대로 둡니다.
+
+실행 요청 기록만으로 작업 완료를 판단할 수 없습니다. C는 해당 작업의 `worker_done` 성공을 확인한 뒤 결과를 사용합니다.
 
 ## 수정하면 누가 다시 보나요?
 

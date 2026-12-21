@@ -2,7 +2,7 @@
 
 # Ensemble Me
 
-Ensemble Me는 고정 카메라 한 대로 촬영한 재즈 합주를 원음과 연주 속도를 유지하며 편집하는 작업 공간입니다. Orca에서 전역 스킬 `/ensemble-flow`로 제작을 시작합니다.
+Ensemble Me는 고정 카메라 한 대로 촬영한 재즈 합주를 원음과 연주 속도를 유지하며 편집하는 작업 공간입니다. Orca에서 `/ensemble-flow`를 실행하면 한 편의 영상과 곡별 시작 시각을 담은 챕터 파일을 만듭니다.
 
 ## 제작 가이드
 
@@ -14,7 +14,7 @@ Ensemble Me는 고정 카메라 한 대로 촬영한 재즈 합주를 원음과 
 
 1. Orca에서 이 프로젝트를 열고 `input/`에 촬영 순서대로 `01.MP4`, `02.MP4`처럼 번호를 붙인 원본을 넣습니다. 확장자는 대소문자를 구분하지 않습니다.
 2. `references/`에 제작 프롬프트에서 지정한 영상을 넣습니다. 촬영분마다 달라지는 연주자 이름, 크레딧, 원하는 연출은 프롬프트에 적습니다.
-3. 프로젝트 루트의 Codex 세션에서 아래 형식으로 제작 요청을 입력합니다. 한 번의 제작 작업을 **Run**이라고 부릅니다.
+3. 프로젝트 루트에서 Codex의 `gpt-6.3-astra` 모델과 `xhigh` Effort를 선택하고 같은 세션에서 아래 형식으로 제작 요청을 입력합니다. 한 번의 제작 작업을 **Run**이라고 부릅니다.
 
 ```text
 /ensemble-flow
@@ -28,7 +28,12 @@ Ensemble Me는 고정 카메라 한 대로 촬영한 재즈 합주를 원음과 
 
 ## 새 Mac에서 환경 준비하기
 
-전역 스킬은 이 저장소와 별도로 설치합니다. [역할별 스킬 배정](style/SKILL_BINDINGS.md)을 사용하려면 전역 ensemble-flow 0.2.0의 지침과 dispatch.sh가 함께 필요합니다. `~/.agents/skills/ensemble-flow/SKILL.md`와 Orca의 `orca-cli`, `orchestration` 가이드, 각 세션에서 쓸 모델에 접근할 수 있어야 합니다. Apple Silicon Mac에서 FFmpeg와 FFprobe, uv, Node.js와 npm을 준비한 뒤 프로젝트 루트에서 실행합니다.
+**저장소를 복제하면 프로젝트 스킬 27개와 [역할별 배정표](style/SKILL_BINDINGS.md)가 함께 내려옵니다.** 전역 스킬은 별도로 준비해야 합니다.
+
+- 기존 Mac의 `~/.agents/skills/ensemble-flow/` 디렉터리 전체를 새 Mac의 같은 위치에 복사합니다. v0.2.0의 `SKILL.md`, `scripts/dispatch.sh`, `references/`가 함께 있어야 합니다.
+- Orca에서 `orca-cli`, `orchestration` 가이드와 [세션별 모델](docs/workflow.md#한-모델이-두-번-등장하는-이유)을 사용할 수 있도록 준비합니다.
+
+Apple Silicon Mac에서 FFmpeg와 FFprobe, uv, Node.js와 npm을 준비한 뒤 프로젝트 루트에서 실행합니다.
 
 ```sh
 uv sync --locked
@@ -38,9 +43,7 @@ mkdir -p input references
 
 ### 다른 Mac에서 스킬 사용하기
 
-Git으로 복제하면 [프로젝트 스킬](.agents/skills/)과 [Claude용 상대 링크](.claude/skills/)가 함께 내려옵니다. `rea-video`, `video-shotcraft`, `remotion-render`, `remotion-studio`, `hyperframes`, `hyperframes-registry`도 포함됩니다. 기존 `media-use`와 함께 [세션별 지침](AGENTS.md)에 따라 사용합니다.
-
-[OpenMontage 기반 스킬 5개](docs/models-and-skills.md#openmontage-기반-프로젝트-스킬-5개)는 프로젝트에서 직접 관리합니다. 각 폴더의 `SKILL.md`에 합주 영상용 지침을, `references/`에 원문을 두었습니다. 별도 설치 없이 사용합니다.
+[프로젝트 스킬](.agents/skills/)과 [Claude용 상대 링크](.claude/skills/)는 그대로 사용합니다. [OpenMontage 스킬 5개](docs/models-and-skills.md#openmontage-기반-프로젝트-스킬-5개)도 원문과 함께 포함돼 있습니다. 필요한 실행 도구와 모델은 제작 전에 준비하세요. 제작 중에는 패키지를 설치하거나 외부로 미디어를 전송하지 않습니다.
 
 - **Remotion**은 위의 `npm --prefix remotion ci`로 준비합니다.
 - **HyperFrames**의 B-1 작업 환경에 맞추려면 새 Mac에서 `npm install -g hyperframes@0.10.58`로 CLI를 준비합니다. 스킬의 실행 래퍼는 별도로 npm 캐시를 사용합니다. 같은 버전을 지정하려면 `export HYPERFRAMES_STANDALONE_CLI_VERSION=0.10.58`을 설정합니다. 오프라인에서 필요한 패키지나 Registry 자료가 없으면 Remotion을 사용합니다.

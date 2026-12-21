@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="960" height="828" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 828" role="img" aria-labelledby="models-and-skills-title models-and-skills-desc" id="models-and-skills-root">
+<svg width="960" height="976" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 976" role="img" aria-labelledby="models-and-skills-title models-and-skills-desc" id="models-and-skills-root">
 <title id="models-and-skills-title">드럼이 응답할 때, 누가 무엇을 확인할까?</title>
 <desc id="models-and-skills-desc">A가 연주와 레퍼런스를 분석하면 B와 C가 연출을 제안하고 D와 E가 글자의 위치와 타이밍을 살핍니다. B와 C는 연출과 컷, 그래픽 배치를 정하고 C는 모션과 색보정까지 담당합니다.</desc>
   <defs>
@@ -59,4 +59,15 @@
 <text x="32" y="808" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="#a93416">C</text>
 <text x="124" y="808" font-family="Geist Mono,Menlo,monospace" font-size="15" font-weight="500" fill="#103f37">openmontage-color-grading</text>
 <text x="460" y="808" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="500" fill="#103f37">보정한 뒤에도 피부와 악기의 질감이 보일까?</text>
+<g font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif">
+<rect x="0" y="828" width="960" height="148" fill="#103f37"/>
+<text x="32" y="862" fill="#fff3d5" font-size="20" font-weight="700">작업 지침은 어떻게 전달될까?</text>
+<g font-size="17" fill="#fffbec">
+<text x="32" y="894">프로젝트 배정표</text>
+<text x="220" y="894">C가 공통 지침과 총괄 지침을 직접 읽습니다.</text>
+<text x="32" y="922" font-family="Geist Mono,Menlo,monospace">dispatch.sh</text>
+<text x="220" y="922">각 작업 패킷에 공통 지침과 해당 역할의 지침만 담아 H·A·B·D·E에 전달합니다.</text>
+<text x="32" y="950">후속 요청</text>
+<text x="220" y="950">공통 지침과 follow를 전달합니다. 담당자는 지정된 자료만 다시 봅니다.</text>
+</g></g>
 </svg>
