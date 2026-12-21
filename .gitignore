@@ -75,3 +75,6 @@ __pycache__/
 /.agents/skills/media-use/**/*_test.py
 /.agents/skills/media-use/scripts/eval.mjs
 /.agents/skills/music-to-video/scripts/validate-plan.mjs
+/.agents/skills/ffmpeg-skill/.github/scripts/ffmpeg_next_probe.py
+/.agents/skills/ffmpeg-skill/.github/scripts/ffmpeg_next_tempo_probe.py
+/.agents/skills/ffmpeg-skill/.github/scripts/revert_proof.py

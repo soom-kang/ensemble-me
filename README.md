@@ -82,6 +82,8 @@ The [project skills](.agents/skills/) and [Claude links](.claude/skills/) travel
 - **Korean speech** needs Metal and cached MLX Whisper weights. Before production, run `hf download mlx-community/whisper-large-v3-mlx` with the Hugging Face CLI and share that cache with Orca. The uv install excludes weights. Report gaps and ask before changing engines.
 - **Shotcraft** includes shared components, layout data and a [style manifest](style/shotcraft-manifest.json). Remotion installation includes `@remotion/motion-blur@4.0.550`. Copy only the chosen sources and supply [cut-specific images](docs/shotcraft.md#images-for-one-cut). Preview media and upstream test suites are excluded.
 
+The bundled skills support the [assigned production steps](style/SKILL_BINDINGS.md). Upstream tests, benchmarks, fuzzing, evaluation suites and standalone verification tools such as `verify.py`, `eval.mjs` and `validate-plan.mjs` are excluded. For `music-to-video`, use only the local beat analyzer. The upstream storyboard workflow requires tools outside this distribution.
+
 ## Move a project or review a cut
 
 Git excludes `input/`, `references/`, `work/` and `output/`. Transfer footage and references separately. To reuse observations, preserve `work/ensemble-flow/_refs/`, its evidence, relative paths and modification times. Changed references need fresh analysis. Archive both the work and delivery directories for a Run. Copying does not restore Orca sessions, dispatch history or absolute paths. Resume on the original Mac in the original session and workspace where possible.
@@ -100,3 +102,5 @@ These records preserve earlier decisions in their original languages. Use the pr
 ## License
 
 The [MIT License](LICENSE) covers original Ensemble Me code and documentation. Third-party skills, dependencies and media retain their own terms. See [skill sources](skills-lock.json), [FFmpeg skill license](.agents/skills/ffmpeg-skill/LICENSE), [Shotcraft license](.agents/skills/video-shotcraft/LICENSE) and [attribution](.agents/skills/video-shotcraft/references/shots/ATTRIBUTION.md).
+
+The five [OpenMontage guides](docs/models-and-skills.md#five-openmontage-skills) include reference files from [OpenMontage](https://github.com/OpenMontageInc/OpenMontage). Those files retain the [upstream license](https://github.com/OpenMontageInc/OpenMontage/blob/main/LICENSE).

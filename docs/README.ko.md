@@ -101,6 +101,8 @@ mkdir -p input references
 
 Hugging Face CLI가 있다면 제작 전에 `hf download mlx-community/whisper-large-v3-mlx`로 모델을 받습니다. Orca에서도 같은 캐시를 사용하세요. 모델이 없으면 전사할 수 없는 구간을 알리고 엔진을 바꾸기 전에 승인을 받습니다.
 
+[역할별 제작 단계](../style/SKILL_BINDINGS.md)에 맞춰 외부 스킬의 테스트, 벤치마크, 퍼징, 평가 도구와 별도 검증 스크립트(`verify.py`, `eval.mjs`, `validate-plan.mjs`)를 제외했습니다. `music-to-video`에서는 로컬 박자 분석기만 사용하세요. 원본 스킬의 스토리보드 제작 절차에는 이 배포본에서 제외한 도구가 필요합니다.
+
 ## 기존 Run과 캐시를 옮길 때
 
 Git에는 `input/`, `references/`, `work/`, `output/`이 포함되지 않습니다. 새 편집에는 원본과 레퍼런스를 별도로 복사하세요. 관찰 내용을 재사용하려면 `work/ensemble-flow/_refs/`와 연결된 근거 파일도 옮기고 상대 경로와 수정 시각을 보존하세요. 캐시 조건이 달라지면 해당 자료를 다시 분석합니다.
@@ -124,4 +126,6 @@ Git에는 `input/`, `references/`, `work/`, `output/`이 포함되지 않습니�
 
 ## 라이선스
 
-Ensemble Me 자체 코드와 문서에는 [MIT 라이선스](../LICENSE)를 적용합니다. 외부 스킬과 의존성, 미디어에는 각 원저작자의 조건이 적용됩니다. [외부 스킬 출처](../skills-lock.json) · [Shotcraft 저작자 표시](../.agents/skills/video-shotcraft/references/shots/ATTRIBUTION.md)
+Ensemble Me 자체 코드와 문서에는 [MIT 라이선스](../LICENSE)를 적용합니다. 외부 스킬과 의존성, 미디어에는 각 원저작자의 조건이 적용됩니다. [외부 스킬 출처](../skills-lock.json) · [FFmpeg 스킬 라이선스](../.agents/skills/ffmpeg-skill/LICENSE) · [Shotcraft 라이선스](../.agents/skills/video-shotcraft/LICENSE) · [Shotcraft 저작자 표시](../.agents/skills/video-shotcraft/references/shots/ATTRIBUTION.md)
+
+[OpenMontage 기반 스킬 5개](models-and-skills.ko.md#openmontage-기반-프로젝트-스킬-5개)에 포함된 [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) 참고 원문에는 [원본 라이선스](https://github.com/OpenMontageInc/OpenMontage/blob/main/LICENSE)가 적용됩니다.
