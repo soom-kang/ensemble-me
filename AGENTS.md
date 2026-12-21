@@ -1,5 +1,7 @@
 # Ensemble Me
 
+Do not create or run verification scripts, automated tests or test fixtures in this project. The user tests rendered deliverables directly. Keep editorial review separate from user acceptance.
+
 When the user invokes `/ensemble-flow` with the original production prompt, session C follows the global `ensemble-flow` skill and its Orca guides. If you received a Task and Dispatch, follow that packet only. Stay within its inputs, outputs and review boundaries. Never launch a second flow.
 
 ## Project style for a new edit
@@ -25,11 +27,15 @@ When preparing the brief or a follow-up, C can include a short tip from the rele
 
 D and E each use only the cut materials and links their packet permits. Write only your own report. Leave direction files and other reports closed. Flag anything you could not hear or see.
 
+## B-1 · Optional graphics
+
+Use [the overlay contract](style/OVERLAYS.md) for A’s reference analysis, B and C’s independent direction and C’s implementation. C may use only local HyperFrames graphics as silent transparent layers under that contract. Keep Remotion as default and FFmpeg for assembly. Never invoke another production workflow. B-2 requires the user to review the rendered result and explicitly approve expansion. D and E stay within their packets.
+
 ## Let the performance guide the edit
 
 A glance might call for a longer wide shot. A traded phrase might suggest alternating crops, a split screen or a single held frame. Choose freely from the evidence. Reference weights guide influence. They never set screen time or require an effect.
 
-- For live tempo changes, follow the players. Use `.agents/skills/music-to-video/scripts/analyze-beatgrid.py` for timing hints only. Skip the HyperFrames workflow and its worker dispatches.
+- For live tempo changes, follow the players. Use `.agents/skills/music-to-video/scripts/analyze-beatgrid.py` for timing hints only. Skip the HyperFrames music workflow and its worker dispatches.
 - For direct FFmpeg work, choose `ffmpeg` for media preparation or `video-edit` for a simple cut or conversion. Skip overlapping guides when the wrapper covers the task.
 - For text behind a player or a subject mask, consider `object-separation` on the affected passage. Use `media-use` only for an authorized local asset task and `openchatcut` only for a requested editor session.
 - Keep media local. Preserve `input/`, `references/` and earlier cuts. Do not upload footage, send telemetry, publish, install optional engines or switch providers without permission.

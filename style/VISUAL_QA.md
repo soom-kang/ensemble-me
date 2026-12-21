@@ -1,13 +1,12 @@
-# First-cut review and local checks
+# First-cut review
 
-Run the commands from the project root. Use the existing Python 3.12 environment with NumPy, FFmpeg, FFprobe, Node.js, `remotion/node_modules` and a local Chrome installation. Both the source preview and the graphics examples require at least one numbered MP4 in `input/`. These checks do not start a production Run.
+The user tests the rendered deliverable directly. Do not create or run test or verification code.
 
 ## Blue Jazz
 
 ```sh
 D=$(mktemp -d)
 .venv/bin/python style/presets/blue_jazz.py input/01.MP4 "$D/blue.mp4" --start 10 --duration 1 --strength 1
-.venv/bin/python -B -m unittest discover -s style/presets
 ```
 
 Start time and duration are in seconds and default to 0 and 1 respectively. Strength 0 preserves the original samples. The default strength of 1 applies the base Emulsion luma and chroma transforms. The preset omits position-specific corrections, grain and vignetting.
@@ -25,7 +24,6 @@ For a production cut, use [blue_jazz.py](presets/blue_jazz.py) before compositin
 Run this example with both `RUN_ID` and `CUT` unset.
 
 ```sh
-remotion/node_modules/.bin/tsc --noEmit -p remotion/tsconfig.json
 D=$(mktemp -d)
 mkdir "$D/empty"
 (cd remotion && node_modules/.bin/remotion render src/graphics/example.tsx StyleExample "$D/ink.mov" \
@@ -33,7 +31,7 @@ mkdir "$D/empty"
   --public-dir="$D/empty" --concurrency=3)
 ```
 
-The [example](../remotion/src/graphics/example.tsx) checks invalid time ranges and boundaries, then renders a six-second transparent layer at 960×540 and 24 fps. For a real cut, put the following TSX in `work/ensemble-flow/<run-id>/cut/<version>/remotion/` and call `registerRoot(Root)` directly in that cut's `index.ts`.
+The [example](../remotion/src/graphics/example.tsx) renders a six-second transparent layer at 960×540 and 24 fps. For a real cut, put the following TSX in `work/ensemble-flow/<run-id>/cut/<version>/remotion/` and call `registerRoot(Root)` directly in that cut's `index.ts`.
 
 ```tsx
 import {defineGraphics, PixelCallout, CircularType} from '../../../../../../remotion/src/graphics';
@@ -59,26 +57,6 @@ Pass the complete cue list to `defineGraphics` at module scope before `registerR
 - **PixelCallout.** The default is mint with a left-pointing arrow. Letters render in uppercase. Use digits and supported symbols from the [glyph table](../remotion/src/graphics/glyphs.ts).
 - **CircularType.** The default is gold with 60 degrees of rotation. The font stack is Rockwell, Georgia, then generic serif. Check the width and edges after font substitution. Do not download fonts.
 - **Mixed frame rates.** Select the layer frame that corresponds to each output timestamp. A fixed-rate overlay can limit fast motion. Render a separate layer at a higher frame rate when needed.
-
-## Test a temporary cut
-
-```sh
-.venv/bin/python style/check_graphics.py
-```
-
-The [graphics check](check_graphics.py) creates a temporary directory under `work/ensemble-flow/`. It verifies that an unsupported pixel character at minute 55 stops registration before an output file appears. It then renders the valid example through the same `v01` entry point and uses FFprobe to decode three frames. [checks.ts](../remotion/src/graphics/checks.ts) tests cue boundaries, short and long fades, and glyph support.
-
-The script removes its temporary cut on success or exception. If it fails, inspect the log, fix the first error and rerun the same command.
-
-## Verify timing
-
-```sh
-.venv/bin/python style/check_vfr.py
-```
-
-The synthetic three-second test checks all 114 presentation timestamps across 24/30/60 fps sections, stream starts and durations, and three paired flashes and audio pulses. The delayed sample **must fail** in the final section with a 25 ms offset.
-
-C checks the actual cut separately. Use FFprobe to inspect frame intervals, rate changes and the end of the cut. Compare them with the source. Hold delivery if drift accumulates or sync error exceeds one frame at the local output rate. Correct the issue and check again.
 
 ## Prepare an independent review
 

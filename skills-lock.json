@@ -21,8 +21,22 @@
       "source": "kajisho5/ffmpeg-skill",
       "sourceType": "github"
     },
+    "hyperframes": {
+      "commit": "4ce36b1c27114a2093c4e803841b95a6bf83eeb6",
+      "computedHash": "2a713415e4d938b872f5cef8737fa58e4eb1febf3660b7d83aaec9ff44ca345b",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-registry": {
+      "commit": "4ce36b1c27114a2093c4e803841b95a6bf83eeb6",
+      "computedHash": "a13b092ac3a6f006eea7655ee0da05bb73518b75068d2ea2c575f6f3ffb2ae54",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
     "media-use": {
-      "commit": "ea3bb3330feb6de81294c544c54417e3dde55a96",
+      "commit": "4ce36b1c27114a2093c4e803841b95a6bf83eeb6",
       "computedHash": "7c22db3e9416fbb1b5790bc3d5c38cee1905abece209688d2b0920a5f3162953",
       "skillPath": "skills/media-use/SKILL.md",
       "source": "heygen-com/hyperframes",
@@ -49,6 +63,13 @@
       "source": "0xsline/OpenChatCut",
       "sourceType": "github"
     },
+    "rea-video": {
+      "commit": "951275620a906f2aa16bd071af1c50aecc89be0d",
+      "computedHash": "d0c8be1eeb4cd3280e3a1fbbdcc919e959c4d3b5b4c7a2e08b7f30473bcd7e24",
+      "skillPath": "skills/rea-video/SKILL.md",
+      "source": "JuneYaooo/rea-video",
+      "sourceType": "github"
+    },
     "remotion-best-practices": {
       "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "computedHash": "c19ef36c4ed94874ad98d846e01c9a16a996601e73f37ac473fd0e2e0f293b01",
@@ -67,6 +88,20 @@
       "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "computedHash": "20d7d176332a97bc9725db12ee05d864cefb2e002638e6a5287138f7bea243bd",
       "skillPath": "skills/remotion-markup/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-render": {
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "computedHash": "e78d162d6912c9bf8087ad642c52ee66d0b0d4efea326cf936a7774bf88e3f17",
+      "skillPath": "skills/remotion-render/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-studio": {
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "computedHash": "91697e819ddc21fb3f59f065bffafc511415883f5a3d7decd6d16d352c3a7ac2",
+      "skillPath": "skills/remotion-studio/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
@@ -89,6 +124,13 @@
       "computedHash": "b1a66c7e9337e7030cfef7c5a8b2a519123e63c8fef710105118eab89641e505",
       "skillPath": "skills/video-editing/SKILL.md",
       "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "video-shotcraft": {
+      "commit": "71d8bb7baa8c06a1bf74e2b6b6ce25169f314dc1",
+      "computedHash": "29bbbab8dd3582e1364e00d2d0267d850b06f33e00165370191449adcf99ee50",
+      "skillPath": "SKILL.md",
+      "source": "Vincentwei1021/video-shotcraft",
       "sourceType": "github"
     },
     "watch": {

@@ -42,21 +42,8 @@ mkdir -p input references
 
 한국어 대화가 필요한 경우 Metal과 `mlx-community/whisper-large-v3-mlx` 모델의 로컬 캐시를 준비합니다. 모델 가중치는 `uv sync`로 설치되지 않습니다.
 
-## 렌더링 전후에 확인할 것
+## 결과물 확인
 
-[첫 편집본 점검 기준](docs/visual-direction.md#첫-편집본을-볼-때)에 따라 색감과 자막 위치를 살피고, 프레임률이 바뀌는 지점과 곡 끝에서 화면과 원음이 맞는지 확인합니다. 지원하는 영상 형식과 미리보기 명령은 [화면 품질 점검표](style/VISUAL_QA.md)에 있습니다.
+사용자가 완성된 영상을 직접 보고 들으며 투명 그래픽의 가장자리, 원음과 손동작의 동기화, 프레임률이 달라지는 구간의 움직임을 확인합니다. 이 프로젝트에서는 검증·테스트 코드를 작성하거나 실행하지 않습니다.
 
-### 로컬 검사 실행하기
-
-프로젝트 루트에서 실행합니다. 그래픽 검사는 로컬 Chrome과 `input/`에 번호를 붙인 MP4 한 개 이상이 필요합니다.
-
-```sh
-remotion/node_modules/.bin/tsc --noEmit -p remotion/tsconfig.json
-.venv/bin/python -B -m unittest discover -s style/presets
-.venv/bin/python style/check_graphics.py
-.venv/bin/python style/check_vfr.py
-```
-
-[그래픽 검사](style/check_graphics.py)는 55분 지점에 잘못된 문자를 넣어 렌더링 전에 차단되는지 확인합니다. 이어 정상 예시를 세 프레임 렌더링하고 임시 컷을 정리합니다.
-
-[혼합 프레임률 검사](style/check_vfr.py)는 3초짜리 합성 영상의 114프레임과 세 지점의 음향 신호를 대조합니다. 마지막 60fps 구간에서 25ms 지연을 감지해 `Expected rejection`이 표시되면 정상입니다. 실제 편집본의 동기화는 별도로 확인해야 합니다.
+[첫 편집본 점검 기준](docs/visual-direction.md#첫-편집본을-볼-때) · [특수 그래픽 적용 범위](style/OVERLAYS.md)
