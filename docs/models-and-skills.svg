@@ -31,11 +31,11 @@
 <rect x="36" y="416" width="424" height="108" rx="6" fill="#fffbec" stroke="#103f37" stroke-width="2"/>
 <text x="248" y="446" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#31564e" text-anchor="middle">D   ·   Claude Opus 5.5    /    시청 경험</text>
 <text x="248" y="478" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="600" fill="#103f37" text-anchor="middle">글자가 눈맞춤을 방해하지 않나?</text>
-<text x="248" y="506" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="16" font-weight="400" fill="#103f37" text-anchor="middle">video-editing</text>
+<text x="248" y="506" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="16" font-weight="400" fill="#103f37" text-anchor="middle">시선과 반복 · 독립 검수</text>
 <rect x="500" y="416" width="424" height="108" rx="6" fill="#fffbec" stroke="#103f37" stroke-width="2"/>
 <text x="712" y="446" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#31564e" text-anchor="middle">E   ·   GPT-6.3 Astra    /    타이밍</text>
 <text x="712" y="478" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="20" font-weight="600" fill="#103f37" text-anchor="middle">글자가 뜰 때 스틱과 소리가 맞나?</text>
-<text x="712" y="506" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="16" font-weight="400" fill="#103f37" text-anchor="middle">beat-sync-editing  ·  ffmpeg-skill</text>
+<text x="712" y="506" font-family="Geist Mono,Menlo,Apple SD Gothic Neo,monospace" font-size="16" font-weight="400" fill="#103f37" text-anchor="middle">프레이즈와 동기화 · 독립 검수</text>
 <text x="480" y="399" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="17" font-weight="600" fill="#a93416" text-anchor="middle">C가 무음 투명 레이어 합성</text>
 <text x="480" y="570" font-family="Geist,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="16" font-weight="500" fill="#31564e" text-anchor="middle">C는 Remotion을 기본으로 쓰고 특수 효과에만 HyperFrames를 선택합니다. D와 E는 같은 후보본을 봅니다.</text>
 <rect x="0" y="600" width="960" height="228" fill="#fffbec"/>

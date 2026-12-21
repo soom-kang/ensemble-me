@@ -8,49 +8,13 @@ When the user invokes `/ensemble-flow` with the original production prompt, sess
 
 C reads [the style guide](style/STYLE_GUIDE.md) and [reference playbook](style/REFERENCE_PLAYBOOK.md) before writing the brief. Apply the current user request first, then project taste, then global visual defaults. Carry the concrete choices and exceptions into the brief for A and B. Keep the proposals independent. Record the musical cue, this film's variation and repetition to avoid when combining direction. For common graphics, pass the complete cue list to defineGraphics at module load before registerRoot, including cues inside later Sequences. Use [visual QA](style/VISUAL_QA.md) before review and after changes. Put neutral questions and output conditions in the cut's review.md. Never expand a worker's packet or give reviewers direction files.
 
-## Choose skills as you work
+## Project skill bindings
 
-Find your session and current task below. Treat the skill names in the prompt as options. Open `.agents/skills/<name>/SKILL.md` when it helps you make a specific decision. Follow only the references needed for that decision. Skip the rest, even if another session used them.
+<!-- ensemble-flow: require-bindings -->
 
-When preparing the brief or a follow-up, C can include a short tip from the relevant row if a worker needs it. Keep reviewer instructions neutral and leave the full skill list out of handoffs.
+Ensemble Flow requires [style/SKILL_BINDINGS.md](style/SKILL_BINDINGS.md) and global ensemble-flow 0.2.0 with role-aware dispatch. Stop before production if either is unavailable. C reads common and coordinator before preparing the brief and applies them throughout editing and delivery. Workers receive common and their role section inside the packet. Never open the full routing file as a worker. Follow-up packets carry only restricted follow-up guidance.
 
-| Session | When to reach for a skill |
-| --- | --- |
-| H · Index on request | Use `ffmpeg-skill` to inspect source durations and `watch` for visual evidence when a boundary is unclear. Mark uncertain spans for A. Write only `ingest.tsv`. |
-| A · Analyze performances | Use `watch` to locate gestures and exchanges. Consult `beat-sync-editing` when mapping phrases or trades. If you need precise attack times, use the local analyzer in `music-to-video`. Use MLX Whisper for unclear speech. |
-| A · Study references | Reuse eligible observations identified by C. Use `taste-distillation` offline when a decision needs measured color or shot lengths. Record the musical trigger, timestamp and a way to adapt the idea to one camera. |
-| B · Propose the story | Start with the brief and A's evidence. Consult `video-editing` for story structure or `beat-sync-editing` for the timing of a reveal. Keep C's proposal closed. On the omissions pass, use only the follow-up packet. |
-| C · Direct | Use `beat-sync-editing` to explore how framing can follow a lead change. Consult `remotion-markup` if an idea needs a specific technique. Save your proposal before reading B's. Combine the proposals in `direction/edit.tsv`. |
-| C · Edit and deliver | Use `ffmpeg-skill` for cuts, sync and assembly. Open `remotion-best-practices` for composition or rendering, `remotion-markup` for motion and effects, and `remotion-captions` for timed text. Consult `yt-chapters` for chapter rules after the cut is locked. |
-| D · Review the viewing experience | Watch the cut independently. Consult `video-editing` if a hold, joke or repeated effect changes how the performance feels. Explain the impact at the final timestamp. |
-| E · Review timing and framing | Consult `beat-sync-editing` for phrase endings and handoffs. Use `ffmpeg-skill` for read-only timing checks if needed. Check hands, faces, instruments, type and chapter starts against the cut. |
-
-D and E each use only the cut materials and links their packet permits. Write only your own report. Leave direction files and other reports closed. Flag anything you could not hear or see.
-
-## OpenMontage · local guidance
-
-Use these project skills at the indicated decisions, within the current packet. Read the matching SKILL.md first. The bundled references are background only. Do not run their commands or adopt their defaults. H and A keep their existing assignments.
-
-| Decision | Skills and handoff |
-| --- | --- |
-| B · independent story | Use `openmontage-cinematic` for reactions, `openmontage-video-editing` for rests and phrasing, and `openmontage-enhancement-strategy` for moments to leave clear. Write only direction/opus.md. The omissions pass remains packet-only. |
-| C · independent framing | Use `openmontage-cinematic` and `openmontage-enhancement-strategy` for eye trace and placement in direction/astra.md before opening B’s proposal. |
-| C · combine and edit | Use `openmontage-video-editing` for cut boundaries, `openmontage-animation-pipeline` for B-1 timing and engine choice, and `openmontage-color-grading` before graphics. Record decisions in direction/edit.tsv without changing its columns. |
-
-C puts neutral questions in the cut’s review.md. Ask D where attention shifts and whether repetition interrupts the phrase. Ask E whether hands, type, timing and color remain clear across transitions. Do not pass these skills, references or proposals to D or E. User acceptance stays separate.
-
-## B-1 · Optional graphics
-
-Use [the overlay contract](style/OVERLAYS.md) for A’s reference analysis, B and C’s independent direction and C’s implementation. C may use only local HyperFrames graphics as silent transparent layers under that contract. Keep Remotion as default and FFmpeg for assembly. Never invoke another production workflow. B-2 requires the user to review the rendered result and explicitly approve expansion. D and E stay within their packets.
-
-## Let the performance guide the edit
-
-A glance might call for a longer wide shot. A traded phrase might suggest alternating crops, a split screen or a single held frame. Choose freely from the evidence. Reference weights guide influence. They never set screen time or require an effect.
-
-- For live tempo changes, follow the players. Use `.agents/skills/music-to-video/scripts/analyze-beatgrid.py` for timing hints only. Skip the HyperFrames music workflow and its worker dispatches.
-- For direct FFmpeg work, choose `ffmpeg` for media preparation or `video-edit` for a simple cut or conversion. Skip overlapping guides when the wrapper covers the task.
-- For text behind a player or a subject mask, consider `object-separation` on the affected passage. Use `media-use` only for an authorized local asset task and `openchatcut` only for a requested editor session.
-- Keep media local. Preserve `input/`, `references/` and earlier cuts. Do not upload footage, send telemetry, publish, install optional engines or switch providers without permission.
+Use [the overlay contract](style/OVERLAYS.md) in C. Keep the default Remotion workflow. B-2 requires the user to review the rendered result and explicitly approve expansion. Preserve input/, references/ and earlier cuts. Let the performance determine shot lengths and effect choices. Reference weights never set screen time.
 
 ## Korean dialogue and captions
 

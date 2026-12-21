@@ -28,7 +28,7 @@ Ensemble Me는 고정 카메라 한 대로 촬영한 재즈 합주를 원음과 
 
 ## 새 Mac에서 환경 준비하기
 
-전역 스킬은 이 저장소와 별도로 설치합니다. `~/.agents/skills/ensemble-flow/SKILL.md`와 Orca의 `orca-cli`, `orchestration` 가이드, 각 세션에서 쓸 모델에 접근할 수 있어야 합니다. Apple Silicon Mac에서 FFmpeg와 FFprobe, uv, Node.js와 npm을 준비한 뒤 프로젝트 루트에서 실행합니다.
+전역 스킬은 이 저장소와 별도로 설치합니다. [역할별 스킬 배정](style/SKILL_BINDINGS.md)을 사용하려면 전역 ensemble-flow 0.2.0의 지침과 dispatch.sh가 함께 필요합니다. `~/.agents/skills/ensemble-flow/SKILL.md`와 Orca의 `orca-cli`, `orchestration` 가이드, 각 세션에서 쓸 모델에 접근할 수 있어야 합니다. Apple Silicon Mac에서 FFmpeg와 FFprobe, uv, Node.js와 npm을 준비한 뒤 프로젝트 루트에서 실행합니다.
 
 ```sh
 uv sync --locked
