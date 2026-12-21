@@ -8,3 +8,27 @@
 __pycache__/
 
 /references/
+
+# Keep local skill reinstalls from adding upstream tests or demo media.
+/.agents/skills/hyperframes/scripts/**/*.test.mjs
+/.agents/skills/video-shotcraft/*
+!/.agents/skills/video-shotcraft/SKILL.md
+!/.agents/skills/video-shotcraft/LICENSE
+!/.agents/skills/video-shotcraft/agents/
+!/.agents/skills/video-shotcraft/references/
+!/.agents/skills/video-shotcraft/gallery/
+/.agents/skills/video-shotcraft/gallery/*
+!/.agents/skills/video-shotcraft/gallery/api/
+/.agents/skills/video-shotcraft/gallery/api/*
+!/.agents/skills/video-shotcraft/gallery/api/library.json
+!/.agents/skills/video-shotcraft/demos/
+/.agents/skills/video-shotcraft/demos/*
+!/.agents/skills/video-shotcraft/demos/typography/
+/.agents/skills/video-shotcraft/demos/typography/*
+!/.agents/skills/video-shotcraft/demos/typography/type-rhythm-sync/
+!/.agents/skills/video-shotcraft/demos/_fixtures/
+/.agents/skills/video-shotcraft/demos/_fixtures/*
+!/.agents/skills/video-shotcraft/demos/_fixtures/Brand.tsx
+!/.agents/skills/video-shotcraft/demos/_fixtures/Fixtures.tsx
+!/.agents/skills/video-shotcraft/demos/_fixtures/Look.tsx
+!/.agents/skills/video-shotcraft/demos/_fixtures/Polish.tsx

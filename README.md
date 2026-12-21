@@ -36,7 +36,15 @@ npm --prefix remotion ci
 mkdir -p input references
 ```
 
-세션별 작업 지침과 렌더링 명령은 [AGENTS.md](AGENTS.md)에 있습니다. 저장소에 포함된 [프로젝트 스킬](.agents/skills/)의 설치 출처는 [skills-lock.json](skills-lock.json)에서 확인할 수 있습니다.
+### 다른 Mac에서 스킬 사용하기
+
+Git으로 복제하면 [프로젝트 스킬](.agents/skills/)과 [Claude용 상대 링크](.claude/skills/)가 함께 내려옵니다. `rea-video`, `video-shotcraft`, `remotion-render`, `remotion-studio`, `hyperframes`, `hyperframes-registry`도 포함됩니다. 기존 `media-use`와 함께 [세션별 지침](AGENTS.md)에 따라 사용합니다.
+
+- **Remotion**은 위의 `npm --prefix remotion ci`로 준비합니다.
+- **HyperFrames**의 B-1 작업 환경에 맞추려면 새 Mac에서 `npm install -g hyperframes@0.10.58`로 CLI를 준비합니다. 스킬의 실행 래퍼는 별도로 npm 캐시를 사용합니다. 같은 버전을 지정하려면 `export HYPERFRAMES_STANDALONE_CLI_VERSION=0.10.58`을 설정합니다. 오프라인에서 필요한 패키지나 Registry 자료가 없으면 Remotion을 사용합니다.
+- **rea-video**로 정밀 분석할 때는 [설치 안내](.agents/skills/rea-video/references/setup.md)에 따라 CLI를 별도로 준비합니다. CLI 없이도 기존 관찰 도구로 분석할 수 있습니다.
+
+[설치 기록](skills-lock.json)은 원본 스킬의 출처와 버전을 가리킵니다. 저장소에는 [Shotcraft 효과 카드](.agents/skills/video-shotcraft/references/shots/)와 카탈로그, B-1 예시인 `type-rhythm-sync`의 TSX 소스와 공통 구성 요소를 포함합니다. 다른 카드의 구현 소스와 독립 작업대는 필요할 때 설치 기록에 적힌 버전에서 별도로 준비하세요. 외부 테스트 코드와 데모 영상·음원은 제외했습니다.
 
 원본을 미리 보려면 `SOURCE=02.MP4 npm --prefix remotion run studio`를 실행합니다. `SOURCE`를 생략하면 번호가 가장 작은 원본을 엽니다.
 
