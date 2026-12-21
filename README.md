@@ -4,6 +4,12 @@
 
 Ensemble Me는 고정 카메라 한 대로 촬영한 재즈 합주를 원음과 연주 속도를 유지하며 편집하는 작업 공간입니다. Orca에서 `/ensemble-flow`를 실행하면 한 편의 영상과 곡별 시작 시각을 담은 챕터 파일을 만듭니다.
 
+## Ensemble Flow v0.2.0 아키텍처
+
+![전역 스킬과 프로젝트 배정표를 바탕으로 C가 제작을 지휘하고 각 세션에 작업 지침을 전달합니다.](docs/architecture.svg)
+
+[크게 보기](docs/architecture.svg) · [HTML 원본](docs/architecture.html) · [설치 및 업데이트](#새-mac에서-환경-준비하기)
+
 ## 제작 가이드
 
 - [제작 흐름과 모델 배정](docs/workflow.md)에서 분석부터 납품까지 단계별 담당 모델, Effort, 산출물과 재검수 조건을 확인하세요.
@@ -28,10 +34,33 @@ Ensemble Me는 고정 카메라 한 대로 촬영한 재즈 합주를 원음과 
 
 ## 새 Mac에서 환경 준비하기
 
-**저장소를 복제하면 프로젝트 스킬 27개와 [역할별 배정표](style/SKILL_BINDINGS.md)가 함께 내려옵니다.** 전역 스킬은 별도로 준비해야 합니다.
+저장소에는 [전역 ensemble-flow v0.2.0](global-skills/ensemble-flow/SKILL.md), [프로젝트 스킬 27개](.agents/skills/), [역할별 배정표](style/SKILL_BINDINGS.md)가 들어 있습니다. 기존 Mac에서 파일을 따로 옮길 필요가 없습니다.
 
-- 기존 Mac의 `~/.agents/skills/ensemble-flow/` 디렉터리 전체를 새 Mac의 같은 위치에 복사합니다. v0.2.0의 `SKILL.md`, `scripts/dispatch.sh`, `references/`가 함께 있어야 합니다.
-- Orca에서 `orca-cli`, `orchestration` 가이드와 [세션별 모델](docs/workflow.md#한-모델이-두-번-등장하는-이유)을 사용할 수 있도록 준비합니다.
+### 전역 스킬 설치
+
+처음 설치할 때는 터미널에서 다음 명령을 실행합니다. 이미 복제했다면 저장소 루트에서 마지막 줄만 실행하세요.
+
+```sh
+git clone https://github.com/soom-kang/ensemble-me.git
+cd ensemble-me
+bash scripts/install-ensemble-flow.sh
+```
+
+[설치 스크립트](scripts/install-ensemble-flow.sh)는 `global-skills/ensemble-flow/` 전체를 `~/.agents/skills/ensemble-flow/`에 복사합니다. 기존 설치본이 있으면 먼저 `~/.agents/backups/` 아래 별도 폴더로 옮기고 경로를 출력합니다. 로컬 수정 사항은 자동으로 합치지 않습니다.
+
+### 전역 스킬 업데이트
+
+진행 중인 제작을 마친 뒤 저장소의 `main` 브랜치에서 실행합니다.
+
+```sh
+git pull --ff-only && bash scripts/install-ensemble-flow.sh
+```
+
+`git pull`만 실행하면 저장소 사본과 프로젝트 스킬만 갱신됩니다. 설치까지 마친 뒤 Orca에서 새 세션을 열어 주세요. 같은 계정의 다른 프로젝트에서도 이 전역 설치본을 사용합니다.
+
+### Orca와 영상 도구 준비
+
+Orca의 `orca-cli`와 `orchestration` 가이드, [세션별 모델](docs/workflow.md#한-모델이-두-번-등장하는-이유)의 사용 권한은 별도로 준비합니다.
 
 Apple Silicon Mac에서 FFmpeg와 FFprobe, uv, Node.js와 npm을 준비한 뒤 프로젝트 루트에서 실행합니다.
 

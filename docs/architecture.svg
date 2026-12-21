@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 604" width="960" height="604" role="img" aria-labelledby="architecture-title architecture-desc">
+<title id="architecture-title">Ensemble Flow v0.2.0의 작업 배정 구조</title>
+<desc id="architecture-desc">설치한 전역 스킬과 프로젝트 지침을 C가 읽고 배포 스크립트로 분석, 연출, 독립 검수 세션에 역할별 작업을 보냅니다.</desc>
+<defs>
+<marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#31564e"/></marker>
+<style>
+text{font-family:Geist,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:18px;fill:#103f37}
+.name{font-size:21px;font-weight:700}
+.code{font:15px "Geist Mono",Menlo,monospace}
+.light{fill:#fff3d5}
+</style>
+</defs>
+<rect width="960" height="604" fill="#fff3d5"/>
+<text x="32" y="48" style="font-size:30px;font-weight:700">작업 지침이 각 세션에 전달되는 과정</text>
+<text x="928" y="46" text-anchor="end" class="code">ENSEMBLE FLOW  /  v0.2.0</text>
+<g stroke="#31564e" stroke-width="2" fill="none" marker-end="url(#tip)">
+<path d="M408 128H548"/>
+<path d="M740 176V222"/>
+<path d="M408 272H548"/>
+<path d="M220 320V362"/>
+<path d="M740 320V362"/>
+<path d="M180 440V486"/>
+<path d="M480 440V486"/>
+<path d="M780 440V486"/>
+</g>
+<g fill="#fffbec" stroke="#31564e">
+<rect x="32" y="80" width="376" height="96" rx="8"/>
+<rect x="552" y="80" width="376" height="96" rx="8"/>
+<rect x="32" y="224" width="376" height="96" rx="8"/>
+<rect x="552" y="224" width="376" height="96" rx="8" fill="#103f37"/>
+<rect x="32" y="364" width="896" height="76" rx="8" fill="#a93416" stroke="none"/>
+<rect x="32" y="488" width="296" height="88" rx="8"/>
+<rect x="348" y="488" width="264" height="88" rx="8"/>
+<rect x="632" y="488" width="296" height="88" rx="8"/>
+</g>
+<g text-anchor="middle">
+<text x="220" y="120" class="name">저장소의 전역 스킬 원본</text>
+<text x="220" y="150" class="code">global-skills/ensemble-flow/</text>
+<text x="480" y="112">설치 · 갱신</text>
+<text x="740" y="120" class="name">Mac의 전역 설치본</text>
+<text x="740" y="150" class="code">~/.agents/skills/ensemble-flow/</text>
+<text x="220" y="264" class="name">프로젝트 스킬 27개와 배정표</text>
+<text x="220" y="294" class="code">style/SKILL_BINDINGS.md</text>
+<text x="740" y="264" class="name light">C · 제작 총괄과 편집</text>
+<text x="740" y="294" class="code light">common + coordinator</text>
+<text x="480" y="396" class="name light">dispatch.sh  ·  Orca 작업 배정</text>
+<text x="480" y="422" class="light">각 작업 패킷에 공통 제한과 해당 역할의 지침을 담습니다.</text>
+<text x="180" y="526" class="name">H · 선택 분류  /  A · 분석</text>
+<text x="180" y="554" class="code">ingest  /  analysis</text>
+<text x="480" y="526" class="name">B · 독립 연출안</text>
+<text x="480" y="554" class="code">opus</text>
+<text x="780" y="526" class="name">D · E  독립 검수</text>
+<text x="780" y="554" class="code">creative  /  editorial</text>
+</g>
+</svg>
