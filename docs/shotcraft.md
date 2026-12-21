@@ -10,18 +10,28 @@ C는 [카탈로그](../.agents/skills/video-shotcraft/gallery/api/library.json)�
 
 ## 선택한 효과를 옮기는 순서
 
-1. A가 기록한 연주 시각과 C가 강조할 동작을 고릅니다. 카드의 참고 구현 경로를 따릅니다. 예를 들어 오프닝 카드인 `brand-ink-open`의 구현은 `typography`에 있습니다.
-2. 필요한 동작만 현재 버전의 `cut/<V>/remotion/`에 옮깁니다. 상대 import와 [공통 컴포넌트 6개](../.agents/skills/video-shotcraft/demos/_fixtures/), [공통 도구](../.agents/skills/video-shotcraft/assets/lib/)를 함께 살핍니다. 원본 소스는 그대로 둡니다.
+1. C는 [Manifest](../style/shotcraft-manifest.json)에서 `card`와 `style`을 함께 찾습니다. 예를 들어 `panel-grid-moves`의 `comic-panel-split`은 `ComicPanelSplit.tsx`를 사용합니다. 카드 설명은 연출 의도를 읽을 때 쓰고 파일 위치는 Manifest를 따릅니다.
+2. `root`를 기준으로 `source`와 `imports`에 적힌 파일만 현재 컷의 `remotion/shotcraft/` 아래에 같은 폴더 구조로 옮깁니다. 예를 들어 `demos/rhythm/panel-grid-moves/`와 `demos/_fixtures/`를 유지하면 `../../_fixtures/Look`을 그대로 쓸 수 있습니다. `crash-zoom-punch`는 반동이 있는 `CrashZoomReal`을 기본으로, 강하게 멈추는 `CrashImpactReal`을 `alternate`로 지정했습니다.
 3. 제품 화면과 문구를 허용된 합주 소재로 바꿉니다. 원본의 30fps 기준 프레임 수는 초로 환산하고 실제 프레이즈에 맞춥니다. 원음과 재생 속도를 유지합니다.
-4. 기본 화면은 Remotion에서 구현합니다. [B-1](../style/OVERLAYS.md)에서 HyperFrames를 선택하면 필요한 움직임만 무음 투명 그래픽으로 다시 만듭니다. `direction/edit.tsv`의 `origin`에 카드, 구현명, 음악적 단서, 엔진과 대안을 남깁니다.
+4. 기본 화면은 Remotion에서 구현합니다. [B-1](../style/OVERLAYS.md)에서 HyperFrames를 선택하면 필요한 움직임만 무음 투명 그래픽으로 다시 만듭니다. `direction/edit.tsv`의 `origin`에 카드/스타일, 선택한 파일명, 음악적 단서, 엔진과 대안을 남깁니다.
 
 이 소스 모음은 Remotion에 자동 등록되지 않습니다. 제작 중 패키지나 미디어를 내려받지 않습니다. 원본 출처는 [설치 기록](../skills-lock.json), [라이선스](../.agents/skills/video-shotcraft/LICENSE), [카드별 출처](../.agents/skills/video-shotcraft/references/shots/ATTRIBUTION.md)에 남아 있습니다.
 
-## 추가 준비가 필요한 효과
+## 효과별 준비 사항
 
-- **잔상**을 쓰는 `DroneDiveLanding`, `CraneRiseReveal`, `Fracture`, `MagicianCardFlourish`는 `@remotion/motion-blur`가 필요합니다. 현재 Remotion과 같은 4.0.550을 별도로 준비해야 합니다. 준비하지 않았다면 해당 처리를 생략하거나 [Polish](../.agents/skills/video-shotcraft/demos/_fixtures/Polish.tsx)의 방향성 블러로 바꿉니다.
+`needs`는 이미지 교체, 가변 글꼴, 잔상 패키지처럼 선택한 효과에서 따로 고려할 항목입니다. 아래 표의 ‘잔상’은 패키지를 사용하는 구현을 표시합니다.
+
+- **잔상** 효과 4개에 필요한 `@remotion/motion-blur@4.0.550`은 프로젝트 의존성에 포함됩니다. 제작 전에 `npm --prefix remotion ci`로 설치합니다. 잔상을 생략할 때는 복사본에서 `CameraMotionBlur` 래퍼와 해당 import를 함께 제거합니다.
 - **글자 너비와 위치**는 실제 글꼴로 다시 잡습니다. `FontWeightPump`는 굵기가 연속으로 변하는 가변 글꼴이 필요합니다. 한글로 바꾸면 글자별 간격과 줄바꿈도 조정합니다.
-- **화면 캡처**를 참조하는 구현에는 아래 표에 ‘이미지’ 표시를 붙였습니다. [배치 좌표](../.agents/skills/video-shotcraft/demos/_textures/live-layout.json)는 1920px 너비 기준입니다. 원본 PNG는 포함하지 않습니다. `staticFile('textures/live/…')`과 `PageCam2D`의 기본 경로를 그대로 사용하지 말고 현재 컷의 허용된 이미지나 React 요소로 바꿉니다. 원본 `input/`에는 쓰지 않습니다.
+- **화면 캡처**를 참조하는 구현에는 아래 표에 ‘이미지’ 표시를 붙였습니다. [배치 좌표](../.agents/skills/video-shotcraft/demos/_textures/live-layout.json)는 1920px 너비 기준입니다. 원본 PNG는 포함하지 않습니다.
+
+### 컷별 이미지 경로
+
+`staticFile()`은 `input/`을 기준으로 읽습니다. 원본 폴더는 그대로 두고 허용된 이미지를 `cut/<V>/remotion/assets/`에 둡니다. 예를 들어 같은 컷의 `remotion/index.ts`에서 `import stage from './assets/stage.png'`로 가져온 URL을 장면에 전달합니다. 다른 폴더에서 가져올 때는 상대 경로를 맞춥니다.
+
+- 일반 이미지와 CSS 배경은 가져온 URL을 직접 씁니다. 파일명이 동적으로 바뀌면 이름별로 가져온 URL을 매핑합니다.
+- [PageCam2D](../.agents/skills/video-shotcraft/demos/_fixtures/PageCam2D.tsx)는 `src={{ imported: stage }}`로 받습니다. 문자열을 넘기면 기존처럼 `staticFile()`을 사용합니다. 하위 요소의 `staticFile()`도 각각 교체합니다.
+- 원본 카드에 나오는 `template/src/aifl/`은 사용하지 않습니다. `type-and-filter` 뒤에 플래시를 넣으려면 `shot-transitions/flash-cut`의 [FlashCut](../.agents/skills/video-shotcraft/assets/lib/FlashCut.tsx)을 별도로 가져와 전환 시점에 배치합니다.
 
 | 장면 | 원본 이미지 이름과 크기(px) |
 |---|---|
@@ -36,7 +46,7 @@ C는 [카탈로그](../.agents/skills/video-shotcraft/gallery/api/library.json)�
 
 ### 카메라 이동과 구도 · camera
 
-| 카드 | 구현 소스 | 추가 준비 |
+| 카드 | 구현 소스 | 사용 조건 |
 |---|---|---|
 | [basic-3d-scene](../.agents/skills/video-shotcraft/references/shots/camera/basic-3d-scene.md) | [Basic3DScene](../.agents/skills/video-shotcraft/demos/camera/basic-3d-scene/Basic3DScene.tsx) | — |
 | [crash-zoom-punch](../.agents/skills/video-shotcraft/references/shots/camera/crash-zoom-punch.md) | [CrashImpactReal](../.agents/skills/video-shotcraft/demos/camera/crash-zoom-punch/CrashImpactReal.tsx) · [CrashZoomReal](../.agents/skills/video-shotcraft/demos/camera/crash-zoom-punch/CrashZoomReal.tsx) | CrashImpactReal 이미지 · CrashZoomReal 이미지 |
@@ -51,7 +61,7 @@ C는 [카탈로그](../.agents/skills/video-shotcraft/gallery/api/library.json)�
 
 ### 수치와 정보 표시 · data
 
-| 카드 | 구현 소스 | 추가 준비 |
+| 카드 | 구현 소스 | 사용 조건 |
 |---|---|---|
 | [before-after-slider-scrub](../.agents/skills/video-shotcraft/references/shots/data/before-after-slider-scrub.md) | [BeforeAfterSliderScrub](../.agents/skills/video-shotcraft/demos/data/before-after-slider-scrub/BeforeAfterSliderScrub.tsx) | — |
 | [chart-live-moves](../.agents/skills/video-shotcraft/references/shots/data/chart-live-moves.md) | [AxisRescaleShockV2](../.agents/skills/video-shotcraft/demos/data/chart-live-moves/AxisRescaleShockV2.tsx) · [OscilloscopeStreamV2](../.agents/skills/video-shotcraft/demos/data/chart-live-moves/OscilloscopeStreamV2.tsx) · [UnitDotSwarmRegroupV2](../.agents/skills/video-shotcraft/demos/data/chart-live-moves/UnitDotSwarmRegroupV2.tsx) | — |
@@ -61,7 +71,7 @@ C는 [카탈로그](../.agents/skills/video-shotcraft/gallery/api/library.json)�
 
 ### 빛과 강조 효과 · effects
 
-| 카드 | 구현 소스 | 추가 준비 |
+| 카드 | 구현 소스 | 사용 조건 |
 |---|---|---|
 | [assemble-then-type-flyin](../.agents/skills/video-shotcraft/references/shots/effects/assemble-then-type-flyin.md) | [AssembleThenTypeFlyin](../.agents/skills/video-shotcraft/demos/effects/assemble-then-type-flyin/AssembleThenTypeFlyin.tsx) | — |
 | [aurora-bloom-bg-flip](../.agents/skills/video-shotcraft/references/shots/effects/aurora-bloom-bg-flip.md) | [AuroraBloomBgFlip](../.agents/skills/video-shotcraft/demos/effects/aurora-bloom-bg-flip/AuroraBloomBgFlip.tsx) | — |
@@ -81,7 +91,7 @@ C는 [카탈로그](../.agents/skills/video-shotcraft/gallery/api/library.json)�
 
 ### 동작과 반응 · interaction
 
-| 카드 | 구현 소스 | 추가 준비 |
+| 카드 | 구현 소스 | 사용 조건 |
 |---|---|---|
 | [autolayout-gap-dial](../.agents/skills/video-shotcraft/references/shots/interaction/autolayout-gap-dial.md) | [AutolayoutGapDial](../.agents/skills/video-shotcraft/demos/interaction/autolayout-gap-dial/AutolayoutGapDial.tsx) | — |
 | [canvas-materialize-moves](../.agents/skills/video-shotcraft/references/shots/interaction/canvas-materialize-moves.md) | [DiagramCascadeBuild](../.agents/skills/video-shotcraft/demos/interaction/canvas-materialize-moves/DiagramCascadeBuild.tsx) · [PanelToCanvasMaterialize](../.agents/skills/video-shotcraft/demos/interaction/canvas-materialize-moves/PanelToCanvasMaterialize.tsx) | — |
@@ -97,7 +107,7 @@ C는 [카탈로그](../.agents/skills/video-shotcraft/gallery/api/library.json)�
 
 ### 오프닝 · opening
 
-| 카드 | 구현 소스 | 추가 준비 |
+| 카드 | 구현 소스 | 사용 조건 |
 |---|---|---|
 | [brand-ink-open](../.agents/skills/video-shotcraft/references/shots/opening/brand-ink-open.md) | [BrandInkOpen](../.agents/skills/video-shotcraft/demos/typography/brand-ink-open/BrandInkOpen.tsx) | — |
 | [crane-rise-reveal](../.agents/skills/video-shotcraft/references/shots/opening/crane-rise-reveal.md) | [CraneRiseReveal](../.agents/skills/video-shotcraft/demos/opening/crane-rise-reveal/CraneRiseReveal.tsx) | CraneRiseReveal 잔상 |
@@ -113,7 +123,7 @@ C는 [카탈로그](../.agents/skills/video-shotcraft/gallery/api/library.json)�
 
 ### 엔딩 · outro
 
-| 카드 | 구현 소스 | 추가 준비 |
+| 카드 | 구현 소스 | 사용 조건 |
 |---|---|---|
 | [grain-dissolve](../.agents/skills/video-shotcraft/references/shots/outro/grain-dissolve.md) | [GrainDissolve](../.agents/skills/video-shotcraft/demos/outro/grain-dissolve/GrainDissolve.tsx) | — |
 | [logo-shrink-wordmark-lockup](../.agents/skills/video-shotcraft/references/shots/outro/logo-shrink-wordmark-lockup.md) | [LogoShrinkWordmarkLockup](../.agents/skills/video-shotcraft/demos/outro/logo-shrink-wordmark-lockup/LogoShrinkWordmarkLockup.tsx) | — |
@@ -124,7 +134,7 @@ C는 [카탈로그](../.agents/skills/video-shotcraft/gallery/api/library.json)�
 
 ### 박자와 화면 분할 · rhythm
 
-| 카드 | 구현 소스 | 추가 준비 |
+| 카드 | 구현 소스 | 사용 조건 |
 |---|---|---|
 | [beat-cut-moves](../.agents/skills/video-shotcraft/references/shots/rhythm/beat-cut-moves.md) | [PaparazziFlash](../.agents/skills/video-shotcraft/demos/rhythm/beat-cut-moves/PaparazziFlash.tsx) | — |
 | [beat-step-list-theme-cycle](../.agents/skills/video-shotcraft/references/shots/rhythm/beat-step-list-theme-cycle.md) | [BeatStepListThemeCycle](../.agents/skills/video-shotcraft/demos/rhythm/beat-step-list-theme-cycle/BeatStepListThemeCycle.tsx) | — |
@@ -137,7 +147,7 @@ C는 [카탈로그](../.agents/skills/video-shotcraft/gallery/api/library.json)�
 
 ### 장면 전환 · transition
 
-| 카드 | 구현 소스 | 추가 준비 |
+| 카드 | 구현 소스 | 사용 조건 |
 |---|---|---|
 | [bottom-push-stack-wipe](../.agents/skills/video-shotcraft/references/shots/transition/bottom-push-stack-wipe.md) | [BottomPushStackWipe](../.agents/skills/video-shotcraft/demos/transition/bottom-push-stack-wipe/BottomPushStackWipe.tsx) | — |
 | [card-flip-reveal](../.agents/skills/video-shotcraft/references/shots/transition/card-flip-reveal.md) | [CardFlipReveal](../.agents/skills/video-shotcraft/demos/transition/card-flip-reveal/CardFlipReveal.tsx) | — |
@@ -157,7 +167,7 @@ C는 [카탈로그](../.agents/skills/video-shotcraft/gallery/api/library.json)�
 
 ### 글자 움직임 · typography
 
-| 카드 | 구현 소스 | 추가 준비 |
+| 카드 | 구현 소스 | 사용 조건 |
 |---|---|---|
 | [blur-slide](../.agents/skills/video-shotcraft/references/shots/typography/blur-slide.md) | [BlurSlide](../.agents/skills/video-shotcraft/demos/typography/blur-slide/BlurSlide.tsx) | — |
 | [brace-expand](../.agents/skills/video-shotcraft/references/shots/typography/brace-expand.md) | [BraceExpand](../.agents/skills/video-shotcraft/demos/typography/brace-expand/BraceExpand.tsx) | — |
@@ -184,7 +194,7 @@ C는 [카탈로그](../.agents/skills/video-shotcraft/gallery/api/library.json)�
 
 ### 요소의 등장과 배치 · ui-entrance
 
-| 카드 | 구현 소스 | 추가 준비 |
+| 카드 | 구현 소스 | 사용 조건 |
 |---|---|---|
 | [avatar-bracket-carousel](../.agents/skills/video-shotcraft/references/shots/ui-entrance/avatar-bracket-carousel.md) | [AvatarBracketCarousel](../.agents/skills/video-shotcraft/demos/ui-entrance/avatar-bracket-carousel/AvatarBracketCarousel.tsx) | — |
 | [bezier-source-converge-merge](../.agents/skills/video-shotcraft/references/shots/ui-entrance/bezier-source-converge-merge.md) | [BezierSourceConvergeMerge](../.agents/skills/video-shotcraft/demos/ui-entrance/bezier-source-converge-merge/BezierSourceConvergeMerge.tsx) | — |

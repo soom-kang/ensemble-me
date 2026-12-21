@@ -33,7 +33,7 @@
 
 [크게 보기](shotcraft.svg) · [HTML 원본](shotcraft.html) · [카드별 구현 색인](shotcraft.md)
 
-[panel-grid-moves](../.agents/skills/video-shotcraft/references/shots/rhythm/panel-grid-moves.md)의 [ComicPanelSplit](../.agents/skills/video-shotcraft/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx)은 세 칸을 순서대로 여는 예입니다. 이 장면에서는 두 사람만 보여 주므로 두 칸으로 줄입니다. 기타의 잔향과 드럼의 첫 타격이 겹치는 동안 두 손이 함께 보이게 합니다. 손이 작아지거나 원본에서 가려져 있다면 넓은 화면을 유지합니다.
+C는 [Manifest](../style/shotcraft-manifest.json)에서 `panel-grid-moves`와 `comic-panel-split`을 함께 찾습니다. [panel-grid-moves](../.agents/skills/video-shotcraft/references/shots/rhythm/panel-grid-moves.md)의 [ComicPanelSplit](../.agents/skills/video-shotcraft/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx)은 세 칸을 순서대로 여는 예입니다. 이 장면에서는 두 사람만 보여 주므로 두 칸으로 줄입니다. 기타의 잔향과 드럼의 첫 타격이 겹치는 동안 두 손이 함께 보이게 합니다. 손이 작아지거나 원본에서 가려져 있다면 넓은 화면을 유지합니다.
 
 ## B-1으로 드럼 응답에 짧은 문구 넣기
 
