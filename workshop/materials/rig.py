@@ -13,11 +13,17 @@
     pull = rig.spring(json.load(open("<작품>/music/S001.json")), "bass", 10, 40)
     left, right = rig.sway(pull, lambda v: (520, 540 + 120 * v)), rig.sway(pull, lambda v: (1400, 540 - 60 * v, 1, -4 * v))
 
+    # songs.json이 형식 2인 작품. 만드는 중인 계획을 넘기면 cues까지 반영한다. 명단의 ID와 악기 표기를 그대로 쓴다
+    music = rig.music("<작품>", "S001", plan)
+    pull = rig.spring(music, {"who": "P01", "instrument": "Vocal", "mode": "sustain"}, 10, 40)   # 합주 전체의 실측 세기는 "all"
+
 시간은 곡 시작부터의 초, 좌표는 1920×1080이다. 샷과 그래픽의 fps를 같게 두면 칸과 그림이 같은 프레임에서 바뀐다.
 """
 import math
+from bisect import bisect_right
 
 STEP = .05
+DECAY = .12                   # 타격의 여운(초). scene.h의 pulse 기본값과 같다
 
 
 def _ease(kind, v):
@@ -43,14 +49,44 @@ def glide(keys, step=STEP):
     return out
 
 
+def music(root, song, plan=None):
+    """spring에 넘길 음악 지도. 형식 2면 plan(만드는 중이어도 된다)의 cues까지 반영한 해석 결과, 옛 형식이면 지도 그대로다."""
+    from ..music import performance
+    return performance.load(root, song, plan)
+
+
+def _level(music, who):
+    """시각을 넣으면 세기 0..1을 돌려주는 함수. 실측값이나 확인된 사건이 없으면 늘 0이다."""
+    raw = isinstance(music, dict)
+    if raw and music.get("sourceKey") and who != "all":
+        raise SystemExit("형식 2 작품의 연주자를 따르려면 rig.music(작품 폴더, 곡, 계획)의 결과를 넘긴다")
+    if raw or who == "all":
+        energy = (music.get("energy") or {}) if raw else music.energy
+        level, gap = energy.get(who) or [], energy.get("step", .1)
+
+        def measured(t):
+            z = min(max(t / gap, 0), len(level) - 1.001)
+            return level[int(z)] + (level[int(z) + 1] - level[int(z)]) * (z - int(z))
+        return measured if len(level) > 1 else lambda t: 0
+    rows = music.select(who if isinstance(who, dict) else {"who": who})
+    if rows and "end" in rows[0]:                     # 지속과 악구는 구간 동안 세기를 유지한다
+        edges = sorted({t for e in rows for t in (e["t"], e["end"])})
+        held = [max((e["strength"] for e in rows if e["t"] <= t < e["end"]), default=0) for t in edges]
+        return lambda t: held[i] if (i := bisect_right(edges, t) - 1) >= 0 else 0
+    times, peaks = [e["t"] for e in rows], []
+    for i, e in enumerate(rows):                      # 앞 타격의 여운이 더 크면 그 값에서 이어진다
+        peaks.append(max(e["strength"], peaks[-1] * math.exp((times[i - 1] - e["t"]) / DECAY) if peaks else 0))
+    return lambda t: peaks[i] * math.exp((times[i] - t) / DECAY) if (i := bisect_right(times, t) - 1) >= 0 else 0
+
+
 def spring(music, who, start, end, rate=1.0, damp=.36, gain=1.45, step=STEP):
-    """악기 소리의 세기를 스프링으로 따라간 값 [(시각, 0..1 안팎)]. music은 음악 지도, who는 all 또는 연주자 이름.
+    """소리의 세기를 스프링으로 따라간 값 [(시각, 0..1 안팎)]. 옛 형식은 음악 지도와 all 또는 악기 이름을 넘긴다.
+    형식 2는 rig.music의 결과와 all(실측한 합주 세기), 사람 ID 또는 follow를 넘긴다. follow는 사건에 맞춘 연출 곡선이며 실측 음량이 아니다.
     rate 1초에 흔들리는 횟수, damp 0이면 계속 흔들리고 1이면 출렁이지 않는다, gain 작은 소리에 반응하는 정도."""
-    level, gap = music["energy"][who], music["energy"]["step"]
+    level = _level(music, who)
 
     def heard(t):
-        z = min(max(t / gap, 0), len(level) - 1.001)
-        return min(1, gain * (level[int(z)] + (level[int(z) + 1] - level[int(z)]) * (z - int(z))))
+        return min(1, gain * level(t))
     fine, w = 1 / 240, 2 * math.pi * rate
     t = max(0, start - 4 / rate)                      # 조금 앞에서 출발해 구간 첫머리에도 자연스럽게 흔들린다
     x, v, out, due = heard(t), 0, [], start

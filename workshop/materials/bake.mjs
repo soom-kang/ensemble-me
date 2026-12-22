@@ -38,7 +38,8 @@ for (const job of jobs) {
       const m = {exports: {}}; new Function('module', 'exports', 'require', text)(m, m.exports, need);
       for (const [i, t] of missing) {
         let svg; try { svg = m.exports.draw(job.name, {...job.cue, t}); } catch (e) { throw new Error(`${job.src} ${t.toFixed(2)}초: ${e.stack.split('\n').slice(0, 3).join('\n')}`); }
-        const bad = svg.match(/[^\s"]*(?:NaN|Infinity|undefined)[^\s"]*/); if (bad) throw new Error(`${job.src} ${t.toFixed(2)}초: 잘못된 숫자 ${bad[0]}`);
+        // 태그와 속성만 본다. 화면에 쓰는 이름이나 문구에 NaN 같은 글자가 들어 있는 것은 오류가 아니다
+        const bad = svg.replace(/>[^<]*</g, '><').match(/[^\s"]*(?:NaN|Infinity|undefined)[^\s"]*/); if (bad) throw new Error(`${job.src} ${t.toFixed(2)}초: 잘못된 숫자 ${bad[0]}`);
         const tmp = `${file(i)}.${process.pid}`; writeFileSync(tmp, svg); renameSync(tmp, file(i));
       }
     }

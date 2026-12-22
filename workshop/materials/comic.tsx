@@ -1,12 +1,36 @@
 // 미국 만화 인쇄물의 재료: 망점, 거친 잉크, 속도선, 말풍선, 표지, 글자 충격. 그대로 쓰거나 복사해서 고친다.
 import React from 'react';
-import {Ink, Letters, Shatter, envelope, fit, linePath, setType, type Paint, type Point} from './type';
-import {PI, accent, back, clamp, elastic, mix, onHits, out, rand, smooth, span, wobble, type Cue} from './time';
+import outlines from '@glyphs';
+import {Ink, Letters, Shatter, envelope, setType, type Glyph, type Paint, type Point, type TypeOptions} from './type';
+import {PI, accent, back, clamp, elastic, mix, onHits, out, rand, since, smooth, span, wobble, type Cue} from './time';
 
 export const color = {ink: '#0b1026', paper: '#fbeecb', yellow: '#ffd23f', red: '#ee4035', cyan: '#36c5e0', blue: '#1c4fd6', magenta: '#e0348b'};
 const {ink, paper, yellow, red, cyan} = color;
 const n1 = (v: number) => Math.round(v * 10) / 10;
 export const poly = (p: Point[]) => 'M' + p.map(q => n1(q[0]) + ' ' + n1(q[1])).join('L') + 'Z';
+
+// 글꼴에 없는 글자(한글 등)가 하나라도 있으면 그 줄 전체를 SVG text로 쓴다. 표기와 대소문자는 원문 그대로 둔다
+export const plain = (text: string, font = 'Impact') => { const f = (outlines as unknown as Record<string, {glyphs: object}>)[font]; return !!f && Array.from(text).some(ch => !(ch in f.glyphs)); };
+export function Plain({text, size = 100, align = 'middle', paint = {}}: {text: string; size?: number; align?: TypeOptions['align']; paint?: Paint}) {
+  const {fill = '#fff0cb', ink: edge = '#081835', line = 10, depth = 0, angle = 55, side = edge} = paint, a = angle * PI / 180;
+  const o = {textAnchor: align, fontFamily: 'Apple SD Gothic Neo', fontWeight: 900, fontSize: size, xmlSpace: 'preserve'}, pen = {...o, stroke: edge, strokeWidth: line * 2, strokeLinejoin: 'round' as const};
+  return <g>{depth > 0 && <text {...pen} x={n1(depth * Math.cos(a))} y={n1(depth * Math.sin(a))} fill={side}>{text}</text>}{line > 0 && <text {...pen} fill={edge}>{text}</text>}<text {...o} fill={fill}>{text}</text></g>;
+}
+// setType과 fit의 짝. SVG text로 쓸 줄은 너비를 잴 수 없어 넉넉히 어림한다
+export function typeset(text: string, o: TypeOptions = {}) {
+  if (!plain(text, o.font)) return setType(text, o);
+  const {size = 100, track = 0, align = 'middle'} = o; let x = 0;
+  const glyphs = Array.from(text).map((ch, i): Glyph => { const w = size * (ch.codePointAt(0)! < 0x1100 ? .62 : 1), at = x + w / 2; x += w + track; return {ch, i, x: at, w, d: ''}; });
+  const width = x - track, off = align === 'middle' ? -width / 2 : align === 'end' ? -width : 0;
+  return {glyphs: glyphs.map(g => ({...g, x: g.x + off})), width};
+}
+export const fitLine = (text: string, width: number, max: number, o: TypeOptions = {}) => Math.min(max, 100 * width / typeset(text, {...o, size: 100}).width);
+// Letters의 짝. SVG text로 쓸 때는 each를 줄 전체에 한 번 적용한다
+export function Line(p: React.ComponentProps<typeof Letters>) {
+  if (!plain(p.text, p.font)) return <Letters {...p}/>;
+  const {text, x = 0, y = 0, size, align, each} = p, g: Glyph = {ch: text, i: 0, x: 0, w: 0, d: ''}, m = each?.(g, Array.from(text).length) ?? {}, paint = typeof p.paint === 'function' ? p.paint(g) : p.paint;
+  return m.hide ? null : <g transform={`translate(${x + (m.x ?? 0)} ${y + (m.y ?? 0)}) rotate(${m.rot ?? 0}) skewX(${m.skew ?? 0}) scale(${m.sx ?? 1} ${m.sy ?? 1})`}><Plain text={text} size={size} align={align} paint={m.fill ? {...paint, fill: m.fill} : paint}/></g>;
+}
 
 // 굵기가 변하는 붓 선. 점들을 지나는 곡선을 그리고 양 끝을 가늘게 한다. boil을 넣으면 손으로 다시 그린 듯 떨린다
 export function brush(points: Point[], width: number, {seed = 1, rough = .18, taper = .25, boil = 0}: {seed?: number; rough?: number; taper?: number; boil?: number} = {}) {
@@ -49,57 +73,61 @@ export const burst = (rx: number, ry: number, n = 16, depth = .35, seed = 1): Po
 export function Boom(c: Cue) {
   const q = {text: 'CRASH!', x: 960, y: 420, width: 760, height: 300, font: 'Impact', fill: yellow, side: red, back: [red, paper], points: 17, rot: -8, bend: .28, who: undefined, seed: 1, ...c.props};
   const p = accent(c, {who: q.who}), e = elastic(c.t / .5, 2), v = out((c.dur - c.t) / .16), boil = Math.floor(c.t * 12) % 3, W = q.width, H = q.height;
-  const top = (u: number) => -H * (.75 + q.bend * Math.sin(PI * u) + .25 * (1 - u)), low = (u: number) => H * (.22 - q.bend * .5 * Math.sin(PI * u)), g = envelope(q.text, W, top, low, {font: q.font});
+  const top = (u: number) => -H * (.75 + q.bend * Math.sin(PI * u) + .25 * (1 - u)), low = (u: number) => H * (.22 - q.bend * .5 * Math.sin(PI * u)), own = plain(q.text, q.font), g = own ? [{i: 0, d: ''}] : envelope(q.text, W, top, low, {font: q.font}), paint = {fill: q.fill, side: q.side, depth: 22, line: 12, angle: 70};
   return <g transform={`translate(${q.x} ${q.y}) rotate(${q.rot}) scale(${v})`}>
     {q.back.map((f: string, i: number) => <path key={i} transform={`translate(0 ${-H * .28}) scale(${out((c.t - i * .03) / .12) * (1 + .1 * p)})`} d={poly(burst(W * (.86 - i * .13), H * (1.25 - i * .2), q.points, .34, q.seed + boil))} fill={f} stroke={ink} strokeWidth={i ? 5 : 12} strokeLinejoin="round"/>)}
-    {g.map(s => { const u = back((c.t - .05 - s.i * .02) / .16, 2.6); return u <= 0 ? null : <g key={s.i} transform={`scale(${u} ${u * (1 + .14 * accent(c, {who: q.who, lag: s.i * .015}))}) rotate(${(1 - e) * 10 * (s.i % 2 ? 1 : -1)})`}><Ink d={s.d} fill={q.fill} side={q.side} depth={22} line={12} angle={70}/></g>; })}</g>;
+    {g.map(s => { const u = back((c.t - .05 - s.i * .02) / .16, 2.6); return u <= 0 ? null : <g key={s.i} transform={`scale(${u} ${u * (1 + .14 * accent(c, {who: q.who, lag: s.i * .015}))}) rotate(${(1 - e) * 10 * (s.i % 2 ? 1 : -1)})`}>{own ? <Plain text={q.text} size={fitLine(q.text, W, H, {font: q.font})} paint={paint}/> : <Ink d={s.d} {...paint}/>}</g>; })}</g>;
 }
-// 말풍선. tail은 꼬리 끝의 화면 좌표. kind: say, shout, think
+// 말풍선. 문구가 없으면 그리지 않는다. tail은 꼬리 끝의 화면 좌표. kind: say, shout, think
 export function Balloon(c: Cue) {
-  const q = {text: 'LISTEN!', x: 960, y: 250, tail: [960, 480], size: 76, font: 'Comic', fill: '#fffdf4', kind: 'say', pad: 46, ...c.props}, lines: string[] = ([] as string[]).concat(q.text), rows = lines.map(l => setType(l, {font: q.font, size: q.size}));
-  const w = Math.max(...rows.map(r => r.width)) / 2 + q.pad * 1.25, h = lines.length * q.size * .56 + q.pad * .8, u = back(c.t / .2), v = out((c.dur - c.t) / .15), seed = Math.floor(c.t * 6) % 2;
+  const q = {text: '', x: 960, y: 250, tail: [960, 480], size: 76, font: 'Comic', fill: '#fffdf4', kind: 'say', pad: 46, ...c.props}, lines: string[] = ([] as string[]).concat(q.text); if (!lines.some(Boolean)) return null;
+  const w = Math.max(...lines.map(l => typeset(l, {font: q.font, size: q.size}).width)) / 2 + q.pad * 1.25, h = lines.length * q.size * .56 + q.pad * .8, u = back(c.t / .2), v = out((c.dur - c.t) / .15), seed = Math.floor(c.t * 6) % 2;
   const tx = q.tail[0] - q.x, ty = q.tail[1] - q.y, a = Math.atan2(ty / h, tx / w), P = (t: number, k = 1) => `${n1(w * k * Math.sign(Math.cos(t)) * Math.abs(Math.cos(t)) ** .8)} ${n1(h * k * Math.sign(Math.sin(t)) * Math.abs(Math.sin(t)) ** .8)}`;
   const ring = Array.from({length: 60}, (_, i) => a + .16 + i * (2 * PI - .32) / 59), body = q.kind === 'shout' ? poly(burst(w * 1.35, h * 1.6, 15, .26, 3 + seed)) : `M${P(ring[0])}` + ring.slice(1).map(t => 'L' + P(t, 1 + .006 * wobble(Math.round(t * 9), c.t, 6))).join('') + (q.kind === 'think' ? 'Z' : `L${n1(tx)} ${n1(ty)}Z`);
   return <g transform={`translate(${q.x} ${q.y}) scale(${u * v})`}><path d={body} fill={ink} transform="translate(9 11)"/><path d={body} fill={q.fill} stroke={ink} strokeWidth={8} strokeLinejoin="round"/>
     {q.kind === 'think' && [.72, .9, 1.02].map((k, i) => <circle key={i} cx={tx * k} cy={ty * k} r={26 - 8 * i} fill={q.fill} stroke={ink} strokeWidth={7}/>)}
-    {lines.map((l, i) => <g key={i} transform={`translate(0 ${(i - (lines.length - 1) / 2) * q.size * 1.05 + q.size * .36})`}><Letters text={l} font={q.font} size={q.size} paint={{fill: ink, line: 0}} each={g => ({hide: c.t < .08 + (g.i + i * 12) * .018})}/></g>)}</g>;
+    {lines.map((l, i) => <g key={i} transform={`translate(0 ${(i - (lines.length - 1) / 2) * q.size * 1.05 + q.size * .36})`}><Line text={l} font={q.font} size={q.size} paint={{fill: ink, line: 0}} each={g => ({hide: c.t < .08 + (g.i + i * 12) * .018})}/></g>)}</g>;
 }
-// 만화 해설 상자
+// 만화 해설 상자. 문구가 없으면 그리지 않는다
 export function Caption(c: Cue) {
-  const q = {text: 'MEANWHILE, IN BAR 12...', x: 90, y: 90, size: 46, font: 'Comic', fill: yellow, ...c.props}, lines: string[] = ([] as string[]).concat(q.text), rows = lines.map(l => setType(l, {font: q.font, size: q.size, align: 'start'})), w = Math.max(...rows.map(r => r.width)) + 56, h = lines.length * q.size * 1.2 + 36, u = out(c.t / .16), v = out((c.dur - c.t) / .14);
+  const q = {text: '', x: 90, y: 90, size: 46, font: 'Comic', fill: yellow, ...c.props}, lines: string[] = ([] as string[]).concat(q.text); if (!lines.some(Boolean)) return null;
+  const w = Math.max(...lines.map(l => typeset(l, {font: q.font, size: q.size}).width)) + 56, h = lines.length * q.size * 1.2 + 36, u = out(c.t / .16), v = out((c.dur - c.t) / .14);
   const box = poly(torn([[0, 0], [w * u, 0], [w * u, h], [0, h]], 3, 4, 40));
-  return <g transform={`translate(${q.x} ${q.y})`} opacity={v}><path d={box} fill={ink} transform="translate(8 9)"/><path d={box} fill={q.fill} stroke={ink} strokeWidth={6}/>{lines.map((l, i) => <g key={i} transform={`translate(28 ${18 + q.size * (.92 + i * 1.2)})`}><Letters text={l} font={q.font} size={q.size} align="start" paint={{fill: ink, line: 0}} each={g => ({hide: c.t < .1 + (g.i + i * 16) * .014})}/></g>)}</g>;
+  return <g transform={`translate(${q.x} ${q.y})`} opacity={v}><path d={box} fill={ink} transform="translate(8 9)"/><path d={box} fill={q.fill} stroke={ink} strokeWidth={6}/>{lines.map((l, i) => <g key={i} transform={`translate(28 ${18 + q.size * (.92 + i * 1.2)})`}><Line text={l} font={q.font} size={q.size} align="start" paint={{fill: ink, line: 0}} each={g => ({hide: c.t < .1 + (g.i + i * 16) * .014})}/></g>)}</g>;
 }
-// 만화 표지 제목. 위로 부채꼴처럼 퍼지는 두꺼운 글자와 발행 정보
+// 만화 표지 제목. 위로 부채꼴처럼 퍼지는 두꺼운 글자와 발행 정보. 제목이 없으면 그리지 않는다
 export function Cover(c: Cue) {
-  const q = {text: 'AUTUMN LEAVES', over: '', under: '', issue: '', x: 960, y: 330, width: 1500, height: 260, font: 'Impact', fill: yellow, side: red, bend: .3, who: undefined, ...c.props};
-  const n = Array.from(q.text as string).filter(s => s !== ' ').length, at = onHits(c, Math.min(n, 5), {to: c.dur * .3, who: q.who}), gone = smooth(span(c.t, c.dur - .35, c.dur)), H = q.height, g = envelope(q.text, q.width, u => -H * (1 + q.bend * (2 * u - 1) ** 2), u => H * .1 * Math.sin(PI * u), {font: q.font});
+  const q = {text: '', over: '', under: '', issue: '', x: 960, y: 330, width: 1500, height: 260, font: 'Impact', fill: yellow, side: red, bend: .3, who: undefined, ...c.props}; if (!q.text) return null;
+  const n = Math.min(Array.from(q.text as string).filter(s => s !== ' ').length, 5), at = onHits(c, n, {to: c.dur * .3, who: q.who}), gone = smooth(span(c.t, c.dur - .35, c.dur)), H = q.height, paint = {fill: q.fill, side: q.side, depth: 30, line: 13, angle: 80};
+  const own = plain(q.text, q.font), g = own ? [{i: 0, d: ''}] : envelope(q.text, q.width, u => -H * (1 + q.bend * (2 * u - 1) ** 2), u => H * .1 * Math.sin(PI * u), {font: q.font});
   return <g transform={`translate(${q.x} ${q.y - gone * 700})`}>
-    {g.map(s => { const d = c.t - at[Math.floor(s.i * at.length / g.length)], u = back(d / .2, 2.2), p = accent(c, {who: q.who, lag: s.i * .015}); return d <= 0 ? null : <g key={s.i} transform={`translate(0 ${-500 * (1 - out(d / .14))}) scale(1 ${u * (1 + .08 * p)})`}><Ink d={s.d} fill={q.fill} side={q.side} depth={30} line={13} angle={80}/></g>; })}
-    {q.over && <g opacity={out((c.t - .3) / .2)} transform={`translate(0 ${-H * (1 + q.bend) - 34})`}><Letters text={q.over} font="Futura" size={62} track={5} paint={{fill: paper, line: 9}}/></g>}
-    {q.under && <g opacity={out((c.t - .4) / .2)} transform={`translate(0 ${H * .1 + 118})`}><Letters text={q.under} font="Futura" size={70} track={3} paint={{fill: cyan, line: 10}}/></g>}
-    {q.issue && <g transform={`translate(${q.width / 2 + 70} ${-H * 1.05}) rotate(12) scale(${back((c.t - .5) / .2)})`}><path d={poly(burst(92, 92, 14, .2, 2))} fill={red} stroke={ink} strokeWidth={8}/><g transform="translate(0 24)"><Letters text={q.issue} font="Impact" size={fit(q.issue, 120, 70)} paint={{fill: paper, line: 0}}/></g></g>}</g>;
+    {g.map(s => { const d = since(c, at, Math.floor(s.i * n / g.length)), u = back(d / .2, 2.2), p = accent(c, {who: q.who, lag: s.i * .015}); return d <= 0 ? null : <g key={s.i} transform={`translate(0 ${-500 * (1 - out(d / .14))}) scale(1 ${u * (1 + .08 * p)})`}>{own ? <Plain text={q.text} size={fitLine(q.text, q.width, H * 1.1, {font: q.font})} paint={paint}/> : <Ink d={s.d} {...paint}/>}</g>; })}
+    {q.over && <g opacity={out((c.t - .3) / .2)} transform={`translate(0 ${-H * (1 + q.bend) - 34})`}><Line text={q.over} font="Futura" size={62} track={5} paint={{fill: paper, line: 9}}/></g>}
+    {q.under && <g opacity={out((c.t - .4) / .2)} transform={`translate(0 ${H * .1 + 118})`}><Line text={q.under} font="Futura" size={70} track={3} paint={{fill: cyan, line: 10}}/></g>}
+    {q.issue && <g transform={`translate(${q.width / 2 + 70} ${-H * 1.05}) rotate(12) scale(${back((c.t - .5) / .2)})`}><path d={poly(burst(92, 92, 14, .2, 2))} fill={red} stroke={ink} strokeWidth={8}/><g transform="translate(0 24)"><Line text={q.issue} font="Impact" size={fitLine(q.issue, 120, 70)} paint={{fill: paper, line: 0}}/></g></g>}</g>;
 }
-// 화면을 가로지르며 늘어나는 글자. stretch 동안 늘어났다가 타격에 원래 폭으로 튕긴다
+// 화면을 가로지르며 늘어나는 글자. stretch 동안 늘어났다가 타격에 원래 폭으로 튕긴다. 확인된 타격이 없으면 처음부터 원래 폭이다
 export function Snap(c: Cue) {
-  const q = {text: 'BASS', x: 960, y: 700, size: 420, font: 'Impact', from: 3.2, at: undefined as number | undefined, paint: {fill: paper, line: 12} as Paint, who: undefined, ...c.props}, hits = onHits(c, 1, {from: .2, to: c.dur * .6, who: q.who}), h = q.at ?? hits[0], d = c.t - h, p = accent(c, {who: q.who}), v = out((c.dur - c.t) / .15);
+  const q = {text: '', x: 960, y: 700, size: 420, font: 'Impact', from: 3.2, at: undefined as number | undefined, paint: {fill: paper, line: 12} as Paint, who: undefined, ...c.props}; if (!q.text) return null;
+  const hits = onHits(c, 1, {from: .2, to: c.dur * .6, who: q.who}), h = q.at ?? hits[0] ?? -Infinity, d = c.t - h, p = accent(c, {who: q.who}), v = out((c.dur - c.t) / .15);
   const sx = d < 0 ? mix(.25, q.from, smooth(c.t / h)) : mix(q.from, 1, elastic(d / .7, 2.5)), sy = d < 0 ? mix(1.1, .3, smooth(c.t / h)) : mix(.3, 1, elastic(d / .7, 2.5));
-  return <g transform={`translate(${q.x} ${q.y}) scale(${sx} ${sy * v * (1 + (d > .4 ? .12 * p : 0))})`}><Letters text={q.text} font={q.font} size={q.size} paint={q.paint}/></g>;
+  return <g transform={`translate(${q.x} ${q.y}) scale(${sx} ${sy * v * (1 + (d > .4 ? .12 * p : 0))})`}><Line text={q.text} font={q.font} size={q.size} paint={q.paint}/></g>;
 }
 // 화면 밖에서 카메라를 뚫고 지나가는 글자. 앞쪽 글자가 더 빨리 커진다
 export function FlyThrough(c: Cue) {
-  const q = {text: 'SWING', x: 960, y: 560, size: 300, font: 'Impact', paint: {fill: yellow, line: 10} as Paint, ...c.props}, k = c.t / c.dur, z = .12 + .88 * smooth(k * 1.6) + 9 * Math.max(0, k - .6) ** 2 * 6;
-  return <g transform={`translate(${q.x} ${q.y}) scale(${z})`}><g transform={`translate(0 ${q.size * .36})`}><Letters text={q.text} font={q.font} size={q.size} paint={q.paint}/></g></g>;
+  const q = {text: '', x: 960, y: 560, size: 300, font: 'Impact', paint: {fill: yellow, line: 10} as Paint, ...c.props}, k = c.t / c.dur, z = .12 + .88 * smooth(k * 1.6) + 9 * Math.max(0, k - .6) ** 2 * 6;
+  return !q.text ? null : <g transform={`translate(${q.x} ${q.y}) scale(${z})`}><g transform={`translate(0 ${q.size * .36})`}><Line text={q.text} font={q.font} size={q.size} paint={q.paint}/></g></g>;
 }
-// 타격에 깨지는 글자
+// 타격에 깨지는 글자. 확인된 타격이 없으면 깨지지 않는다. SVG text는 조각낼 수 없어 커지며 사라진다
 export function Break(c: Cue) {
-  const q = {text: 'CRASH', x: 960, y: 640, size: 380, font: 'Impact', at: undefined as number | undefined, pieces: 9, reach: 700, paint: {fill: paper, line: 12} as Paint, who: undefined, seed: 1, ...c.props}, h = q.at ?? onHits(c, 1, {from: c.dur * .35, to: c.dur * .8, who: q.who})[0], u = back(c.t / .15);
-  return <g transform={`translate(${q.x + (c.t < h ? 6 * wobble(3, c.t, 24) * span(c.t, h - .4, h) : 0)} ${q.y}) scale(${u})`}><Shatter text={q.text} font={q.font} size={q.size} k={out((c.t - h) / (c.dur - h || 1), 2)} n={q.pieces} reach={q.reach} seed={q.seed} paint={q.paint}/></g>;
+  const q = {text: 'CRASH', x: 960, y: 640, size: 380, font: 'Impact', at: undefined as number | undefined, pieces: 9, reach: 700, paint: {fill: paper, line: 12} as Paint, who: undefined, seed: 1, ...c.props}, h = q.at ?? onHits(c, 1, {from: c.dur * .35, to: c.dur * .8, who: q.who})[0] ?? Infinity, u = back(c.t / .15), k = c.t < h ? 0 : out((c.t - h) / (c.dur - h || 1), 2);
+  return <g transform={`translate(${q.x + (c.t < h ? 6 * wobble(3, c.t, 24) * span(c.t, h - .4, h) : 0)} ${q.y}) scale(${u})`}>{plain(q.text, q.font) ? <g opacity={1 - k} transform={`scale(${1 + k})`}><Plain text={q.text} size={q.size} paint={q.paint}/></g> : <Shatter text={q.text} font={q.font} size={q.size} k={k} n={q.pieces} reach={q.reach} seed={q.seed} paint={q.paint}/>}</g>;
 }
-// 글자를 창으로 쓰는 면. 화면을 칠하고 글자 모양만 뚫는다. 글자가 커지며 영상이 드러난다
+// 글자를 창으로 쓰는 면. 화면을 칠하고 글자 모양만 뚫는다. 글자가 커지며 영상이 드러난다. 문구가 없으면 화면도 칠하지 않는다
 export function Window(c: Cue) {
-  const q = {text: 'HEAD', x: 960, y: 720, size: 560, font: 'Impact', fill: red, grow: 14, hold: .5, ...c.props}, d = linePath(q.text, {font: q.font, size: q.size}), k = c.t < q.hold * c.dur ? 1 + .06 * accent(c) : 1 + q.grow * span(c.t, q.hold * c.dur, c.dur) ** 3;
-  return <g><mask id="hole"><rect width="1920" height="1080" fill="#fff"/><g transform={`translate(${q.x} ${q.y - q.size * .36}) scale(${k}) translate(0 ${q.size * .36})`}><path d={d} fill="#000"/></g></mask><rect width="1920" height="1080" fill={q.fill} mask="url(#hole)"/></g>;
+  const q = {text: '', x: 960, y: 720, size: 560, font: 'Impact', fill: red, grow: 14, hold: .5, ...c.props}; if (!q.text) return null;
+  const k = c.t < q.hold * c.dur ? 1 + .06 * accent(c) : 1 + q.grow * span(c.t, q.hold * c.dur, c.dur) ** 3;
+  return <g><mask id="hole"><rect width="1920" height="1080" fill="#fff"/><g transform={`translate(${q.x} ${q.y - q.size * .36}) scale(${k}) translate(0 ${q.size * .36})`}><Line text={q.text} font={q.font} size={q.size} paint={{fill: '#000', line: 0}}/></g></mask><rect width="1920" height="1080" fill={q.fill} mask="url(#hole)"/></g>;
 }
 // 칸 테두리만 그린다. 엔진의 panels와 같은 점을 쓰고, 붓으로 다시 그린 선을 얹을 때 쓴다
 export function BrushFrame(c: Cue) {

@@ -97,6 +97,17 @@ def run(jobs, letters, size):
     return json.loads(r.stdout[r.stdout.index("["):])
 
 
+def credit(song, value, where):
+    """층의 credit이 가리킨 사람과 악기를 명단의 표기로 바꾼다. 화면에서 보호할 who, 따를 소리인 follow와는 별개다."""
+    who, name = (value.get("who"), value.get("instrument")) if isinstance(value, dict) else (value, None)
+    if not isinstance(value, dict) or who not in song.music.credits:
+        raise SystemExit(f'{where}: 이 곡에서 표기할 수 있는 사람이 아니다: {who}. {{"who": "P01", "instrument": "Guitar"}}처럼 적고 songs.json의 players와 plan.credits를 확인한다')
+    person = song.players[who]
+    if name and name not in person["instruments"]:
+        raise SystemExit(f"{where}: {who}의 instruments에 없는 표기다: {name}")
+    return {"who": who, "name": person["label"], **({"role": name} if name else {})}
+
+
 def prepare(song, size, span=None):
     (CACHE / "gfx").mkdir(parents=True, exist_ok=True)
     out, keys, jobs = [], [], []
@@ -105,6 +116,7 @@ def prepare(song, size, span=None):
         a, b, fps = max(0, frame_at(l["at"])), min(song.frames, frame_at(l["end"])), l.get("fps", 24)
         if a >= b:
             raise SystemExit(f"layers[{i}] {l['src']}: 곡 범위를 벗어났다")
+        named = credit(song, l["credit"], f"{song.id} plan.layers[{i}] {l['src']} credit") if song.format == 2 and l.get("credit") is not None else None
         path = module(song, l["src"])
         row = {**l, "atFrame": a, "endFrame": b, "cels": []}
         out.append(row)
@@ -113,11 +125,16 @@ def prepare(song, size, span=None):
             keys.append(digest([[n - a, file_digest(f) if f else ""] for n, f in row["cels"]]))
             continue
         t0, t1 = a / RATE, b / RATE
-        near = lambda xs: [round(t - t0, 4) for t in xs if t0 - .6 <= t <= t1 + .1]
-        cue = {"dur": round(t1 - t0, 4), "at": round(t0, 4), "hits": [{**{k: v for k, v in h.items() if k in ("who", "strength")}, "t": round(h["t"] - t0, 4)} for h in m.get("hits", []) if t0 - .6 <= h["t"] <= t1 + .1],
-               "beats": near(m.get("beats", [])), "downbeats": near(m.get("downbeats", [])), "props": l.get("props", {})}
+        if song.format == 2:            # follow가 고른 사건과 귀가 확인한 박만 넘긴다. 시각은 엔진과 어긋나지 않게 반올림하지 않는다
+            seconds = lambda n: n / RATE
+            cue = {"format": 2, "dur": seconds(b - a), "at": t0, **song.music.cue(l.get("follow"), t0, t1), "props": l.get("props", {}), **({"credit": named} if named else {})}
+        else:                           # 옛 형식은 자릿수와 항목 순서까지 그대로 두어 이미 만든 그림을 다시 쓴다
+            seconds = lambda n: round(n / RATE, 5)
+            near = lambda xs: [round(t - t0, 4) for t in xs if t0 - .6 <= t <= t1 + .1]
+            cue = {"dur": round(t1 - t0, 4), "at": round(t0, 4), "hits": [{**{k: v for k, v in h.items() if k in ("who", "strength")}, "t": round(h["t"] - t0, 4)} for h in m.get("hits", []) if t0 - .6 <= h["t"] <= t1 + .1],
+                   "beats": near(m.get("beats", [])), "downbeats": near(m.get("downbeats", [])), "props": l.get("props", {})}
         all_frames = exposures(a, b, fps)
-        frames = [[k, round((n - a) / RATE, 5), n] for k, n in enumerate(all_frames) if not span or (k + 1 == len(all_frames) or all_frames[k + 1] > span[0]) and n < span[1]]
+        frames = [[k, seconds(n - a), n] for k, n in enumerate(all_frames) if not span or (k + 1 == len(all_frames) or all_frames[k + 1] > span[0]) and n < span[1]]
         keys.append(None)
         jobs.append({"id": i, "src": str(path), "name": l.get("name"), "engine": l.get("engine", "svg"), "fps": fps, "cue": cue, "frames": frames})
     groups = [[j for j in jobs if j["engine"] == "chrome"]] + [g for k in range(6) if (g := [j for j in jobs if j["engine"] != "chrome"][k::6])]

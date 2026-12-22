@@ -164,7 +164,7 @@ inline double ease(const string& k, double v) {
     return smooth(v);
 }
 
-struct Hit { double t; string who; double strength; };
+struct Hit { double t; string who; double strength; double end = -1; };   // end는 지속·악구가 끝나는 시각. 없으면 -1
 
 // 샷의 프레임 느낌. 24fps이면 0, 2, 5, 7, 10번째 프레임만 새로 합성하고 나머지는 같은 화면을 반복한다.
 inline int cadence(int n, double fps) {

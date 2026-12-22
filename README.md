@@ -10,7 +10,7 @@ Use it in Orca with the global [ensemble-flow skill](https://github.com/soom-kan
 
 ## How a film is made
 
-1. **Listen.** One model hears every song and writes a music map: form, solos, trades, hits, laughs.
+1. **Listen.** One model hears every song and writes a music map: form, who leads or answers, held notes, laughs.
 2. **First song.** The director finishes one song. **You watch it** before anything else is made.
 3. **Whole film at 720p.** The director makes the remaining songs, each its own way. A fresh viewer reports defects and the three flattest places.
 4. **You watch the whole film.** Only the songs you comment on are made again.
@@ -29,14 +29,18 @@ The first film made this way starts with two versions of the same song by two di
 | [style/REFERENCE_PLAYBOOK.md](style/REFERENCE_PLAYBOOK.md) | Optional notes on the reference videos |
 | [style/VISUAL_QA.md](style/VISUAL_QA.md) | One page for the first viewer |
 
+The skill and this project are separate copies on your Mac, and updating one does not update the other. New films need both to state support for `Ensemble format 2`: `SKILL.md` in the installed skill and [workshop/README.md](workshop/README.md) here.
+
 ## Start a film
 
 1. Open this project in Orca. Put the recordings in `input/` in shooting order, such as `01.MP4` and `02.MP4`, and reference videos in `references/`.
-2. Start Codex `gpt-6.3-astra` at `xhigh` in the project root and name the players.
+2. Start Codex `gpt-6.3-astra` at `xhigh` in the project root. Say who played and what each person played or sang.
 
 ```text
-$ensemble-flow Edit today's session with double bass (GUEST), drums (GUEST) and trumpet (GUEST).
+$ensemble-flow Edit today's session. A sang and played guitar, B played guitar and GUEST played alto sax.
 ```
+
+Plain sentences are enough. One person can have several instruments, and several people can play the same one. Names and instruments are kept as you write them, including `GUEST`. If you know that someone sat out a song or swapped places, add it. You are asked only when a name or instrument is unclear, or when the recording does not settle who took part in a song.
 
 The finished `master.mp4` and `chapters.txt` arrive in `output/ensemble-flow/<run-id>/`. Nothing is published automatically. To resume, give the original session the Run ID.
 

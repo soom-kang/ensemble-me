@@ -27,11 +27,13 @@ One production is called a **Run**. Its files are in `work/ensemble-flow/<run-id
 
 | Step | What happens | Files |
 |---|---|---|
-| 1. Listen | The coordinator records your request and credits and divides the songs. The ears write down the form, solos, trades and moments worth directing, such as a laugh. | `brief.md`, `songs.json`, `players.json`, `music/S001.json` |
+| 1. Listen | The coordinator records your request, names and instruments, divides the songs and confirms who took part in each. The ears write down the form, who leads or answers, and moments worth directing, such as a held note or a laugh. | `brief.md`, `songs.json`, `players.json`, `music/S001.json` |
 | 2. First song | The director finishes one song and you watch it. | `film/<song>/renders/720.mp4`, or `first-song/1.mp4` and `2.mp4` when two directors made it |
 | 3. Whole film at 720p | The director makes the remaining songs and the coordinator joins them. | `film/concept.md`, `film/S001/`, `previews/p01/` |
 | 4. Watching the film | The audience lists defects and the three flattest places, and the director makes repairs. Then you watch. | `review.md`, `previews/p02/`, `approval.json` |
 | 5. 1080p master | The coordinator renders exactly what you approved and compares it with the preview. | `master.mp4` and `chapters.txt` in `output/ensemble-flow/<run-id>/` |
+
+**When it is unclear who took part in a song,** the coordinator checks the recording and asks you about that song only if it is still open. That song waits while the others go on. The first song is chosen after every song has been heard. When everyone is confirmed but one sound could be either of two players, work continues, both stay as candidates and nobody is named for it.
 
 If the ears cannot hear the recording, the coordinator listens instead. If neither can hear, production stops and you are told. The map is never filled in by guessing.
 
@@ -70,4 +72,4 @@ Give the Run ID to the session where you asked for the film.
 $ensemble-flow Resume Run <run-id>
 ```
 
-The coordinator uses only results that were reported complete (`worker_done`). A task that is confirmed to have failed is requested once more after its cause is fixed. Runs made with ensemble-flow 1.x are finished and are not resumed.
+The coordinator uses only results that were reported complete (`worker_done`). A task that is confirmed to have failed is requested once more after its cause is fixed. Runs made with ensemble-flow 1.x are finished and are not resumed. A later Run whose `songs.json` has no `format` keeps its old files and is finished with the tool version it started with.

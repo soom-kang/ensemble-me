@@ -26,13 +26,25 @@ Live picture always shows the same instant as the sound. The sound and its speed
 
 ## How does it follow the music?
 
-The music map written by the ears holds the form, the striking moments, the beats and the hits of each instrument with their times. The director connects them to graphics and camera.
+The music map holds measured beats and hits of the whole band, and what the ears confirmed: the form, who leads or answers, and the striking moments. The director connects them to graphics and camera.
 
-- **One for each hit** · `onHits` hands out letters or pieces to the drum hits, one at a time.
-- **As strong as the sound** · `accent` and `s.pulse("drums")` make type grow or the camera shake more on a harder hit.
+- **One for each hit** · `onHits` hands out letters or pieces to the hits a graphic follows, one at a time.
+- **As strong as the sound** · `accent` and `s.pulse()` make type grow or the camera shake more on a harder hit.
+- **As long as the note** · With `"mode": "sustain"`, type can stretch while a note is held and let go when it ends.
 - **An answer to a moment** · A panel opens or a joke lands on a stop or laugh in the map, or on a glance found in the picture.
 
-HEAD IN and HEAD OUT show the energy of the whole band. A SOLO shows one person's face, hands and instrument. How they are shown changes with the song. The director asks one question of each: **what can be seen only in this song?**
+Each shot and graphic chooses its sound with `follow`. Without a person in `follow` it reacts to the whole band. Suppose P01 sings and plays guitar and P02 also plays guitar. These two graphics follow the voice and the second guitar separately, even when both sound at once.
+
+```json
+"layers": [
+  {"src": "gfx/voice", "at": 40, "end": 46, "follow": {"who": "P01", "instrument": "Vocal", "mode": "sustain"}},
+  {"src": "gfx/reply", "at": 40, "end": 46, "follow": {"who": "P02", "instrument": "Guitar"}}
+]
+```
+
+Only moments confirmed as that person's count. If nobody can tell which guitar answered, the graphic stays still and the director can frame both players or choose the whole band. There is no separate volume for each instrument.
+
+Where a song has them, HEAD IN and HEAD OUT show the energy of the whole band and a SOLO shows one person's face, hands and instrument. Other songs follow their own form. How they are shown changes with the song. The director asks one question of each: **what can be seen only in this song?**
 
 ## Try it, watch it, change it
 
@@ -56,7 +68,7 @@ Players are cut out with the person segmentation built into macOS. It looks for 
 2. Repair a small defect in the plan's `mend` by marking the lines to keep and the areas to remove. The repair follows the instrument as it moves.
 3. If it cannot be repaired, put the graphic in front of the player or choose another idea.
 
-List everyone who should stand in front of the type in `who`. Anyone left out is covered. The framings that work for each player are in the [cutout notes](../workshop/README.md#인물-분리) (Korean).
+List everyone who should stand in front of the type in the layer's `who`. Anyone left out is covered. This `who` only protects people in the picture and does not choose a sound. How to find each player's area in a new recording, with examples from an earlier film, is in the [cutout notes](../workshop/README.md#인물-분리) (Korean).
 
 ## Materials are a starting point
 

@@ -8,6 +8,7 @@
       "add":   [{"line": [[154, 563], [211, 577]], "width": 6}, {"area": [[399, 588], [452, 584], [440, 650]], "with": "horn"}]
     }]
 
+who는 players.json의 키다. 새 형식에서는 P01 같은 사람 ID를 적는다.
 좌표는 원본 1920×1080이고 ref 시각의 화면에서 잰다. 카메라가 움직이거나 확대돼도 그대로 맞는다.
   track   따라갈 무늬. 악기의 테두리처럼 움직이지 않는 배경과 구분되는 선을 고른다. reach는 찾을 거리(픽셀),
           after는 먼저 찾은 무늬의 이동에서 이어서 찾으라는 뜻이다
@@ -260,7 +261,11 @@ def view(song, times, dest, who=None, box=None):
             prepare(song, (f, f + 1), quiet=True)
         for w in people:
             p, n = source(song, shown)
-            mask = cv.imread(str(folder(song, w) / f"{p['number']:02d}" / f"{n:06d}.png"), cv.IMREAD_GRAYSCALE)
+            path = folder(song, w) / f"{p['number']:02d}" / f"{n:06d}.png"
+            if not path.exists():
+                print(f"{t:g}초: {w}의 마스크를 만들지 않는 시각이다. visible이 false이거나 cut이 비어 있다")
+                continue
+            mask = cv.imread(str(path), cv.IMREAD_GRAYSCALE)
             ys, xs = np.nonzero(mask > 40)
             near = box or (around([np.stack([xs, ys], 1)], 12) if len(xs) else (0, 0, 1920, 1080))
             x, y, width, height = (int(v) for v in near)

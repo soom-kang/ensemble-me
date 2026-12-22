@@ -16,18 +16,38 @@ struct Scene {
     const Json* shotPlan = nullptr;  // 현재 샷
     const Json* transition = nullptr;// 현재 전환
     Frame source;               // 보정하지 않은 원본 1920×1080
-    const vector<Hit>* hits = nullptr;
+    const vector<Hit>* hits = nullptr;       // 합주에서 잰 타격
+    const vector<Hit>* reactions = nullptr;  // 형식 2에서 현재 샷의 follow가 고른 사건. 옛 형식이면 없다
     std::function<Plane(const string&)> maskOf;
 
-    // 이번 프레임까지의 타격이 만든 세기. who가 비면 모든 악기. decay는 초
+    // 이번 프레임까지의 타격이 만든 세기. decay는 초
+    // 형식 2: who를 비우면 현재 샷의 follow를 따른다. all은 합주 타격이고, follow가 고르지 않은 사람은 0이다.
+    //         follow의 mode가 sustain, phrase이면 [t, end) 동안 세기를 유지하고 manual이면 반응하지 않는다
+    // 옛 형식: who가 비면 모든 악기
     double pulse(const string& who = "", double decay = .12) const {
-        double v = 0;
-        for (auto& h : *hits) { if (h.t > t + 1e-6) break; if (t - h.t < decay * 7 && (who.empty() || h.who == who)) v = max(v, h.strength * exp((h.t - t) / decay)); }
+        const bool mixed = !reactions || who == "all"; string mode = "hit";
+        if (!mixed) {
+            const Json& f = (*shotPlan)["follow"]; mode = f["mode"].str("hit");
+            if (mode == "manual" || (!who.empty() && who != f["who"].str())) return 0;
+        }
+        const bool held = mode == "sustain" || mode == "phrase"; double v = 0;
+        for (auto& h : mixed ? *hits : *reactions) {
+            if (h.t > t + 1e-6) break;
+            if (!reactions && !who.empty() && h.who != who) continue;
+            if (held && h.end > h.t) { if (t + 1e-6 < h.end) v = max(v, h.strength); }
+            else if (t - h.t < decay * 7) v = max(v, h.strength * exp((h.t - t) / decay));
+        }
         return v;
     }
-    // 악기별 소리 크기 0..1. who: all 또는 연주자 이름
-    double energy(const string& who = "all") const {
-        const Json& e = (*plan)["energy"]; const Json& a = e[who]; double z = t / max(1e-3, e["step"].num(.1)); int i = int(z);
+    // 소리 크기 0..1. all은 합주 전체이며 옛 형식에서는 악기 이름도 쓴다
+    // 형식 2: who를 비우면 현재 샷의 follow를 따른다. 개인의 음량은 잴 수 없으므로 사람을 따르는 샷에서는 pulse와 같은 연출 곡선이다
+    double energy(const string& who = "") const {
+        if (reactions && who != "all") {
+            const Json& f = (*shotPlan)["follow"];
+            if (f.has("who") || !who.empty()) return pulse(who);
+            if (f["mode"].str() == "manual") return 0;
+        }
+        const Json& e = (*plan)["energy"]; const Json& a = e[who.empty() ? "all" : who]; double z = t / max(1e-3, e["step"].num(.1)); int i = int(z);
         return a.size() ? a[min(i, a.size() - 1)].num() * (1 - (z - i)) + a[min(i + 1, a.size() - 1)].num() * (z - i) : 0;
     }
     // 화면 좌표의 인물 마스크 0..255. 계획의 cutout 구간에 이 연주자가 없으면 비어 있다

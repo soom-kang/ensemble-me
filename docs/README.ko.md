@@ -10,7 +10,7 @@ Orca에서 전역 스킬 [ensemble-flow](https://github.com/soom-kang/ensemble-f
 
 ## 영화는 이렇게 만들어집니다
 
-1. **듣기.** 한 모델이 모든 곡을 듣고 형식, 솔로, 주고받는 구간, 타격, 웃음을 음악 지도에 적습니다.
+1. **듣기.** 한 모델이 모든 곡을 듣고 형식, 이끌거나 응답하는 사람, 길게 끄는 음, 웃음을 음악 지도에 적습니다.
 2. **첫 곡.** 감독이 한 곡을 완성합니다. 나머지 곡을 만들기 전에 **사용자가 먼저 봅니다.**
 3. **720p 전편.** 감독이 나머지 곡을 저마다 다르게 만듭니다. 처음 보는 관객이 결함과 가장 밋밋한 세 곳을 알려 줍니다.
 4. **사용자가 전편을 봅니다.** 의견이 있는 곡만 다시 만듭니다.
@@ -29,14 +29,18 @@ Orca에서 전역 스킬 [ensemble-flow](https://github.com/soom-kang/ensemble-f
 | [style/REFERENCE_PLAYBOOK.md](../style/REFERENCE_PLAYBOOK.md) | 레퍼런스 영상에 관한 메모. 원할 때 읽습니다. |
 | [style/VISUAL_QA.md](../style/VISUAL_QA.md) | 처음 보는 관객을 위한 한 쪽 안내 |
 
+스킬과 이 프로젝트는 Mac에 따로 저장되며, 한쪽을 업데이트해도 다른 쪽은 바뀌지 않습니다. 새 영화를 만들려면 설치한 스킬의 `SKILL.md`와 이 프로젝트의 [workshop/README.md](../workshop/README.md)에 모두 `Ensemble format 2` 지원 표기가 있어야 합니다.
+
 ## 영화 시작하기
 
 1. Orca에서 이 프로젝트를 엽니다. 녹화 파일을 촬영 순서대로 `01.MP4`, `02.MP4`처럼 `input/`에 넣고, 레퍼런스 영상은 `references/`에 넣습니다.
-2. 프로젝트 루트에서 Codex `gpt-6.3-astra`를 `xhigh`로 시작하고 연주자를 알려 줍니다.
+2. 프로젝트 루트에서 Codex `gpt-6.3-astra`를 `xhigh`로 시작하고 연주자별 이름과 담당 악기를 알려 줍니다.
 
 ```text
-$ensemble-flow 오늘 합주를 편집해줘. 연주자는 더블 베이스 (GUEST), 드럼 (GUEST), 트럼펫 (GUEST)이야.
+$ensemble-flow 오늘 합주를 편집해줘. A가 보컬과 기타, B가 기타, GUEST가 알토 색소폰을 맡았어.
 ```
+
+평소 말하듯 적으면 됩니다. 한 사람이 여러 악기를 맡아도 되고, 여러 사람이 같은 악기를 맡아도 됩니다. 이름과 악기는 `GUEST`까지 적어 준 표기 그대로 씁니다. 곡별로 빠지거나 교대한 사람을 알고 있으면 함께 적어 주세요. 이름이나 악기가 분명하지 않거나, 어떤 곡에 누가 참여했는지 원본으로 확인되지 않을 때만 다시 묻습니다.
 
 완성된 `master.mp4`와 `chapters.txt`는 `output/ensemble-flow/<run-id>/`에 저장됩니다. 자동으로 게시하지 않습니다. 이어서 작업하려면 처음 시작한 세션에 Run ID를 알려 주세요.
 

@@ -9,6 +9,7 @@ import subprocess as sp
 import time
 from pathlib import Path
 
+from ..music import performance
 from . import sound
 
 HOME = Path(__file__).resolve().parents[1]
@@ -75,18 +76,24 @@ class Song:
             raise SystemExit(f"계획 파일이 없다: {path}")
         self.plan = json.loads(path.read_text())
         self.id = self.plan.get("song", self.dir.name)
+        self.format, items = performance.listing(self.root)
         self.parts = []
-        for p in self.plan["parts"]:
+        for i, p in enumerate(self.plan["parts"]):
             src = PROJECT / p["file"]
             if not src.exists():
                 raise SystemExit(f"원본이 없다: {p['file']}")
             if not 0 <= p["firstFrame"] < p["lastFrame"]:
                 raise SystemExit(f"{p['file']}의 firstFrame과 lastFrame 순서가 잘못됐다")
-            self.parts.append({**p, "path": str(src), "number": int(re.sub(r"\D", "", src.stem) or 0)})
+            # 형식 2는 곡 안의 순서를 번호로 쓴다. 파일 이름의 숫자가 같은 원본끼리 마스크가 섞이지 않는다
+            self.parts.append({**p, "path": str(src), "number": i + 1 if self.format == 2 else int(re.sub(r"\D", "", src.stem) or 0)})
         self.frames = sum(p["lastFrame"] - p["firstFrame"] for p in self.parts)
         self.duration = self.frames / RATE
         self.players = self._json(self.root / "players.json") or {}
         self.map = self._json(self.root / "music" / f"{self.id}.json") or {}
+        if self.format == 1 and self.map.get("sourceKey"):
+            raise SystemExit(f"{self.id}: 음악 지도는 형식 2인데 songs.json에 format이 없다. 두 형식을 섞어 쓸 수 없다")
+        # map은 파일에 적힌 그대로, music은 명단과 계획의 cues까지 반영한 해석 결과다
+        self.music = performance.Performance(self.root, items, self.id, self.players, self.map, self.plan) if self.format == 2 else None
         self._check()
 
     @staticmethod
@@ -169,9 +176,12 @@ class Song:
         from .. import cutout
         layers, keys = self.layers(size, span)
         cutout.prepare(self, span)
-        hits = [[h["t"], h.get("who", ""), h.get("strength", 1)] for h in self.map.get("hits", [])]
-        out = {**self.plan, "parts": self.parts, "layers": layers, "masks": [[w, str(cutout.folder(self, w))] for w in sorted({w for _, _, w in cutout.spans(self)})],
-               "hits": [{"t": t, "who": w, "strength": s} for t, w, s in sorted(hits)], "energy": self.map.get("energy", {}), "beats": self.map.get("beats", [])}
+        out = {**self.plan, "parts": self.parts, "layers": layers, "masks": [[w, str(cutout.folder(self, w))] for w in sorted({w for _, _, w in cutout.spans(self)})]}
+        if self.format == 2:
+            out |= {"format": 2, "shots": self.music.shots(self.plan["shots"]), "hits": self.music.hits, "energy": self.music.energy, "beats": self.music.beats, "downbeats": self.music.downbeats}
+        else:
+            hits = [[h["t"], h.get("who", ""), h.get("strength", 1)] for h in self.map.get("hits", [])]
+            out |= {"hits": [{"t": t, "who": w, "strength": s} for t, w, s in sorted(hits)], "energy": self.map.get("energy", {}), "beats": self.map.get("beats", [])}
         path = self.dir / ".build" / f"{size}{'' if not span else f'_{span[0]}-{span[1]}'}.json"
         path.parent.mkdir(exist_ok=True)
         path.write_text(json.dumps(out, ensure_ascii=False))
@@ -180,8 +190,9 @@ class Song:
     def content(self, layer_keys):
         """승인 비교에 쓰는 값. 출력 크기와 구간은 넣지 않는다."""
         from .. import cutout
+        lineup = [self.music.record(), file_digest(performance.__file__)] if self.format == 2 else []
         return digest(self.plan, layer_keys, self.engine_digest(), self.map, sorted({cutout.folder(self, w).name for _, _, w in cutout.spans(self)}),
-                      [[p["file"], big_file(p["path"])] for p in self.parts])
+                      [[p["file"], big_file(p["path"])] for p in self.parts], *lineup)
 
     # 결과 ------------------------------------------------------------------
     def moments(self, name=None, start=0, stop=None):

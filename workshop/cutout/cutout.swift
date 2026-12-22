@@ -1,7 +1,7 @@
 // 연주자를 배경에서 분리한다. cutout <job.json>
-// job: {"runs": [{"file": 원본, "who": 이름, "out": 폴더, "boxes": [[x, y, w, h], ...], "frames": [원본 프레임 번호, 오름차순]}]}
+// job: {"runs": [{"id": 작업 번호, "file": 원본, "out": 폴더, "boxes": [[x, y, w, h], ...], "frames": [원본 프레임 번호, 오름차순]}]}
 // 연주자를 좁게 자를수록 악기까지 정확하게 잡는다. box가 여러 개면 결과를 합친다.
-// 결과는 1920×1080 회색 PNG. 앞뒤 프레임과 비교해 한 장만 튀는 경계를 없앤다. 표준 출력: 이름 프레임 넓이
+// 결과는 1920×1080 회색 PNG. 앞뒤 프레임과 비교해 한 장만 튀는 경계를 없앤다. 표준 출력: 작업 번호, 프레임, 넓이
 import AVFoundation
 import CoreImage
 import Foundation
@@ -9,7 +9,7 @@ import ImageIO
 import UniformTypeIdentifiers
 import Vision
 
-struct Run: Decodable { let file: String; let who: String; let out: String; let boxes: [[Double]]; let frames: [Int] }
+struct Run: Decodable { let id: Int; let file: String; let out: String; let boxes: [[Double]]; let frames: [Int] }
 struct Job: Decodable { let runs: [Run] }
 let W = 1920, H = 1080, tick = CMTime(value: 1001, timescale: 60000)
 let job = try JSONDecoder().decode(Job.self, from: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])))
@@ -59,7 +59,7 @@ for run in job.runs {
                 lock.lock(); let a = made[max(0, written - 1)], b = made[written], c = written + 1 < list.count ? made[written + 1] : made[written]; lock.unlock()
                 guard let a, let b, let c else { if end { failed = failed ?? "\(list[written]): 읽지 못한 프레임" }; return }
                 var m = b, sum = 0; for k in 0..<W * H where a[k] != b[k] || c[k] != b[k] { m[k] = max(min(a[k], b[k]), min(max(a[k], b[k]), c[k])) }; for k in stride(from: 0, to: W * H, by: 7) { sum += Int(m[k]) }
-                let n = list[written], path = URL(fileURLWithPath: String(format: "%@/%06d.png", run.out, n)); print("\(run.who) \(n) \(sum * 7 / 255)")
+                let n = list[written], path = URL(fileURLWithPath: String(format: "%@/%06d.png", run.out, n)); print("\(run.id) \(n) \(sum * 7 / 255)")
                 group.enter(); queue.async { do { try save(m, path) } catch { lock.lock(); failed = "\(error)"; lock.unlock() }; group.leave() }
                 lock.lock(); if written > 0 { made[written - 1] = [] }; lock.unlock(); written += 1
             }

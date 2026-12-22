@@ -30,7 +30,7 @@ public:
 };
 
 struct Part { string path; int file, first, last, start; };
-struct Shot { const Json* j; int at, end; double fps; };
+struct Shot { const Json* j; int at, end; double fps; vector<Hit> reactions = {}; };
 
 Frame wrap(AVFrame* f) {
     auto own = std::shared_ptr<AVFrame>(av_frame_clone(f), [](AVFrame* p) { av_frame_free(&p); });
@@ -168,6 +168,7 @@ struct Layer { const Json* j; int at, end; vector<std::pair<int, string>> cels; 
 struct Engine {
     Json plan; int W, H, total = 0; vector<Part> parts; vector<Shot> shots; vector<Layer> layers; vector<Hit> hits; std::map<string, string> maskDirs;
     std::map<int, Frame> stills; Ahead<std::shared_ptr<Cel>> cels; Ahead<Plane> masks; std::map<string, Cut> cuts;
+    bool follows = false;       // 형식 2. 샷마다 follow로 고른 reactions를 쓴다
     Engine(const string& path, int size) : plan(readJson(path)), W(size * 16 / 9), H(size),
         cels(400, [this](const string& p) { return raster(p, W, H); }), masks(48, loadMask) {
         for (auto& p : plan["parts"]) { Part q{p["path"].str(), int(p["number"].num()), int(p["firstFrame"].num()), int(p["lastFrame"].num()), total}; total += q.last - q.first; parts.push_back(q); }
@@ -180,6 +181,11 @@ struct Engine {
             layers.push_back(q);
         }
         for (auto& h : plan["hits"]) hits.push_back({h["t"].num(), h["who"].str(), h["strength"].num()});
+        follows = plan["format"].num() == 2;
+        if (follows) for (auto& q : shots) {
+            for (auto& h : (*q.j)["reactions"]) q.reactions.push_back({h["t"].num(), "", h["strength"].num(), h["end"].num(-1)});
+            std::sort(q.reactions.begin(), q.reactions.end(), [](const Hit& a, const Hit& b) { return a.t < b.t; });
+        }
         for (auto& m : plan["masks"]) maskDirs[m[0].str()] = m[1].str();
     }
     int shotAt(int n) const { int i = 0; while (i + 1 < int(shots.size()) && shots[i + 1].at <= n) i++; return i; }
@@ -228,7 +234,7 @@ struct Engine {
     }
     Frame compose(int n, const Frame& src) {
         int i = shotAt(n), pos = shown(n); auto& shot = shots[i]; const Json& j = *shot.j; double t = timeAt(pos); Frame canvas(W, H);
-        Scene s; s.t = t; s.frame = pos; s.shot = i; s.shotT = t - timeAt(shot.at); s.shotDur = timeAt(shot.end - shot.at); s.scale = H / 1080.; s.params = &plan["look"]["params"]; s.plan = &plan; s.shotPlan = &j; s.transition = &j["transition"]; s.source = src; s.hits = &hits;
+        Scene s; s.t = t; s.frame = pos; s.shot = i; s.shotT = t - timeAt(shot.at); s.shotDur = timeAt(shot.end - shot.at); s.scale = H / 1080.; s.params = &plan["look"]["params"]; s.plan = &plan; s.shotPlan = &j; s.transition = &j["transition"]; s.source = src; s.hits = &hits; if (follows) s.reactions = &shot.reactions;
         std::map<string, Plane> made; Scene bare = s;
         s.maskOf = [&](const string& who) -> Plane {
             if (made.count(who)) return made[who]; Plane all = masks.get(maskName(who, pos)); if (!all) return made[who] = Plane();
@@ -237,7 +243,7 @@ struct Engine {
         draw(j, src, t, s, canvas);
         double dur = j["transition"]["dur"].num();
         if (i > 0 && dur > 0 && s.shotT < dur) {
-            auto& last = shots[i - 1]; Scene o = s; o.shot = i - 1; o.shotPlan = last.j; Frame old(W, H), to(W, H); draw(*last.j, src, timeAt(last.end), o, old); to.copyFrom(canvas);
+            auto& last = shots[i - 1]; Scene o = s; o.shot = i - 1; o.shotPlan = last.j; if (follows) o.reactions = &last.reactions; Frame old(W, H), to(W, H); draw(*last.j, src, timeAt(last.end), o, old); to.copyFrom(canvas);
             s.progress = unit((s.shotT + .5 / kRate) / dur); if (!::transition(canvas, old, to, s)) builtinTransition(canvas, old, j["transition"], s.progress);
         }
         beforeGraphics(canvas, s);
