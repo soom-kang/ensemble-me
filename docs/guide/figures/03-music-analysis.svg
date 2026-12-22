@@ -1,55 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="1280" height="840" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 840" role="img" aria-labelledby="music-title music-desc" style="display:block;width:100%;max-width:1280px;height:auto;margin:0 auto" id="d-03-music-analysis-root">
-<title id="music-title">42초, 들은 것과 모르는 것</title>
-<desc id="music-desc">가상 사례의 41초부터 46초까지를 나타낸 시간선입니다. 42초에 시작한 A의 보컬 M07은 45.5초까지 이어집니다. 같은 42초에 시작한 기타 응답 M08은 42.8초까지 들립니다. 기타를 친 사람은 A 또는 B이며 아직 확인되지 않았습니다. 소리만으로 정하지 않고 화면에서 손을 확인하며, 모호하면 두 사람을 함께 볼 수 있습니다.</desc>
+<title id="music-title">At 42 seconds, what can we hear?</title>
+<desc id="music-desc">A holds a note from 42 to 45.5 seconds. A guitar answers from 42 to 42.8 seconds. The mix cannot tell us whether A or B played it. Check their hands in the footage or show both players.</desc>
 <defs>
 <marker id="d-03-music-analysis-music-red" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b5381a"/></marker>
 </defs>
 <rect x="0" y="0" width="1280" height="840" fill="#fff3d5"/>
-<text x="40" y="62" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="36" font-weight="700" fill="#103f37" text-anchor="start">42초, 들은 것과 모르는 것</text>
-<text x="40" y="104" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">가상의 6인조 사례, 보컬이 이어지는 동안 기타가 응답합니다</text>
+<text x="40" y="62" font-family="'Helvetica Neue',Arial,sans-serif" font-size="36" font-weight="700" fill="#103f37" text-anchor="start">At 42 seconds, what can we hear?</text>
+<text x="40" y="104" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">In this fictional sextet, a guitar answers while the singer holds a note.</text>
 
-<!-- 시간 눈금: 1초 = 180, 41초 = 260 -->
-<text x="40" y="198" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="26" font-weight="700" fill="#103f37" text-anchor="start">들은 것</text>
+<text x="40" y="198" font-family="'Helvetica Neue',Arial,sans-serif" font-size="26" font-weight="700" fill="#103f37" text-anchor="start">What we hear</text>
 <path d="M260 200H1160M260 192V208M620 192V208M800 192V208M980 192V208M1160 192V208" fill="none" stroke="#31564e" stroke-width="2"/>
-<text x="260" y="174" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">41초</text>
-<text x="440" y="174" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="28" font-weight="700" fill="#b5381a" text-anchor="middle">42초</text>
-<text x="620" y="174" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">43초</text>
-<text x="800" y="174" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">44초</text>
-<text x="980" y="174" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">45초</text>
-<text x="1160" y="174" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">46초</text>
+<text x="260" y="174" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">41 s</text>
+<text x="440" y="174" font-family="'Helvetica Neue',Arial,sans-serif" font-size="28" font-weight="700" fill="#b5381a" text-anchor="middle">42 s</text>
+<text x="620" y="174" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">43 s</text>
+<text x="800" y="174" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">44 s</text>
+<text x="980" y="174" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">45 s</text>
+<text x="1160" y="174" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">46 s</text>
 
 <!-- M07: 42 - 45.5 -->
-<text x="40" y="276" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="24" font-weight="700" fill="#103f37" text-anchor="start">M07 보컬</text>
-<text x="40" y="310" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">A의 목소리</text>
+<text x="40" y="276" font-family="'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#103f37" text-anchor="start">M07 · Vocal</text>
+<text x="40" y="310" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">A sings</text>
 <rect x="440" y="248" width="630" height="70" fill="#103f37"/>
-<text x="470" y="291" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#fffbec" text-anchor="start">길게 이어집니다</text>
-<text x="1046" y="291" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#fffbec" text-anchor="end">45.5초까지</text>
+<text x="470" y="291" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#fffbec" text-anchor="start">Held note</text>
+<text x="1046" y="291" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#fffbec" text-anchor="end">To 45.5 s</text>
 <path d="M40 356H1160" fill="none" stroke="#103f37" stroke-width="1" opacity="0.25"/>
 
 <!-- M08: 42 - 42.8 -->
-<text x="40" y="422" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="24" font-weight="700" fill="#103f37" text-anchor="start">M08 기타</text>
-<text x="40" y="456" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#b5381a" text-anchor="start">연주자 미확인</text>
+<text x="40" y="422" font-family="'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#103f37" text-anchor="start">M08 · Guitar</text>
+<text x="40" y="456" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#b5381a" text-anchor="start">Player unknown</text>
 <rect x="440" y="394" width="144" height="70" fill="#fffbec" stroke="#b5381a" stroke-width="2.4"/>
 <path d="M458 404V454M476 408V450M494 412V446M512 416V442M530 420V438M548 423V435M566 426V432" fill="none" stroke="#b5381a" stroke-width="5"/>
-<text x="612" y="437" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="start">짧게 응답합니다, 42.8초까지</text>
+<text x="612" y="437" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="start">A short reply, ending at 42.8 s</text>
 <path d="M440 188V490" fill="none" stroke="#b5381a" stroke-width="3"/>
 
-<!-- 모르는 것 -->
 <path d="M512 464V567" fill="none" stroke="#b5381a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#d-03-music-analysis-music-red)"/>
-<text x="540" y="526" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#b5381a" text-anchor="start">누가 쳤을까요?</text>
-<text x="40" y="660" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="26" font-weight="700" fill="#b5381a" text-anchor="start">모르는 것</text>
-<text x="40" y="698" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">기타를 친 사람</text>
+<text x="540" y="526" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#b5381a" text-anchor="start">Who played it?</text>
+<text x="40" y="660" font-family="'Helvetica Neue',Arial,sans-serif" font-size="26" font-weight="700" fill="#b5381a" text-anchor="start">Still open</text>
+<text x="40" y="698" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">Which player?</text>
 <rect x="260" y="570" width="900" height="210" rx="6" fill="#fffbec" stroke="#b5381a" stroke-width="2.4" stroke-dasharray="10 7"/>
 <circle cx="370" cy="656" r="40" fill="#fff3d5" stroke="#103f37" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="370" y="667" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="32" font-weight="700" fill="#103f37" text-anchor="middle">A</text>
-<text x="370" y="738" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">보컬 겸 기타</text>
-<text x="512" y="664" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="24" font-weight="700" fill="#b5381a" text-anchor="middle">또는</text>
+<text x="370" y="667" font-family="'Helvetica Neue',Arial,sans-serif" font-size="32" font-weight="700" fill="#103f37" text-anchor="middle">A</text>
+<text x="370" y="738" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">Vocals, guitar</text>
+<text x="512" y="664" font-family="'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#b5381a" text-anchor="middle">or</text>
 <circle cx="654" cy="656" r="40" fill="#fff3d5" stroke="#103f37" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="654" y="667" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="32" font-weight="700" fill="#103f37" text-anchor="middle">B</text>
-<text x="654" y="738" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">기타</text>
+<text x="654" y="667" font-family="'Helvetica Neue',Arial,sans-serif" font-size="32" font-weight="700" fill="#103f37" text-anchor="middle">B</text>
+<text x="654" y="738" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">Guitar</text>
 <path d="M764 606V744" fill="none" stroke="#103f37" stroke-width="1" opacity="0.4"/>
-<text x="796" y="638" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="24" font-weight="700" fill="#103f37" text-anchor="start">소리만으로 정하지 않습니다</text>
-<text x="796" y="682" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">화면에서 손을 확인하고</text>
-<text x="796" y="716" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">모호하면 둘을 함께 봅니다</text>
+<text x="796" y="638" font-family="'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#103f37" text-anchor="start">Check the footage</text>
+<text x="796" y="682" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">Hands out of sight?</text>
+<text x="796" y="716" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">Keep both players in view.</text>
 </svg>

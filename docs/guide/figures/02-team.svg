@@ -1,79 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="1280" height="1050" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1050" role="img" aria-labelledby="team-title team-desc" style="display:block;width:100%;max-width:1280px;height:auto;margin:0 auto" id="d-02-team-root">
-<title id="team-title">나누어 일하고 사용자가 결정합니다</title>
-<desc id="team-desc">가운데의 진행이 사용자, 귀, 감독, 관객과 각각 주고받습니다. 귀는 전곡을 듣고 음악 지도를 돌려줍니다. 감독은 지도와 의견을 받아 곡을 완성합니다. 감독과 다른 계열인 관객은 조립한 전편을 딱 한 번 보고 감상을 남깁니다. 사용자는 명단과 의견을 주고 시안과 미리보기를 받아 결정합니다.</desc>
+<title id="team-title">Four roles, with you making the final call</title>
+<desc id="team-desc">The coordinator sends every song to the ears and passes the music maps and your feedback to the director. An audience from a different model family reviews the assembled film once. You see the previews and decide whether to proceed.</desc>
 <defs>
 <marker id="d-02-team-team-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#31564e"/></marker>
 <marker id="d-02-team-team-red" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b5381a"/></marker>
 </defs>
 <rect x="0" y="0" width="1280" height="1050" fill="#fff3d5"/>
-<text x="40" y="62" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="36" font-weight="700" fill="#103f37" text-anchor="start">나누어 일하고 사용자가 결정합니다</text>
-<text x="40" y="104" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">모든 전달은 가운데의 진행을 거칩니다</text>
+<text x="40" y="62" font-family="'Helvetica Neue',Arial,sans-serif" font-size="36" font-weight="700" fill="#103f37" text-anchor="start">Four roles, with you making the final call</text>
+<text x="40" y="104" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">The coordinator connects the team and brings you the previews.</text>
 
-<!-- 사용자 -->
 <rect x="440" y="150" width="400" height="140" rx="6" fill="#fffbec" stroke="#b5381a" stroke-width="2.4"/>
-<text x="640" y="204" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="30" font-weight="700" fill="#b5381a" text-anchor="middle">사용자</text>
-<text x="640" y="250" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">시안을 고르고 승인합니다</text>
+<text x="640" y="204" font-family="'Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="700" fill="#b5381a" text-anchor="middle">You</text>
+<text x="640" y="250" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="middle">Pick a cut, approve the film</text>
 <path d="M600 290V413" fill="none" stroke="#b5381a" stroke-width="2" marker-end="url(#d-02-team-team-red)"/>
-<text x="574" y="358" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#b5381a" text-anchor="end">명단, 의견, 승인</text>
+<text x="574" y="358" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#b5381a" text-anchor="end">Lineup and notes</text>
 <path d="M680 416V293" fill="none" stroke="#31564e" stroke-width="2" marker-end="url(#d-02-team-team-arrow)"/>
-<text x="706" y="358" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="start">시안과 미리보기</text>
+<text x="706" y="358" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="start">Cuts and previews</text>
 
-<!-- 진행 -->
 <circle cx="640" cy="540" r="130" fill="#103f37"/>
 <circle cx="640" cy="540" r="118" fill="none" stroke="#fff3d5" stroke-width="1" opacity="0.55"/>
-<text x="640" y="506" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="34" font-weight="700" fill="#fffbec" text-anchor="middle">진행</text>
-<text x="640" y="546" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#fffbec" text-anchor="middle">Astra 6.3</text>
-<text x="640" y="578" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#fff3d5" text-anchor="middle">강도 xhigh</text>
-<text x="640" y="614" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#fff3d5" text-anchor="middle">준비와 조립</text>
+<text x="640" y="506" font-family="'Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="700" fill="#fffbec" text-anchor="middle">Coordinator</text>
+<text x="640" y="546" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#fffbec" text-anchor="middle">Astra 6.3</text>
+<text x="640" y="578" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#fff3d5" text-anchor="middle">Effort · xhigh</text>
+<text x="640" y="614" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#fff3d5" text-anchor="middle">Assembles film</text>
 
-<!-- 귀 -->
 <rect x="40" y="430" width="290" height="220" rx="6" fill="#fffbec" stroke="#103f37" stroke-width="1.6"/>
 <path d="M248 468V480M260 458V490M272 464V484M284 452V496M296 462V486M308 469V479" fill="none" stroke="#103f37" stroke-width="4"/>
-<text x="64" y="484" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="30" font-weight="700" fill="#103f37" text-anchor="start">귀</text>
-<text x="64" y="532" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#103f37" text-anchor="start">Gemini 4 Neon</text>
-<text x="64" y="566" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">강도 high</text>
-<text x="64" y="616" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">전곡을 듣고 적습니다</text>
+<text x="64" y="484" font-family="'Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="700" fill="#103f37" text-anchor="start">Ears</text>
+<text x="64" y="532" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#103f37" text-anchor="start">Gemini 4 Neon</text>
+<text x="64" y="566" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">Effort · high</text>
+<text x="64" y="616" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">Maps every song</text>
 <path d="M513 510H333" fill="none" stroke="#31564e" stroke-width="2" marker-end="url(#d-02-team-team-arrow)"/>
-<text x="420" y="486" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="middle">전곡 음원</text>
+<text x="420" y="486" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="middle">All songs</text>
 <path d="M330 570H510" fill="none" stroke="#31564e" stroke-width="2" marker-end="url(#d-02-team-team-arrow)"/>
-<text x="420" y="610" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="middle">음악 지도</text>
+<text x="420" y="610" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="middle">Music map</text>
 
-<!-- 관객 -->
 <rect x="950" y="430" width="290" height="220" rx="6" fill="#fffbec" stroke="#103f37" stroke-width="1.6"/>
 <path d="M1156 474Q1186 446 1216 474Q1186 502 1156 474Z" fill="none" stroke="#103f37" stroke-width="3"/>
 <circle cx="1186" cy="474" r="8" fill="#103f37"/>
-<text x="974" y="484" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="30" font-weight="700" fill="#103f37" text-anchor="start">관객</text>
-<text x="974" y="532" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#103f37" text-anchor="start">감독과 다른 계열</text>
-<text x="974" y="566" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">강도 high</text>
-<text x="974" y="616" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="700" fill="#b5381a" text-anchor="start">딱 한 번 봅니다</text>
+<text x="974" y="484" font-family="'Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="700" fill="#103f37" text-anchor="start">Audience</text>
+<text x="974" y="532" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#103f37" text-anchor="start">Other model family</text>
+<text x="974" y="566" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">Effort · high</text>
+<text x="974" y="616" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#b5381a" text-anchor="start">Watches once</text>
 <path d="M767 510H947" fill="none" stroke="#31564e" stroke-width="2" marker-end="url(#d-02-team-team-arrow)"/>
-<text x="860" y="486" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="middle">조립한 전편</text>
+<text x="860" y="486" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="middle">Whole film</text>
 <path d="M950 570H770" fill="none" stroke="#31564e" stroke-width="2" marker-end="url(#d-02-team-team-arrow)"/>
-<text x="860" y="610" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="middle">감상 기록</text>
+<text x="860" y="610" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="middle">Review</text>
 
-<!-- 감독 -->
 <path d="M600 664V797" fill="none" stroke="#31564e" stroke-width="2" marker-end="url(#d-02-team-team-arrow)"/>
-<text x="574" y="742" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="end">음악 지도와 의견</text>
+<text x="574" y="742" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="end">Maps and notes</text>
 <path d="M680 800V667" fill="none" stroke="#31564e" stroke-width="2" marker-end="url(#d-02-team-team-arrow)"/>
-<text x="706" y="742" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="start">완성한 곡</text>
+<text x="706" y="742" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#31564e" text-anchor="start">Edited songs</text>
 <rect x="440" y="800" width="400" height="200" rx="6" fill="#fffbec" stroke="#103f37" stroke-width="1.6"/>
 <path d="M738 822H782L770 864H738Z" fill="#103f37"/>
 <path d="M792 822H816V864H780Z" fill="none" stroke="#103f37" stroke-width="2"/>
-<text x="464" y="852" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="30" font-weight="700" fill="#103f37" text-anchor="start">감독</text>
-<text x="464" y="898" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="600" fill="#103f37" text-anchor="start">Opus 5.6 또는 Astra 6.3</text>
-<text x="464" y="932" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">강도 xhigh</text>
-<text x="464" y="972" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">곡을 연출하고 고칩니다</text>
+<text x="464" y="852" font-family="'Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="700" fill="#103f37" text-anchor="start">Director</text>
+<text x="464" y="898" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="600" fill="#103f37" text-anchor="start">Opus 5.6 or Astra 6.3</text>
+<text x="464" y="932" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">Effort · xhigh</text>
+<text x="464" y="972" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">Directs and revises songs</text>
 
-<!-- 곁글 -->
 <path d="M40 822V978" fill="none" stroke="#103f37" stroke-width="2"/>
-<text x="62" y="846" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="24" font-weight="700" fill="#103f37" text-anchor="start">감독을 안 정했다면</text>
-<text x="62" y="888" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">첫 곡 시안 두 개를 보고</text>
-<text x="62" y="922" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">감독 이름을 모른 채</text>
-<text x="62" y="956" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">사용자가 고릅니다</text>
+<text x="62" y="846" font-family="'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#103f37" text-anchor="start">No director yet?</text>
+<text x="62" y="888" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">Watch two cuts of the</text>
+<text x="62" y="922" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">first song. Pick one before</text>
+<text x="62" y="956" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">the names are revealed.</text>
 <path d="M950 822V978" fill="none" stroke="#b5381a" stroke-width="2"/>
-<text x="972" y="846" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="24" font-weight="700" fill="#b5381a" text-anchor="start">사용자가 정하는 때</text>
-<text x="972" y="888" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">명단과 시안</text>
-<text x="972" y="922" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">첫 곡과 전편 720p</text>
-<text x="972" y="956" font-family="'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">1080p 최종 확인</text>
+<text x="972" y="846" font-family="'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#b5381a" text-anchor="start">Your decisions</text>
+<text x="972" y="888" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">Choose the first cut</text>
+<text x="972" y="922" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">Review both 720p stages</text>
+<text x="972" y="956" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#31564e" text-anchor="start">Check the 1080p master</text>
 </svg>

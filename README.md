@@ -20,27 +20,27 @@ The first film made this way starts with two versions of the same song by two di
 
 **Guides** · [How a film is made](docs/workflow.md) · [How a picture is built](docs/visual-direction.md)
 
-### 처음 읽는 Ensemble Me
+### Getting to know Ensemble Me
 
-가상 6인조의 첫 곡, 42초에 들린 짧은 기타 소리를 따라갑니다. 궁금한 편부터 읽어도 됩니다.
+Follow a short guitar reply 42 seconds into a fictional sextet’s first song. Start with any chapter.
 
-**1부 · 제작실과 AI 팀**
+**Part 1 · The workshop and the team**
 
-1. [여섯 명이 다 보이는데, 왜 주고받는 순간은 놓칠까?](docs/guide/01-purpose.ko.md)
-2. [42초의 기타 소리는 어떤 파일을 거쳐 화면이 될까?](docs/guide/02-architecture.ko.md)
-3. [AI 넷이 의견을 내면, 결정은 누가 할까?](docs/guide/03-ai-team.ko.md)
+1. [How can you see all six players and still miss the exchange?](docs/guide/01-purpose.md)
+2. [How does a guitar phrase at 42 seconds become a shot?](docs/guide/02-architecture.md)
+3. [Four AI roles. Who makes the call?](docs/guide/03-ai-team.md)
 
-**2부 · 음악 분석과 장면 연출**
+**Part 2 · From listening to directing**
 
-4. [방금 그 기타, 정말 B가 쳤을까?](docs/guide/04-music-map.ko.md)
-5. [트리오가 6인조가 되면 무엇부터 다시 확인할까?](docs/guide/05-ensemble.ko.md)
-6. [카메라는 한 대인데, 가까운 화면은 어디서 나올까?](docs/guide/06-workshop.ko.md)
-7. [노래하는 A에 머물까, 답하는 기타를 보여 줄까?](docs/guide/07-direction.ko.md)
+4. [Did B really play that guitar line?](docs/guide/04-music-map.md)
+5. [What changes when a trio becomes a sextet?](docs/guide/05-ensemble.md)
+6. [Where do close-ups come from with just one camera?](docs/guide/06-workshop.md)
+7. [Stay with the singer or cut to the guitar?](docs/guide/07-direction.md)
 
-**3부 · 검수와 완성**
+**Part 3 · Review and delivery**
 
-8. [“여기 좀 이상해요” 다음에 무슨 말을 하면 될까?](docs/guide/08-quality.ko.md)
-9. [명단 한 장은 어떻게 영상 한 편이 될까?](docs/guide/09-journey.ko.md)
+8. [Something looks off. What should I tell the director?](docs/guide/08-quality.md)
+9. [How does a lineup become a finished film?](docs/guide/09-journey.md)
 
 ### Project files
 

@@ -1,12 +1,16 @@
 # 노래하는 A에 머물까, 답하는 기타를 보여 줄까?
 
-[처음 읽는 Ensemble Me](../README.ko.md#처음-읽는-ensemble-me) · 가상 6인조의 첫 곡에서 A는 보컬과 기타, B는 기타를 맡았습니다.
+[English](07-direction.md) · **한국어** · [목차](../README.ko.md#처음-읽는-ensemble-me)
+
+가상 6인조의 첫 곡에서 A는 보컬과 기타, B는 기타를 맡았습니다.
 
 감독이 42초 앞에서 재생을 멈춥니다. 화면은 A의 얼굴에 가까이 가 있습니다. A의 음은 아직 끝나지 않았는데 기타가 들어옵니다. 지금 화면을 바꾸면 긴 음의 표정을 잃고, 그대로 두면 누가 답했는지 놓칩니다.
 
 감독은 바로 고르지 않습니다. 원본을 앞뒤로 돌려 보며 두 연주자의 손부터 확인합니다.
 
-![여섯 명의 무대에서 A의 보컬이 기타 응답으로 이어지고, 응답에서 A와 B로 물음표가 붙은 점선이 갑니다.](figures/06-relationships.svg)
+![여섯 명의 무대에서 A의 보컬이 기타 응답으로 이어지고, 응답에서 A와 B로 물음표가 붙은 점선이 갑니다.](figures/06-relationships.ko.svg)
+
+[크게 보기](figures/06-relationships.ko.svg) · [HTML](figures/src/06-relationships.ko.html)
 
 ## 손을 본 뒤의 세 가지 선택
 
