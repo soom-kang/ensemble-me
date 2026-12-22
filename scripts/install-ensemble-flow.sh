@@ -29,7 +29,7 @@ stage=checkout
 git -C "$temp/source" checkout --quiet --detach "$sha"
 printf 'Selected main %s in %s\n' "$sha" "$temp/source"
 stage=preparation
-for file in SKILL.md scripts/{install,dispatch}.sh references/{brief,analysis,ingest,opus,astra,edit,creative,editorial,finish}.md; do
+for file in SKILL.md scripts/{install,dispatch}.sh references/{brief,ingest,ears,trial,director,audience,deliver}.md; do
   path="$temp/source/$file"
   [[ -f "$path" && -r "$path" && -s "$path" && ! -L "$path" ]] || { echo "Missing or unreadable $file" >&2; exit 2; }
 done

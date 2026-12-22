@@ -1,72 +1,73 @@
 # From rehearsal to finished film
 
-**English** · [한국어](workflow.ko.md) · [README](../README.md) · [Models and skills](models-and-skills.md) · [Visual direction](visual-direction.md)
+**English** · [한국어](workflow.ko.md) · [README](../README.md) · [How a picture is built](visual-direction.md)
 
-A guitarist looks across the room. The drummer answers. Do we hold the glance or cut to the sticks? A marks the two moments. B and C propose different ways to show them. C cuts the film. D and E see it without the proposals.
+One director makes the whole film: concept, framing, graphics, renders and revisions. You watch and answer **three times: after the first song, after the whole film and after the master.** Nothing moves past one of these points without your answer.
 
-![Optional indexing, analysis, two independent proposals, editing, two independent reviews and delivery](workflow.svg)
+![The coordinator prepares the recordings and the ears listen to every song. The director makes the first song and you watch it. The director makes the remaining songs, the coordinator joins them, an audience watches once and the director fixes what it found. When you approve the whole film, the coordinator renders it at 1080p and you watch the master.](workflow.svg)
 
-[Full size](workflow.svg) · [HTML](workflow.html) · [Architecture](architecture.svg)
+[Full size](workflow.svg) · [PNG](workflow.png) · [HTML](workflow.html)
 
-## How instructions reach a session
+## Who does what?
 
-[Install the global skill](../README.md#set-up-a-mac) first. C uses its [role guides](https://github.com/soom-kang/ensemble-flow/tree/main/references/) and [dispatcher](https://github.com/soom-kang/ensemble-flow/blob/main/scripts/dispatch.sh) from the video project root. A Run path outside the selected project stops dispatch.
+| Role | Model and effort | Job |
+|---|---|---|
+| Coordinator | `gpt-6.3-astra` · `xhigh` | Prepares the material, shows you previews and delivers. Makes no creative decisions. |
+| Ears | `gemini-4-neon` · `high` | Listens to every song and writes the music map. |
+| Director | `claude-opus-5-6` or `gpt-6.3-astra` · `xhigh` | Concept, camera, graphics, code, renders and revisions. |
+| Audience | The model that did not direct · `high` | Watches the whole-film preview once with fresh eyes. |
 
-The global skill sets the sequence, models and effort. The [project bindings](../style/SKILL_BINDINGS.md) specify which guides a role may consult. Each **packet** names one task, its permitted inputs and its outputs.
+The coordinator is the Codex session where you asked for the film. The other roles start as new sessions in Orca. For a large shoot you can ask `gemini-helium` (`medium`) to mark the performances first.
 
-1. C confirms the session and model and reads `common` and `coordinator`. Missing bindings or a missing, empty or duplicate section among the eight required sections stop the Run.
-2. The dispatcher adds shared limits and one role section per worker. H receives `ingest`, A receives `analysis` and B receives `opus`.
-3. C locks a candidate and loads both `creative` and `editorial` before requesting parallel reviews. D and E choose their own samples from that cut.
+**If no director has been chosen yet,** both directors make the same song for one hour each without seeing the other's work. You choose 1 or 2 without knowing who made it, and that model directs the film.
 
-## Session map
+## What does each step leave behind?
 
-A Run covers one production. C stays in the same session through delivery. H joins only for requested bulk indexing. Effort is the reasoning setting assigned by Ensemble Flow.
+One production is called a **Run**. Its files are in `work/ensemble-flow/<run-id>/`. Paths in the table start there, except the one in `output/`.
 
-| Session | Role | Orca agent | Model ID | Effort |
-|---|---|---|---|---|
-| C | Direct, edit and deliver | Codex | `gpt-6.3-astra` | `xhigh` |
-| H | Index footage on request | Antigravity | `gemini-helium` | `medium` |
-| A | Analyze performances and references | Antigravity | `gemini-4-neon` | `high` |
-| B | Propose a story and flag omissions | Claude | `claude-opus-5-6` | `xhigh` |
-| D | Review the viewing experience | Claude | `claude-opus-5-6` | `high` |
-| E | Review timing and framing | Codex | `gpt-6.3-astra` | `high` |
+| Step | What happens | Files |
+|---|---|---|
+| 1. Listen | The coordinator records your request and credits and divides the songs. The ears write down the form, solos, trades and moments worth directing, such as a laugh. | `brief.md`, `songs.json`, `players.json`, `music/S001.json` |
+| 2. First song | The director finishes one song and you watch it. | `film/<song>/renders/720.mp4`, or `first-song/1.mp4` and `2.mp4` when two directors made it |
+| 3. Whole film at 720p | The director makes the remaining songs and the coordinator joins them. | `film/concept.md`, `film/S001/`, `previews/p01/` |
+| 4. Watching the film | The audience lists defects and the three flattest places, and the director makes repairs. Then you watch. | `review.md`, `previews/p02/`, `approval.json` |
+| 5. 1080p master | The coordinator renders exactly what you approved and compares it with the preview. | `master.mp4` and `chapters.txt` in `output/ensemble-flow/<run-id>/` |
 
-B and D share a model, as do C and E. B works at `xhigh` to propose the story and flag omissions before rendering. D works at `high` and sees only the locked cut materials. Fresh sessions keep reviewers from filling in missing clues with knowledge of the edit. They share the workspace but must leave proposals and each other’s reports closed.
+If the ears cannot hear the recording, the coordinator listens instead. If neither can hear, production stops and you are told. The map is never filled in by guessing.
 
-This table covers video Runs only. The [system architecture](../README.md#system-architecture) shows how the sessions connect.
+On a 13-song, 61-minute film the first song took 25–40 minutes, the other 12 songs 47 minutes, the audience 11 minutes and the repairs after it 40 minutes. Rendering every song at 1080p takes about 17 minutes and needs about 22 GB of free disk space. The time for each command is in the [workshop guide](../workshop/README.md#명령) (Korean).
 
-## Handoffs
+## What happens to your comments?
 
-[Start an edit](../README.md#start-an-edit). Working paths below are relative to `work/ensemble-flow/<run-id>/`. Consult the [27 skills](models-and-skills.md) only for the decisions that need them.
+- The director receives your words unedited, not a summary.
+- Only the songs you comment on are made again, and you see them in a new numbered preview. There is no limit on rounds.
+- Your words are kept with their date in [style/DIRECTION.md](../style/DIRECTION.md). A comment about one film does not become a rule for the next.
 
-| Stage | Decision | Typical tools | Handoff |
-|---|---|---|---|
-| 01 Prepare | C records sources, credits, direction and output requirements. | `ensemble-flow`, `orca-cli`, `orchestration` | `brief.md` |
-| 01 Optional | H marks speech and music boundaries before A starts. | `ffmpeg-skill` | `ingest.tsv` |
-| 02 Analyze | A records lead changes, replies, glances, occlusions and references. | `watch`, `beat-sync-editing`, `music-to-video`, `taste-distillation`, MLX Whisper | `analysis/index.md`, song files such as `analysis/S001.tsv`, `analysis/references.md` |
-| 03 Propose | B chooses when to reveal a reaction. | `video-editing`, `beat-sync-editing` | `direction/opus.md` |
-| 03 Propose | C chooses framing and movement from the [manifest](../style/shotcraft-manifest.json) and saves the proposal before opening B’s. | `beat-sync-editing`, `remotion-markup`, `video-shotcraft` | `direction/astra.md` |
-| 04 Combine | C records the card, style, file, engine and alternative in `origin`. B flags up to three omissions once. C records decisions. | `ensemble-flow` | `direction/edit.tsv`, `direction/objections.md` |
-| 04 Edit | C cuts picture, adds [graphics](visual-direction.md#type-on-the-first-hit) and captions, and syncs original sound. | `ffmpeg-skill`, `remotion-best-practices`, `remotion-markup`, `remotion-captions` | `cut/v01/` with `candidate.mp4`, `timeline.tsv`, `review.md`, `frames/` and `chapters.txt` |
-| 05 Review | D finds distractions and repeated effects. | Assigned cut materials only | `review/v01/creative.md` |
-| 05 Review | E inspects phrase endings, hands, instruments and chapter starts. | Read-only FFprobe if needed | `review/v01/editorial.md` |
-| 06 Deliver | C aligns song starts with the locked film. | FFmpeg, Remotion, `yt-chapters` | `master.mp4`, `chapters.txt` |
+The audience watches only once. The director fixes the defects and decides which suggestions to take. The audience works from [one page](../style/VISUAL_QA.md).
 
-## Follow-ups and retries
+## What does your approval start?
 
-A dispatch request alone does not prove completion. C waits for a successful `worker_done` before using the result.
+Approving the whole film includes permission to render it at 1080p. The render starts at once and you are not asked again. It refuses to start if any song, its order or its contents differ from the preview you approved.
 
-A **follow-up** adds a question to the latest successful Dispatch ID for that role. Its packet uses `common` and `follow`. B sees only the brief, B’s proposal and the edit table for the omissions pass. D and E revisit only the named ranges. No follow-up opens skill files.
+When a defect shows only at 1080p, the repaired song is rendered again at 720p and compared with the approved preview in at least three places. If they look the same, the reason and the compared times are recorded and you are told at delivery. If they differ, or it is hard to tell, you see a new preview.
 
-A **retry** requires confirmed failure. C matches the Run, task, model and effort, resolves the cause and uses the still-valid packet once if Orca permits. Successful work stays intact.
+The master stays on this Mac. Nothing is published automatically.
 
-## Who reviews a revision?
+## What does each repository decide?
 
-C groups notes by final timestamp and uses `timeline.tsv` to trace a missing attack back to the source. One clear observation is enough to warrant a fix. Keep earlier versions.
+| | [ensemble-flow](https://github.com/soom-kang/ensemble-flow) | Ensemble Me |
+|---|---|---|
+| Decides | Roles, models, order and when you are asked | Fixed rules, direction, tools and materials |
+| Main files | `SKILL.md`, `references/`, `scripts/dispatch.sh` | [AGENTS.md](../AGENTS.md), [style/DIRECTION.md](../style/DIRECTION.md), [workshop/](../workshop/README.md) |
 
-- E checks occlusion, framing, motion, readability, color continuity, timing, chapters and sync. D checks pacing, humor, reactions and reveals. Use both for overlapping or uncertain changes.
-- C checks every attempt. Only a typo preserving meaning, length and layout can skip both reviewers. Disclose that choice.
+When the coordinator runs `dispatch.sh`, a new session receives the instructions for its role and its working folder. No list says which skills to read. The director picks from the installed skills and references when they help.
 
-Keep each render under `cut/<V>/attempts/<attempt>/`. [Lock one attempt](../style/VISUAL_QA.md#production-and-lock) before review. If C proves a launch never occurred or a message was never sent, follow the installed recovery procedure once for only that role or key (`recover-start` or `recover-follow`). Stop if uncertain.
+## How do you resume?
 
-The normal revision limit is `v03`. If a serious defect remains, C identifies the candidate and issue and withholds the master. Approved files go to `output/ensemble-flow/<run-id>/`. Publication is separate.
+Give the Run ID to the session where you asked for the film.
+
+```text
+$ensemble-flow Resume Run <run-id>
+```
+
+The coordinator uses only results that were reported complete (`worker_done`). A task that is confirmed to have failed is requested once more after its cause is fixed. Runs made with ensemble-flow 1.x are finished and are not resumed.

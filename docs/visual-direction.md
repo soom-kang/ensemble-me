@@ -1,76 +1,67 @@
-# Let the performance guide the frame
+# How a picture is built
 
-**English** · [한국어](visual-direction.ko.md) · [README](../README.md) · [Workflow](workflow.md) · [Models and skills](models-and-skills.md)
+**English** · [한국어](visual-direction.ko.md) · [README](../README.md) · [How a film is made](workflow.md)
 
-The guitarist holds a note and looks at the drummer. A punch-in now would lose the exchange. **Hold both faces until the glance ends, then follow the sticks on the reply.** Another take of the same song may have no glance at all.
+A rehearsal shot with one fixed camera becomes a film where American animation and comic books meet modern motion graphics and music-video editing. **The director decides the framing, color, type and density for each song.** This guide shows what the director can use. It is not a list to follow. What the user wants is in [style/DIRECTION.md](../style/DIRECTION.md), in the user's own words (Korean).
 
-![From the glance to an overlay on the first hit, followed by review](visual-direction.svg)
+![From the original frame, the camera chooses what to show, panels divide and color it, large type goes behind the player, the cut-out player returns on top and a sound effect lands in front. The director tries one frame, a short passage and then a whole song.](visual-direction.svg)
 
-[Full size](visual-direction.svg) · [HTML](visual-direction.html)
+[Full size](visual-direction.svg) · [PNG](visual-direction.png) · [HTML](visual-direction.html)
 
-## Set the direction
+## How does one picture stack up?
 
-1. C reads the [style guide](../style/STYLE_GUIDE.md) and [reference playbook](../style/REFERENCE_PLAYBOOK.md). Apply the request first, then project taste, then global defaults. Record exceptions in `brief.md`. Preserve approved choices on resume.
-2. B and C independently respond to A’s observations. C compares the proposals and records the cue, variation for this song and repetition to avoid in `direction/edit.tsv`.
-3. C uses the [visual checklist](../style/VISUAL_QA.md) before review and after changes. Give D and E neutral questions and output conditions in `review.md`.
+The director writes the times and pictures of each song in one plan file, `plan.json`. The engine composites them in this order.
 
-## Four ways to use one camera
-
-The times below belong to the references. Find an equivalent gesture in the actual performance.
-
-| Reference | Cue | Single-camera adaptation |
+| Order | In the plan | What it can do |
 |---|---|---|
-| *Feels Like Forever* · 00:05–02:18 | Players enter one at a time. | Reveal simultaneous crops in sequence. Reduce to two panels or move within one frame if hands become too small. |
-| *Give Me Something* · 00:57–01:51 | The bass repeats a riff. | Drift from bass to drums and widen on the last hit. A crop cannot recover a hidden hand. |
-| *LAX* · 00:51–01:02 | A horn sustains a note. | Rotate circular type on an empty wall. Shrink it clear of hands and remove it on the breath. |
-| *Time Traveler* · 00:12–00:15 | A glance precedes a reply. | Flash pixel type and an arrow beside the expression. Clear them before the next entrance. |
+| 1. Camera | `view` | Choose a part of the original frame and move across it by panning, zooming or rotating. |
+| 2. Panels and color | `panels`, `grade` | Open polygon panels one by one and change their shape. Each panel can have its own framing and color. |
+| 3. Graphics behind | `depth: behind` in `layers` | Put large words or drawings behind a player. |
+| 4. Player | `who` in `layers` | Lay the cut-out player back over those graphics. |
+| 5. Graphics in front | `layers` | Sound effects, speech balloons and titles at the very front. |
 
-Keep reference footage and audio out of the film. Reuse observations only when video ID, relative path, size, UTC modification time and analysis purpose match and the evidence survives. Disclose unavailable references and work from observed performance cues.
+Camera shake, new colors and transitions, and comic lines or halftone dots over the whole picture are written as code in the song's `look.h`. Anything the engine lacks is added the same way. Every field is in the [workshop guide](../workshop/README.md#계획-파일) (Korean).
 
-## A split screen for the reply
+Live picture always shows the same instant as the sound. The sound and its speed never change, and stills are used only as graphics that read as print.
 
-![Hold the glance, show simultaneous guitar and drum crops, then return to the ensemble.](shotcraft.svg)
+## How does it follow the music?
 
-[Full size](shotcraft.svg) · [HTML](shotcraft.html) · [Source index](shotcraft.md)
+The music map written by the ears holds the form, the striking moments, the beats and the hits of each instrument with their times. The director connects them to graphics and camera.
 
-C looks up `panel-grid-moves` and `comic-panel-split` together in the [manifest](../style/shotcraft-manifest.json). The [card](../.agents/skills/video-shotcraft/references/shots/rhythm/panel-grid-moves.md) leads to [ComicPanelSplit](../.agents/skills/video-shotcraft/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx). Reduce its three successive panels to two. Show both hands while the guitar decay overlaps the first drum hit. Stay wide if hands are hidden or too small.
+- **One for each hit** · `onHits` hands out letters or pieces to the drum hits, one at a time.
+- **As strong as the sound** · `accent` and `s.pulse("drums")` make type grow or the camera shake more on a harder hit.
+- **An answer to a moment** · A panel opens or a joke lands on a stop or laugh in the map, or on a glance found in the picture.
 
-## Type on the first hit
+HEAD IN and HEAD OUT show the energy of the whole band. A SOLO shows one person's face, hands and instrument. How they are shown changes with the song. The director asks one question of each: **what can be seen only in this song?**
 
-The [five OpenMontage skills](models-and-skills.md#five-openmontage-skills) address five decisions in this shot.
+## Try it, watch it, change it
 
-| Moment | Guide | Direction |
+A short passage takes seconds to see again, so a bold idea can be tried and thrown away. Put `.venv/bin/python workshop/workshop.py` before each command.
+
+| Question | Command | Time |
 |---|---|---|
-| Eye contact | `openmontage-cinematic` | B keeps the reaction. C frames both faces. |
-| Guitar decay | `openmontage-video-editing` | B leaves the rest. C protects the tail and the attack. |
-| Text placement | `openmontage-enhancement-strategy` | B leaves the glance clear. C finds empty wall beyond the stick path. |
-| Drum reply | `openmontage-animation-pipeline` | C shows `YOUR TURN!` on the first hit and removes it before the next entrance. |
-| Before compositing | `openmontage-color-grading` | C compares skin and cymbal color. Reduce the grade if cymbal texture disappears. |
+| Does this moment look right? | `still <song folder> --at 12.4` | 1–5 s |
+| Does the type jump on the hit? | `still <song folder> --strip 12.4:13.4:12` | 1–5 s |
+| Does a graphic cover a face in the next cut? | `still <song folder> --layers` | About 30 s per song |
+| How does it play with the sound? | `render <song folder> --size 360 --from 60 --to 75` | 3–5 s |
+| Does the whole song hold together? | `render <song folder>` | About 1–2 min |
 
-Use Remotion’s `PixelCallout` for a short label and arrow or `CircularType` on a sustained note. For staggered letters, consult Shotcraft or cached registry metadata. Move, delay or omit a distracting label.
+Previews and the master come from the same plan and differ only in size. Small type and the edges of a player can be checked early with `still --size 1080`.
 
-C records the cue, skills, effect source, engine, alternative and rationale in `direction/edit.tsv` under `origin`. Put masks and proxies in fresh `cut/<V>/work/<method>/` paths and renders under that version’s `renders/`. Skip methods that overwrite existing work.
+## Type behind a player
 
-[Prepare Chrome and optional HyperFrames 0.10.58](../README.md#choose-optional-tools) before production. B-1 passes only local graphics code, authorized fonts and layer-relative time to HyperFrames. It returns a silent, transparent straight-alpha PNG sequence at a fixed rate, starting at zero. C retains picture and sound. Use Remotion if offline isolation or telemetry suppression is uncertain.
+Players are cut out with the person segmentation built into macOS. It looks for people, so a thin tube of an instrument may break or an object behind it may stick to the player.
 
-Grade once before graphics. Do not stack LUTs. For each final presentation time `t` in `[start,end)`, take overlay frame `floor((t-start)*fps)`. Keep original timing and sound across frame rate changes. See the [overlay contract in Korean](../style/OVERLAYS.md).
+1. Run `cutout <song folder> --at 3 4.5` to see the original and the cut-out side by side, enlarged.
+2. Repair a small defect in the plan's `mend` by marking the lines to keep and the areas to remove. The repair follows the instrument as it moves.
+3. If it cannot be repaired, put the graphic in front of the player or choose another idea.
 
-## Watch the first cut
+List everyone who should stand in front of the type in `who`. Anyone left out is covered. The framings that work for each player are in the [cutout notes](../workshop/README.md#인물-분리) (Korean).
 
-| Focus | What to look for |
-|---|---|
-| Sound | Listen from the pickup through the final decay. Keep rests, levels and speed. |
-| Hands and faces | Show fingers, sticks and valves. Widen when reactions matter. |
-| Blue Jazz | Compare the original frame with strengths 0.5 and 1. Keep cool shadows without gray skin or lost brass and dark wood texture. |
-| Frame rate | Start at 24 fps. Consider 30 for moves or 60 for fast hands when supported. Keep 60000/1001 for suitable 59.94 footage. Never interpolate. |
-| Words | Distinguish editorial text from speech. Translate confirmed Korean dialogue into English and omit uncertain words. |
+## Materials are a starting point
 
-Stop and establish capture settings if [Blue Jazz](../style/presets/blue_jazz.py) cannot identify the source color information. Pass every shared cue, including later sequences, to `defineGraphics` at module load before `registerRoot`.
+The [materials](../workshop/materials/README.md) include type, comic and retro graphics, television lettering, moving windows, whole-picture effects and transitions. Use one as it is, copy it into the film folder and change it, or ignore it and draw something new. **Making graphics that are not in the materials is the default.**
 
-## Use review notes
+When a film is finished the director suggests materials worth keeping, and only the ones the user chooses stay in `workshop/`.
 
-C links only current frame sheets and includes final timestamps and output conditions. Withhold the brief, proposals and suggested samples. Ask D where attention shifted or wandered. Ask E whether the stick was visible at contact and whether each chapter begins with the music. Both report final timestamps and any gaps in coverage.
-
-Move an arrow that covers a hand. If transition timing changes, follow the [revision rules](workflow.md#who-reviews-a-revision). Carry a choice into project defaults only when it generalizes and the user agrees.
-
-Watch from before each effect until after it clears. Check for dark fringes, audible hits that miss the stick and motion that stutters at a rate change. The user evaluates the film directly. B-2 requires separate approval.
+For more ideas, look through the [reference notes](../style/REFERENCE_PLAYBOOK.md), the [Shotcraft list](../style/shotcraft-manifest.json) and the [installed skills](../.agents/skills/). Pictures and sound from the references never go into the film.

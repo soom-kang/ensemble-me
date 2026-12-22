@@ -1,0 +1,18 @@
+{
+ "Impact": "Impact",
+ "Rockwell": "Rockwell-Bold",
+ "RockwellItalic": "Rockwell-BoldItalic",
+ "ArialBlack": "Arial-Black",
+ "Futura": "Futura-CondensedExtraBold",
+ "Phosphate": "Phosphate-Solid",
+ "PhosphateInline": "Phosphate-Inline",
+ "Chalk": "Chalkduster",
+ "Marker": "MarkerFelt-Wide",
+ "Sign": "SignPainter-HouseScript",
+ "Brush": "BrushScriptMT",
+ "Typewriter": "AmericanTypewriter-Bold",
+ "Copperplate": "Copperplate-Bold",
+ "Din": "DINCondensed-Bold",
+ "Bodoni": "BodoniSvtyTwoITCTT-Bold",
+ "Comic": "ComicSansMS-Bold"
+}

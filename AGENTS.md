@@ -1,66 +1,53 @@
 # Ensemble Me
 
-Do not create or run verification scripts, automated tests or test fixtures in this project. The user tests rendered deliverables directly. Keep editorial review separate from user acceptance.
+합주 영상 제작실이다. **시스템은 감독의 가능성을 넓히는 데 쓴다.** 연출은 `/ensemble-flow`의 감독이 정하고, 완성 여부는 사용자가 정한다.
 
-When the user requests an edit with `$ensemble-flow` or `/ensemble-flow`, even with just today’s lineup, session C follows the global `ensemble-flow` skill and its Orca guides. If you received a Task and Dispatch, follow that packet only. Stay within its inputs, outputs and review boundaries. Never launch a second flow.
+## 고정 규칙
 
-## Project style for a new edit
+1. `input/`, `references/`, 이전 컷(`output/`, 지난 Run)을 수정하거나 지우지 않는다.
+2. 원음과 음량, 연주 속도를 바꾸지 않는다. 연주로 보이는 화면은 그 순간의 소리와 맞춘다. 정지 화면과 잔상은 인쇄물처럼 보이는 그래픽으로만 쓴다. 곡 처음과 끝의 짧은 페이드, 촬영 파일이 나뉜 지점의 이음 처리는 허용한다.
+3. 연주자 이름은 사용자가 준 표기를 그대로 쓴다. 이전 작품의 명단을 가져오지 않는다.
+4. 확인하지 않은 발언, 곡명, 반응을 지어내지 않는다.
+5. 제작 중에는 설치, 다운로드, 외부 전송을 하지 않는다. 배정된 AI 모델이 작업에 필요한 화면과 소리 조각을 읽는 것은 허용한다. 게시는 사용자가 따로 승인한다.
+6. 테스트, 검증 스크립트, 시험용 자료를 만들지 않는다. 사용자가 결과를 직접 본다. 렌더 명령에 내장된 확인은 렌더의 일부다.
 
-Before writing the brief for every new edit, C reads [the style guide](style/STYLE_GUIDE.md), all four guides listed there and the [reference playbook](style/REFERENCE_PLAYBOOK.md). If any required guide is missing, report its path and stop before dispatch. Apply the current user request first, then project taste, then global visual defaults. Carry the concrete choices and exceptions into the brief for A and B. Keep the proposals independent. Record the musical cue, this film's variation and repetition to avoid when combining direction. For common graphics, pass the complete cue list to defineGraphics at module load before registerRoot, including cues inside later Sequences. Use [visual QA](style/VISUAL_QA.md) before review and after changes. Put neutral questions and output conditions in the cut's review.md. Never expand a worker's packet or give reviewers direction files.
+그 밖의 색, 구도, 글자, 효과, 밀도, 컷 길이는 감독이 정한다. 사용자의 의견은 규칙으로 바꾸지 말고 [연출 방향](style/DIRECTION.md)에 날짜와 함께 그대로 적는다. 고정 규칙은 사용자가 요청할 때만 추가한다.
 
-For a new edit, adapt the installed skill’s `references/brief.md` into `work/ensemble-flow/<run-id>/brief.md`. A short request activates the same defaults as a full brief. Accept natural language instrument–credit pairs in any order. Preserve supplied spelling and literal GUEST. Resolve missing or ambiguous pairs and unsupported display names before assigning credits under style/TYPOGRAPHY.md. Never import a previous lineup. On resume keep the Run’s approved brief unless the user changes it.
+## 역할
 
-Before dispatching A, C records this session’s credits, all numbered input MP4s, authorized photos and their purpose, selection and visual decisions, reference inventory and cache eligibility from the playbook, output and exceptions. Resolve any omissions before dispatch. Default to one chronological long-form YouTube film with original sound and copy-ready song starts. C checks the cut before independent review by D (viewing) and E (timing and framing), then follows the installed skill’s `references/finish.md` for revisions and delivery. Check `chapters.txt` against the selected master’s timeline, one timestamp and title per line, starting at 00:00. Label a separate opening when needed. Report unresolved serious defects as blockers.
+`$ensemble-flow`나 `/ensemble-flow`로 제작을 요청받으면 진행 담당이 되어 전역 `ensemble-flow` 스킬(2.0 이상)을 따른다. Task와 Dispatch를 받았다면 그 요청만 수행하고 다른 제작을 시작하지 않는다.
 
-## Project skill bindings
+| 역할 | 읽을 것 |
+|---|---|
+| 진행 | 전역 스킬, 이 문서 |
+| 귀 | 배정받은 요청 |
+| 감독 | [연출 방향](style/DIRECTION.md), [제작실 사용법](workshop/README.md), [재료](workshop/materials/README.md). [레퍼런스 메모](style/REFERENCE_PLAYBOOK.md)와 설치된 스킬은 원할 때 |
+| 관객 | [관객 검수](style/VISUAL_QA.md) |
 
-<!-- ensemble-flow: require-bindings -->
+사용자 확인은 첫 곡, 전편, 최종본에서 한 번씩 받는다. 미리보기는 720p이고 **1080p 전편은 사용자가 전편 미리보기를 승인한 뒤에만 렌더한다.** 전편 승인은 1080p 렌더 승인을 포함한다.
 
-Ensemble Flow requires [style/SKILL_BINDINGS.md](style/SKILL_BINDINGS.md) and the installed global ensemble-flow with role-aware dispatch. Stop before production if either is unavailable. C reads common and coordinator before preparing the brief and applies them throughout editing and delivery. Workers receive common and their role section inside the packet. Never open the full routing file as a worker. Follow-up packets carry only restricted follow-up guidance.
+## 명령
 
-Use [the overlay contract](style/OVERLAYS.md) in C. Keep the default Remotion workflow. B-2 requires the user to review the rendered result and explicitly approve expansion. Preserve input/, references/ and earlier cuts. Let the performance determine shot lengths and effect choices. Reference weights never set screen time.
-
-## Korean dialogue and captions
-
-A can use `mlx-whisper` to locate speech. C can reuse authorized cues or transcribe a retained exchange when the wording matters. Skip transcription for instrumental passages. Use `watch` with `--engine local --no-whisper` for frames only when the packet permits temporary files.
-
-From the project root, set `WAV` to the analysis clip and `DEST` to an authorized output directory. The command uses Metal and the cached MLX Whisper Large V3 model. If either is unavailable, report the limitation and get permission before switching engines.
-
-```sh
-HF_HUB_OFFLINE=1 .venv/bin/mlx_whisper "$WAV" \
-  --model mlx-community/whisper-large-v3-mlx --language ko \
-  --output-format json --output-dir "$DEST"
-```
-
-Check the words against the recording. Music and silence can produce false transcripts. Use `yt-edit` only within confirmed dialogue. A gap in speech can contain a solo or a musical rest.
-
-A adds the clip offset to recover source time and shares only relevant cues. C maps retained speech through the current cut's `timeline.tsv` and converts it to Remotion `Caption[]` JSON in final milliseconds. Keep editorial comments and instrument titles distinct from spoken words.
-
-## Shared runtime and rendering
-
-Use the installed global skill at ~/.agents/skills/ensemble-flow/. Use tracked remotion/src/graphics/, style/presets/blue_jazz.py and style/overlay.py for production. Reserve work/ for Run data and version-specific compositions. Use installed Google Chrome only. If unavailable, direct the user to https://www.google.com/chrome/ and pause. Prepare dependencies before production.
-
-Run commands from the project root. Use `.venv/bin/python` for Python scripts. Only during pre-Run setup, C may restore missing dependencies with `uv sync --locked` for Python 3.12 and `npm --prefix remotion ci` for Remotion. If setup cannot finish, pause before starting. During a Run, no role installs dependencies.
-
-Preview a source with `SOURCE=02.MP4 npm --prefix remotion run studio`. The default is the lowest numbered MP4 in `input/`. Use `staticFile('02.MP4')` to load it. Read the selected file's name, dimensions, frame rate and frame count from `JSON.parse(process.env.REMOTION_SOURCE!)`.
-
-Before a new Run read the installed SKILL.md, scripts/dispatch.sh and references/finish.md offline. Require role-scoped dispatch with eight unique nonempty project sections, restricted follow, recover-start and recover-follow (or documented equivalents), locked cut paths and impact-based review. Report missing capabilities and pause before Run creation. Finish active Runs before an explicit `bash scripts/install-ensemble-flow.sh` update. Never compare version numbers or fetch during production. Resume only under the original Run contract. Reconcile owner, brief, packet, receipts and locked cut first. If incompatible, stop at the last known successful step and identify the required backup.
-
-For a new cut C sets R to the absolute Run path. Set V to v01, v02 or v03. Allocate a fresh attempt (a01, a02, ...). Stop on any creation error. Never reuse a partial attempt or modify a locked cut.
+프로젝트 루트에서 실행한다. 자세한 사용법은 [workshop/README.md](workshop/README.md)에 있다.
 
 ```sh
-run_id=$(basename "$R")
-V=v01
-attempt=a01
-A="$R/cut/$V/attempts/$attempt"
-mkdir -p "$R/cut/$V/attempts" && mkdir "$A" && mkdir "$A/media" "$A/remotion" "$A/renders"
+.venv/bin/python workshop/workshop.py still <곡 폴더> --at 12.4
+.venv/bin/python workshop/workshop.py render <곡 폴더>
+.venv/bin/python workshop/workshop.py assemble <Run 폴더>
 ```
 
-Follow [production and lock](style/VISUAL_QA.md#production-and-lock) for all used sources before Studio. Keep the composition and its imports in the attempt, starting at `$A/remotion/index.ts`. Use staticFile with the exact staged filename. Choose the registered Composition id as composition. SOURCE, if set, must name a staged file.
+- 그래픽을 Chrome으로 그릴 때는 설치된 Google Chrome만 쓴다. 없으면 https://www.google.com/chrome/ 을 안내하고 멈춘다.
+- HyperFrames는 사용자에게 다시 묻지 않고 **소리 없는 투명 그래픽**에 쓸 수 있다. `node .agents/skills/hyperframes/scripts/plugin-cli.mjs render`와 미리 설치된 0.10.58만 쓰고, 영상·원음·네트워크·`npx`·사용 기록 전송은 쓰지 않는다. 이 조건을 지킬 수 없으면 다른 방법으로 그린다.
+- 대사를 받아 적을 때는 `.venv/bin/mlx_whisper`와 캐시된 `mlx-community/whisper-large-v3-mlx`를 `HF_HUB_OFFLINE=1`로 실행하고, 결과를 소리와 대조한다.
+- 의존성은 제작을 시작하기 전에만 `uv sync --locked`, `npm --prefix remotion ci`로 복구한다.
 
-```sh
-RUN_ID="$run_id" CUT="$V" ATTEMPT="$attempt" npm --prefix remotion run studio
-RUN_ID="$run_id" CUT="$V" ATTEMPT="$attempt" npm --prefix remotion run render -- "$composition"
-```
+## 폴더
 
-Inspect the selected composition in Studio. Require render exit 0 and a new `$A/renders/picture.mp4`. Assemble original audio and lock the five outputs before review. Only legacy Runs that began without ATTEMPT retain the cut-level remotion/index.ts, input/ and renders/picture.mp4 layout.
+| 위치 | 내용 |
+|---|---|
+| `workshop/` | 엔진, 재료, 명령. 제작 중에는 고치지 않고 영화 폴더로 복사해 바꾼다. |
+| `work/ensemble-flow/<run>/` | 작품 하나의 요청, 음악 지도, 영화, 미리보기, 승인 기록 |
+| `work/workshop-dev/` | 엔진 개발용. 납품하지 않는다. |
+| `output/ensemble-flow/<run>/` | 승인 후 만든 `master.mp4`와 `chapters.txt` |
+
+사용자에게 보여 준 미리보기와 최종본은 고치지 않는다. rev.1~rev.3은 끝난 작품이므로 이어서 만들지 않는다.

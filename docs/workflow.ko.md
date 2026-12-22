@@ -1,76 +1,73 @@
 # 합주 영상 한 편이 완성되기까지
 
-[English](workflow.md) · **한국어** · [README](README.ko.md) · [모델과 스킬](models-and-skills.ko.md) · [영상 연출과 스타일](visual-direction.ko.md)
+[English](workflow.md) · **한국어** · [README](README.ko.md) · [장면을 만드는 방법](visual-direction.ko.md)
 
-고정 카메라로 찍은 합주에서 기타가 연주를 마치고 드럼이 응답합니다. 두 사람의 눈맞춤을 조금 더 보여 줄까요? 드러머의 손으로 바로 옮겨 갈까요? Ensemble Flow에서는 **A가 그 순간을 찾고, B와 C가 각자 연출을 제안합니다. C가 편집하면 D와 E가 처음 보는 관객의 입장에서 확인합니다.**
+감독 한 명이 콘셉트와 구도, 그래픽, 렌더링, 수정까지 끝까지 맡습니다. 사용자는 **첫 곡, 전편, 최종본에서 한 번씩** 보고 답합니다. 답을 받기 전에는 다음 단계로 넘어가지 않습니다.
 
-![요청 시 H가 원본을 분류하고, A의 분석을 바탕으로 B와 C가 독립적으로 연출을 제안합니다. C가 두 안을 통합해 편집한 뒤 D와 E의 검수를 거쳐 납품합니다.](workflow.ko.svg)
+![진행이 원본을 준비하고 귀가 전곡을 듣습니다. 감독이 첫 곡을 만들면 사용자가 봅니다. 감독이 나머지 곡을 만들고 진행이 전편을 이어 붙이면 관객이 한 번 보고 감독이 고칩니다. 사용자가 전편을 승인하면 진행이 1080p로 렌더링하고, 사용자가 최종본을 봅니다.](workflow.ko.svg)
 
-[크게 보기](workflow.ko.svg) · [HTML 원본](workflow.ko.html)
+[크게 보기](workflow.ko.svg) · [PNG](workflow.ko.png) · [HTML](workflow.ko.html)
 
-## 작업 지침은 어떻게 전달되나요?
+## 누가 무엇을 하나요?
 
-[전역 스킬 설치 및 업데이트](README.ko.md#새-mac에서-환경-준비하기) · [아키텍처 그림](architecture.ko.svg)
+| 역할 | 모델과 Effort | 하는 일 |
+|---|---|---|
+| 진행 | `gpt-6.3-astra` · `xhigh` | 재료를 준비하고 미리보기를 보여 주고 완성본을 전달합니다. 연출은 정하지 않습니다. |
+| 귀 | `gemini-4-neon` · `high` | 모든 곡을 듣고 음악 지도를 씁니다. |
+| 감독 | `claude-opus-5-6` 또는 `gpt-6.3-astra` · `xhigh` | 콘셉트, 카메라, 그래픽, 코드, 렌더링과 수정을 맡습니다. |
+| 관객 | 감독을 맡지 않은 쪽의 모델 · `high` | 전편 미리보기를 처음 보는 눈으로 한 번 봅니다. |
 
-별도 저장소의 [전역 스킬 원본](https://github.com/soom-kang/ensemble-flow/tree/main/)을 설치하면 C는 설치된 폴더에서 [역할별 지침](https://github.com/soom-kang/ensemble-flow/tree/main/references/)과 [배포 스크립트](https://github.com/soom-kang/ensemble-flow/blob/main/scripts/dispatch.sh)를 찾습니다. 실행 위치는 영상 프로젝트 루트입니다. Run 경로와 현재 프로젝트가 다르면 스크립트가 작업을 보내기 전에 중단합니다.
+진행은 사용자가 제작을 요청한 Codex 세션입니다. 나머지 역할은 Orca에서 새 세션으로 시작합니다. 촬영본이 많아 분류를 요청하면 `gemini-helium`(`medium`)이 연주 구간을 먼저 표시합니다.
 
-전역 `ensemble-flow`가 모델과 Effort, 작업 순서를 정합니다. 프로젝트의 [스킬 배정표](../style/SKILL_BINDINGS.md)는 각 역할이 어떤 판단을 내릴 때 어떤 스킬을 읽을지 정합니다. 작업에 필요한 지침과 읽거나 쓸 수 있는 파일을 묶은 문서를 **작업 패킷**이라고 부릅니다.
+**감독을 아직 고르지 않았다면** 두 감독이 같은 곡을 한 시간씩, 서로의 작업을 보지 않고 만듭니다. 사용자는 누가 만들었는지 모르는 채로 1번과 2번 중 하나를 고르고, 고른 쪽이 그 영화의 감독이 됩니다.
 
-1. C는 프로젝트 루트에서 세션과 모델을 확인하고 배정표의 `common`과 `coordinator`를 읽습니다. 배정표가 없거나 여덟 구역 중 하나라도 빠지거나 중복되거나 비어 있으면 작업을 멈춥니다.
-2. 전역 `scripts/dispatch.sh`는 각 작업 패킷에 공통 제한과 해당 역할의 지침만 덧붙입니다. H는 `ingest`, A는 `analysis`, B는 `opus`를 받습니다.
-3. C가 후보본을 확정하면 D와 E는 각각 `creative`와 `editorial` 지침을 받습니다. 두 지침을 모두 불러온 뒤 병렬로 검수를 요청합니다. 두 사람은 같은 후보본에서 살펴볼 구간을 직접 고릅니다.
+## 단계마다 무엇이 남나요?
 
-[스킬 27개의 사용 조건](models-and-skills.ko.md)과 [B-1 그래픽 합성 사례](visual-direction.ko.md#b-1으로-드럼-응답에-짧은-문구-넣기)는 각 가이드에서 확인할 수 있습니다.
+한 번의 제작을 **Run**이라고 부릅니다. 작업 파일은 `work/ensemble-flow/<run-id>/`에 모으며, 표에서 `output/`을 뺀 경로는 이 폴더를 기준으로 합니다.
 
-## 한 모델이 두 번 등장하는 이유
+| 단계 | 하는 일 | 남는 파일 |
+|---|---|---|
+| 1. 듣기 | 진행이 요청과 연주자 표기를 정리하고 곡을 나눕니다. 귀는 형식, 솔로, 주고받는 구간과 웃음처럼 연출에 쓸 순간을 적습니다. | `brief.md`, `songs.json`, `players.json`, `music/S001.json` |
+| 2. 첫 곡 | 감독이 한 곡을 끝까지 완성하고 사용자가 봅니다. | `film/<곡>/renders/720.mp4`. 두 감독이 만들었다면 `first-song/1.mp4`와 `2.mp4` |
+| 3. 전편 720p | 감독이 나머지 곡을 만들고 진행이 이어 붙입니다. | `film/concept.md`, `film/S001/`, `previews/p01/` |
+| 4. 전편 확인 | 관객이 결함과 가장 밋밋한 세 곳을 적고 감독이 고칩니다. 그다음 사용자가 봅니다. | `review.md`, `previews/p02/`, `approval.json` |
+| 5. 1080p 최종본 | 진행이 승인받은 내용 그대로 렌더링하고 미리보기와 비교합니다. | `output/ensemble-flow/<run-id>/`의 `master.mp4`, `chapters.txt` |
 
-한 편의 제작 작업을 Run이라고 부릅니다. 아래는 전역 `ensemble-flow`의 배정표입니다. Effort는 각 세션에 지정한 추론 강도입니다. C는 처음부터 납품까지 같은 세션을 유지합니다. H는 대량 분류를 요청할 때만 참여합니다.
+귀가 소리를 듣지 못하면 진행이 대신 듣습니다. 둘 다 듣지 못하면 제작을 멈추고 알립니다. 추측으로 지도를 채우지 않습니다.
 
-| 세션 | 역할 | Orca Agent | Model ID | Effort |
-|---|---|---|---|---|
-| C | 제작 총괄, 연출, 편집, 납품 | Codex | `gpt-6.3-astra` | `xhigh` |
-| H | 대량 촬영분 분류 | Antigravity | `gemini-helium` | `medium` |
-| A | 연주와 레퍼런스 분석 | Antigravity | `gemini-4-neon` | `high` |
-| B | 이야기 제안과 누락 검토 | Claude | `claude-opus-5-6` | `xhigh` |
-| D | 시청 경험 검수 | Claude | `claude-opus-5-6` | `high` |
-| E | 타이밍과 구도 검수 | Codex | `gpt-6.3-astra` | `high` |
+13곡, 61분짜리 작품에서는 첫 곡에 25~40분, 나머지 12곡에 47분, 관객 검수에 11분, 검수 뒤 수정에 40분이 걸렸습니다. 1080p 전곡 렌더링은 약 17분이고 디스크 여유가 약 22GB 필요합니다. 명령별 시간은 [제작실 사용법](../workshop/README.md#명령)에 있습니다.
 
-B와 D는 Opus를, C와 E는 Astra를 씁니다. B는 `xhigh`로 이야기를 제안하고 렌더링 전에 누락을 한 번 짚습니다. D는 `high`로 확정한 편집본의 검수 자료만 봅니다. D와 E는 각각 새 세션에서 같은 편집본을 검토합니다. 연출 의도를 미리 알면 화면에서 놓친 단서를 머릿속으로 채울 수 있기 때문입니다. 두 검수자는 같은 작업 공간을 쓰지만 지시에 따라 연출안과 상대방의 보고서를 열지 않습니다.
+## 의견을 보내면 어떻게 되나요?
 
-이 표는 영상을 만드는 Run에만 적용합니다. 세션이 어떻게 연결되는지는 [시스템 아키텍처](README.ko.md#시스템-아키텍처)에서 확인하세요.
+- 사용자의 말을 요약하지 않고 그대로 감독에게 전달합니다.
+- 의견이 있는 곡만 고치고 새 번호의 미리보기로 다시 보여 줍니다. 횟수에 제한은 없습니다.
+- 의견은 날짜와 함께 [연출 방향](../style/DIRECTION.md)에 원문으로 남깁니다. 한 영화에 대한 의견을 다음 영화의 규칙으로 바꾸지 않습니다.
 
-## 단계마다 무엇을 넘기나요?
+관객 검수는 한 번만 합니다. 결함은 감독이 고치고, 연출 제안을 받아들일지는 감독이 정합니다. 관객이 보는 기준은 [관객 검수](../style/VISUAL_QA.md)에 있습니다.
 
-[제작 요청](README.ko.md#새-합주-영상-편집하기)을 보내면 작업 파일이 `work/ensemble-flow/<run-id>/`에 쌓입니다. 아래 경로는 이 폴더를 기준으로 합니다. 각 세션은 판단에 필요한 스킬만 골라 씁니다.
+## 전편을 승인하면 무엇이 시작되나요?
 
-| 단계 | 담당과 작업 | 대표 스킬과 도구 | 다음 단계에 넘기는 파일 |
-|---|---|---|---|
-| 01 준비 | C가 원본, 크레딧, 연출 요청과 출력 조건을 정리합니다. | `ensemble-flow`, `orca-cli`, `orchestration` | `brief.md` |
-| 01 선택 | H가 연주와 대화의 경계를 표시합니다. 요청했다면 H가 끝난 뒤 A가 시작합니다. | `ffmpeg-skill` | `ingest.tsv` |
-| 02 분석 | A가 곡별로 주도 악기, 응답, 시선과 가림을 기록하고 레퍼런스를 확인합니다. | `watch`, `beat-sync-editing`, `music-to-video`, `taste-distillation`, MLX Whisper | `analysis/index.md`, `analysis/S001.tsv` 등, `analysis/references.md` |
-| 03 독립 연출 | B가 누구의 반응을 언제 보여 줄지 제안합니다. | `video-editing`, `beat-sync-editing` | `direction/opus.md` |
-| 03 독립 연출 | C가 [Manifest](../style/shotcraft-manifest.json)로 카드와 스타일을 찾아 구도와 움직임을 고르고 자신의 안을 저장한 뒤 B의 안을 읽습니다. | `beat-sync-editing`, `remotion-markup`, `video-shotcraft` | `direction/astra.md` |
-| 04 통합 | C가 중심 콘셉트를 고르고 채택한 카드·스타일과 구현 파일명, 엔진, 대안을 `origin`에 적습니다. B가 한 번만 검토해 빠진 아이디어를 최대 세 개 짚으면 C가 반영 여부를 기록합니다. | `ensemble-flow` | `direction/edit.tsv`, `direction/objections.md` |
-| 04 편집 | C가 화면을 자르고 그래픽과 자막을 얹은 뒤 원음에 맞춥니다. | `ffmpeg-skill`, `remotion-best-practices`, `remotion-markup`, `remotion-captions` | `cut/v01/`의 `candidate.mp4`, `timeline.tsv`, `review.md`, `frames/`, `chapters.txt` |
-| 05 독립 검수 | D가 집중이 흐트러지는 지점과 반복 효과를 찾습니다. | 지정된 검수 자료만 사용 | `review/v01/creative.md` |
-| 05 독립 검수 | E가 프레이즈 끝, 손과 악기의 가림, 챕터 시작을 확인합니다. | 필요 시 FFprobe로 시각 확인 | `review/v01/editorial.md` |
-| 06 납품 | C가 수정한 버전의 영상과 곡 시작 시각을 맞춥니다. | FFmpeg, Remotion, `yt-chapters` | `master.mp4`, `chapters.txt` |
+전편 승인은 1080p 렌더링 승인을 포함합니다. 다시 묻지 않고 바로 시작합니다. 곡과 순서, 내용이 승인한 미리보기와 하나라도 다르면 렌더링을 시작하지 않습니다.
 
-## 후속 요청과 재시도는 어떻게 다른가요?
+1080p에서만 보이는 결함을 고쳤다면 그 곡을 720p로 다시 만들어 승인한 미리보기와 세 곳 이상 비교합니다. 같아 보이면 이유와 비교한 시각을 기록하고 전달할 때 알립니다. 달라 보이거나 판단하기 어려우면 새 미리보기를 보여 줍니다.
 
-**후속 요청**은 성공한 작업에 질문을 더하는 절차입니다. C는 해당 역할의 최근 성공한 Dispatch ID로 요청을 보냅니다. 패킷에는 `common`과 `follow`가 붙습니다. B는 제작 요청서와 자신의 제안, 통합 편집표만 보고 누락을 한 번 짚습니다. D와 E는 지정된 수정 구간만 다시 봅니다. 모두 스킬 파일은 열지 않습니다.
+완성본은 이 Mac에만 저장합니다. 자동으로 게시하지 않습니다.
 
-**재시도**는 실패가 확인된 작업에만 적용합니다. C는 Run과 작업, 모델, Effort가 일치하고 기존 패킷도 여전히 유효한지 확인합니다. 원인을 해결한 뒤 Orca가 허용할 때 한 번만 같은 작업을 다시 요청합니다. 이미 성공한 작업은 그대로 둡니다.
+## 두 저장소는 무엇을 나누어 맡나요?
 
-실행 요청 기록만으로 작업 완료를 판단할 수 없습니다. C는 해당 작업의 `worker_done` 성공을 확인한 뒤 결과를 사용합니다.
+| | [ensemble-flow](https://github.com/soom-kang/ensemble-flow) | Ensemble Me |
+|---|---|---|
+| 정하는 것 | 역할과 모델, 순서, 사용자에게 묻는 시점 | 고정 규칙, 연출 방향, 제작 도구와 재료 |
+| 주요 파일 | `SKILL.md`, `references/`, `scripts/dispatch.sh` | [AGENTS.md](../AGENTS.md), [style/DIRECTION.md](../style/DIRECTION.md), [workshop/](../workshop/README.md) |
 
-## 수정하면 누가 다시 보나요?
+진행이 `dispatch.sh`를 실행하면 역할에 맞는 지침과 작업 폴더가 새 세션에 전달됩니다. 어떤 스킬을 읽을지는 정해 주지 않습니다. 감독은 설치된 스킬과 레퍼런스를 필요할 때 골라 봅니다.
 
-C는 두 보고서의 지적을 완성본 시각별로 모읍니다. 예를 들어 드럼의 첫 타격이 잘렸다면 `timeline.tsv`에서 원본 위치를 찾아 확인합니다. 한 사람만 발견해도 근거가 명확하면 고칩니다. 이전 버전은 보존합니다.
+## 중단된 작업은 어떻게 이어 가나요?
 
-- E는 가림, 구도, 움직임, 가독성, 색 연속성, 타이밍, 챕터와 싱크를 확인합니다. D는 호흡, 유머, 반응과 연출 시점을 확인합니다. 영향이 겹치거나 불분명하면 두 사람이 참여합니다.
-- C는 매번 직접 확인합니다. 의미와 길이, 배치가 같은 오탈자만 독립 재검수를 생략할 수 있으며 그 사실을 알립니다.
+처음 제작을 요청한 세션에 Run ID를 알려 주세요.
 
-각 렌더링은 `cut/<V>/attempts/<attempt>/`에 보존하고 [한 시도를 확정](../style/VISUAL_QA.md#production-and-lock)한 뒤 검수합니다. C가 작업 미생성 또는 미전송을 입증한 경우에만 전역 지침에 따라 해당 역할이나 키를 한 번 복구합니다(`recover-start`, `recover-follow`). 불명확하면 중단합니다.
+```text
+$ensemble-flow Resume Run <run-id>
+```
 
-기본 수정은 `v03`에서 마칩니다. 중대한 결함이 남으면 후보 파일과 문제를 알리고 마스터 확정을 보류합니다. 확정본은 `output/ensemble-flow/<run-id>/`에 저장합니다. 온라인 게시까지 자동으로 진행하지 않습니다.
+진행은 완료 보고(`worker_done`)를 받은 작업의 결과만 씁니다. 실패를 확인한 작업은 원인을 해결한 뒤 한 번만 다시 요청합니다. ensemble-flow 1.x로 만든 Run은 끝난 작품이므로 이어서 만들지 않습니다.

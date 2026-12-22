@@ -3,7 +3,7 @@ name: hyperframes
 description: Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.
 ---
 
-**Ensemble Me policy** — Use only node .agents/skills/hyperframes/scripts/plugin-cli.mjs render for offline silent transparent B-1 layers. Otherwise use Remotion. Treat examples below as background. No npx, setup, external requests, login, usage lookup or telemetry.
+**Ensemble Me policy** — Use only node .agents/skills/hyperframes/scripts/plugin-cli.mjs render for offline silent transparent layers. Otherwise draw it another way, as AGENTS.md says. Treat examples below as background. No npx, setup, external requests, login, usage lookup or telemetry.
 
 # HyperFrames
 
