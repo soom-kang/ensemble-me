@@ -2,7 +2,7 @@
 
 # Ensemble Me
 
-**English** · [한국어](docs/README.ko.md) · [Set up a Mac](#set-up-a-mac) · [MIT](LICENSE)
+**English** · [한국어](docs/README.ko.md) · [Install Ensemble Flow](#install-ensemble-flow) · [Set up a Mac](#set-up-a-mac) · [MIT](LICENSE)
 
 **Ensemble Me is a workshop where an AI director turns a fixed-camera jazz rehearsal into a comic-book music film.** The director decides the camera, panels, type, color and motion graphics. The workshop makes each idea quick to try, watch and change. The original sound and performance speed stay untouched.
 
@@ -29,7 +29,19 @@ The first film made this way starts with two versions of the same song by two di
 | [style/REFERENCE_PLAYBOOK.md](style/REFERENCE_PLAYBOOK.md) | Optional notes on the reference videos |
 | [style/VISUAL_QA.md](style/VISUAL_QA.md) | One page for the first viewer |
 
+## Install Ensemble Flow
+
+With Git and Node.js (including npm and npx) installed, run this command in a terminal before starting a film. If you already have the skill, finish active Runs and back up `~/.agents/skills/ensemble-flow/` first.
+
+```sh
+npx skills add soom-kang/ensemble-flow -g -a codex
+```
+
+Choose **Yes** to install the skill globally for Codex. You can decline the optional `find-skills` offer. Run `npx skills list -g -a codex` and look for `ensemble-flow`. See the [installation guide](https://github.com/soom-kang/ensemble-flow/blob/main/docs/setup.md) for updates and troubleshooting.
+
 The skill and this project are separate copies on your Mac, and updating one does not update the other. New films need both to state support for `Ensemble format 2`: `SKILL.md` in the installed skill and [workshop/README.md](workshop/README.md) here.
+
+The video tools are separate. [Set up your Mac](#set-up-a-mac) before opening a new Codex session in Orca.
 
 ## Start a film
 
@@ -56,7 +68,7 @@ npm --prefix remotion ci
 mkdir -p input references
 ```
 
-Install the global skill from a checkout of ensemble-flow with its `scripts/install.sh`. It backs up the previous copy under `~/.agents/backups/`. Finish active Runs first. Prepare all tools before production, because nothing is installed during a film.
+If you haven't already, [install Ensemble Flow](#install-ensemble-flow). No tools are installed during production.
 
 **Optional tools** · Korean speech needs the cached `mlx-community/whisper-large-v3-mlx` model. HyperFrames 0.10.58 can draw silent transparent graphics. The [bundled skills](.agents/skills/) are there for the director to choose from.
 

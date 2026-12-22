@@ -1,4 +1,3 @@
-// Ensemble Me: accept bundled cut images as well as public file paths.
 // PageCam2D —— 供"真实纹理"类 demo 复用的 2.5D 页面相机。
 // 把整页截图当 3D 平面相机巡游：(cx, cy) 是页面空间对准视口中心 (960,540)
 // 的点，zoom 是放大倍率，可选 rotX/rotY/rotZ/persp 做斜侧机位。
@@ -28,7 +27,7 @@ export type CamKey2D = {
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export const PageCam2D: React.FC<{
-  src: string | { imported: string };
+  src: string; // staticFile 路径（如 textures/live/projects-full.png）
   pageH: number;
   keys: CamKey2D[];
   children?: React.ReactNode;
@@ -78,7 +77,7 @@ export const PageCam2D: React.FC<{
             filter: blur > 0 ? `blur(${blur}px)` : undefined,
           }}
         >
-          <Img src={typeof src === "string" ? staticFile(src) : src.imported} style={{ position: 'absolute', width: 1920, height: pageH }} />
+          <Img src={staticFile(src)} style={{ position: 'absolute', width: 1920, height: pageH }} />
           {children}
         </div>
       </AbsoluteFill>
@@ -107,7 +106,7 @@ export const PageCam2D: React.FC<{
             filter: blur > 0 ? `blur(${blur}px)` : undefined,
           }}
         >
-          <Img src={typeof src === "string" ? staticFile(src) : src.imported} style={{ position: 'absolute', width: 1920, height: pageH }} />
+          <Img src={staticFile(src)} style={{ position: 'absolute', width: 1920, height: pageH }} />
           {children}
         </div>
       </div>

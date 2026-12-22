@@ -2,7 +2,7 @@
 
 # Ensemble Me
 
-[English](../README.md) · **한국어** · [Mac 준비](#mac-준비하기) · [MIT](../LICENSE)
+[English](../README.md) · **한국어** · [Ensemble Flow 설치](#ensemble-flow-설치하기) · [Mac 준비](#mac-준비하기) · [MIT](../LICENSE)
 
 **Ensemble Me는 AI 감독이 고정 카메라로 찍은 재즈 합주를 코믹북 같은 음악 영화로 만드는 제작실입니다.** 카메라와 화면 칸, 글자, 색, 모션그래픽은 감독이 정합니다. 제작실은 떠오른 연출을 바로 시도하고, 보고, 고칠 수 있게 합니다. 원음과 연주 속도는 그대로 둡니다.
 
@@ -29,7 +29,19 @@ Orca에서 전역 스킬 [ensemble-flow](https://github.com/soom-kang/ensemble-f
 | [style/REFERENCE_PLAYBOOK.md](../style/REFERENCE_PLAYBOOK.md) | 레퍼런스 영상에 관한 메모. 원할 때 읽습니다. |
 | [style/VISUAL_QA.md](../style/VISUAL_QA.md) | 처음 보는 관객을 위한 한 쪽 안내 |
 
+## Ensemble Flow 설치하기
+
+Git과 Node.js(npm, npx 포함)를 준비한 뒤 제작을 시작하기 전에 터미널에서 아래 명령을 실행하세요. 기존 설치본이 있다면 진행 중인 Run을 모두 마치고 `~/.agents/skills/ensemble-flow/`를 먼저 백업하세요.
+
+```sh
+npx skills add soom-kang/ensemble-flow -g -a codex
+```
+
+설치 여부를 물으면 **Yes**를 선택하세요. 현재 계정의 모든 프로젝트에서 Codex로 사용할 수 있습니다. 선택 사항인 `find-skills`는 설치하지 않아도 됩니다. `npx skills list -g -a codex`를 실행해 목록에 `ensemble-flow`가 있는지 확인하세요. 업데이트와 문제 해결 방법은 [설치 가이드](https://github.com/soom-kang/ensemble-flow/blob/main/docs/setup.ko.md)에 있습니다.
+
 스킬과 이 프로젝트는 Mac에 따로 저장되며, 한쪽을 업데이트해도 다른 쪽은 바뀌지 않습니다. 새 영화를 만들려면 설치한 스킬의 `SKILL.md`와 이 프로젝트의 [workshop/README.md](../workshop/README.md)에 모두 `Ensemble format 2` 지원 표기가 있어야 합니다.
+
+영상 제작 도구는 별도로 설치합니다. [Mac 준비](#mac-준비하기)를 마친 뒤 Orca에서 새 Codex 세션을 여세요.
 
 ## 영화 시작하기
 
@@ -64,7 +76,7 @@ npm --prefix remotion ci
 mkdir -p input references
 ```
 
-전역 스킬은 ensemble-flow를 내려받은 폴더의 `scripts/install.sh`로 설치합니다. 이전 설치본은 `~/.agents/backups/`에 보관됩니다. 진행 중인 Run을 먼저 마치세요. 제작 중에는 아무것도 설치하지 않으므로 모든 도구를 미리 준비합니다.
+아직 전역 스킬을 설치하지 않았다면 [Ensemble Flow 설치하기](#ensemble-flow-설치하기)를 따라 하세요. 제작 중에는 도구를 설치하지 않습니다.
 
 **선택 도구** · 한국어 대사를 받아 적으려면 캐시된 `mlx-community/whisper-large-v3-mlx` 모델이 필요합니다. HyperFrames 0.10.58로 소리 없는 투명 그래픽을 그릴 수 있습니다. [함께 들어 있는 스킬](../.agents/skills/)은 감독이 필요할 때 골라 씁니다.
 

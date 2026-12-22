@@ -2,6 +2,8 @@
 
 **English** · [한국어](workflow.ko.md) · [README](../README.md) · [How a picture is built](visual-direction.md)
 
+Before your first Run, [install Ensemble Flow with npx](../README.md#install-ensemble-flow) and [set up the video tools](../README.md#set-up-a-mac).
+
 One director makes the whole film: concept, framing, graphics, renders and revisions. You watch and answer **three times: after the first song, after the whole film and after the master.** Nothing moves past one of these points without your answer.
 
 ![The coordinator prepares the recordings and the ears listen to every song. The director makes the first song and you watch it. The director makes the remaining songs, the coordinator joins them, an audience watches once and the director fixes what it found. When you approve the whole film, the coordinator renders it at 1080p and you watch the master.](workflow.svg)
