@@ -31,11 +31,13 @@
 | C | 제작 총괄, 연출, 편집, 납품 | Codex | `gpt-6.3-astra` | `xhigh` |
 | H | 대량 촬영분 분류 | Antigravity | `gemini-helium` | `medium` |
 | A | 연주와 레퍼런스 분석 | Antigravity | `gemini-4-neon` | `high` |
-| B | 이야기 제안과 누락 검토 | Claude | `claude-opus-5-5` | `xhigh` |
-| D | 시청 경험 검수 | Claude | `claude-opus-5-5` | `high` |
+| B | 이야기 제안과 누락 검토 | Claude | `claude-opus-5-6` | `xhigh` |
+| D | 시청 경험 검수 | Claude | `claude-opus-5-6` | `high` |
 | E | 타이밍과 구도 검수 | Codex | `gpt-6.3-astra` | `high` |
 
-B와 D는 Opus를, C와 E는 Astra를 씁니다. D와 E는 각각 새 세션에서 같은 편집본을 검토합니다. 연출 의도를 미리 알면 화면에서 놓친 단서를 머릿속으로 채울 수 있기 때문입니다. 두 검수자는 같은 작업 공간을 쓰지만 지시에 따라 연출안과 상대방의 보고서를 열지 않습니다.
+B와 D는 Opus를, C와 E는 Astra를 씁니다. B는 `xhigh`로 이야기를 제안하고 렌더링 전에 누락을 한 번 짚습니다. D는 `high`로 확정한 편집본의 검수 자료만 봅니다. D와 E는 각각 새 세션에서 같은 편집본을 검토합니다. 연출 의도를 미리 알면 화면에서 놓친 단서를 머릿속으로 채울 수 있기 때문입니다. 두 검수자는 같은 작업 공간을 쓰지만 지시에 따라 연출안과 상대방의 보고서를 열지 않습니다.
+
+이 표는 영상을 만드는 Run에만 적용합니다. 세션이 어떻게 연결되는지는 [시스템 아키텍처](README.ko.md#시스템-아키텍처)에서 확인하세요.
 
 ## 단계마다 무엇을 넘기나요?
 

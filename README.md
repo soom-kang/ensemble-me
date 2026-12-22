@@ -2,19 +2,36 @@
 
 # Ensemble Me
 
-**English** · [한국어](docs/README.ko.md) · [v1.1.2 release](https://github.com/soom-kang/ensemble-me/releases/tag/v1.1.2) · [Mac setup](#set-up-a-mac) · [MIT](LICENSE)
+**English** · [한국어](docs/README.ko.md) · [v1.1.3 release](https://github.com/soom-kang/ensemble-me/releases/tag/v1.1.3) · [Mac setup](#set-up-a-mac) · [MIT](LICENSE)
 
-**Ensemble Me v1.1.2 is an AI editing harness for rehearsal videos.** It turns a single fixed-camera recording into a film and a chapter list. A glance between players can hold a wide shot. A drum reply can bring both hands into a split screen. The edit preserves the original sound and performance speed.
+**Ensemble Me v1.1.3 is an AI editing harness for rehearsal videos.** It turns a single fixed-camera recording into a film and a chapter list. A glance between players can hold a wide shot. A drum reply can bring both hands into a split screen. The edit preserves the original sound and performance speed.
 
 Use it in Orca with the global [ensemble-flow skill](https://github.com/soom-kang/ensemble-flow). The skill assigns models and sequences the work. Ensemble Me supplies the editing rules, 27 project skills and local rendering tools.
 
-![C combines the installed global skill with local role bindings to dispatch work in Orca.](docs/architecture.svg)
+**On this page** · [System architecture](#system-architecture) · [Production guides](#production-guides) · [Start an edit](#start-an-edit) · [Set up a Mac](#set-up-a-mac)
+
+## System architecture
+
+The global skill sets the order, models and effort. This project’s [role bindings](style/SKILL_BINDINGS.md) decide which skills each role may read. C follows both, sends work through the skill’s `dispatch.sh` and renders the film locally.
+
+![C reads the global skill and project bindings, dispatches A, B, D and E, renders locally and delivers after up to three cuts. H joins only on request.](docs/architecture.svg)
+
+[HTML](docs/architecture.html) · [SVG](docs/architecture.svg) · [PNG](docs/architecture.png) · [Session map](docs/workflow.md#session-map)
+
+B and D both use `claude-opus-5-6`. Their jobs and effort differ.
+
+| Session | Effort | Job |
+|---|---|---|
+| B | `xhigh` | Proposes the story, then flags omissions once before rendering |
+| D | `high` | Reviews the locked cut in a fresh session without the proposals |
+
+These assignments apply to new Runs. Resume an existing Run under its original Run contract.
 
 ## Production guides
 
 | Guide | What it covers | Diagram |
 |---|---|---|
-| [Architecture and role bindings](style/SKILL_BINDINGS.md) | How the global skill uses this project | [SVG](docs/architecture.svg) · [HTML](docs/architecture.html) |
+| [Architecture and role bindings](style/SKILL_BINDINGS.md) | How the global skill uses this project | [SVG](docs/architecture.svg) · [HTML](docs/architecture.html) · [PNG](docs/architecture.png) |
 | [Workflow](docs/workflow.md) | Models, effort, handoffs and revisions | [SVG](docs/workflow.svg) · [HTML](docs/workflow.html) |
 | [Models and skills](docs/models-and-skills.md) | When each role can use a skill and why | [SVG](docs/models-and-skills.svg) · [HTML](docs/models-and-skills.html) |
 | [Visual direction](docs/visual-direction.md) | Framing, cuts, color and captions in a live exchange | [SVG](docs/visual-direction.svg) · [HTML](docs/visual-direction.html) |

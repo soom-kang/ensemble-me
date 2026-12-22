@@ -27,11 +27,13 @@ A Run covers one production. C stays in the same session through delivery. H joi
 | C | Direct, edit and deliver | Codex | `gpt-6.3-astra` | `xhigh` |
 | H | Index footage on request | Antigravity | `gemini-helium` | `medium` |
 | A | Analyze performances and references | Antigravity | `gemini-4-neon` | `high` |
-| B | Propose a story and flag omissions | Claude | `claude-opus-5-5` | `xhigh` |
-| D | Review the viewing experience | Claude | `claude-opus-5-5` | `high` |
+| B | Propose a story and flag omissions | Claude | `claude-opus-5-6` | `xhigh` |
+| D | Review the viewing experience | Claude | `claude-opus-5-6` | `high` |
 | E | Review timing and framing | Codex | `gpt-6.3-astra` | `high` |
 
-B and D share a model, as do C and E. Fresh sessions keep reviewers from filling in missing clues with knowledge of the edit. They share the workspace but must leave proposals and each other’s reports closed.
+B and D share a model, as do C and E. B works at `xhigh` to propose the story and flag omissions before rendering. D works at `high` and sees only the locked cut materials. Fresh sessions keep reviewers from filling in missing clues with knowledge of the edit. They share the workspace but must leave proposals and each other’s reports closed.
+
+This table covers video Runs only. The [system architecture](../README.md#system-architecture) shows how the sessions connect.
 
 ## Handoffs
 

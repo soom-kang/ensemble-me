@@ -16,10 +16,10 @@ The [bindings](../style/SKILL_BINDINGS.md) cover **27 project skills**. A skill 
 |---|---|---|---|---:|
 | H · Optional index | Gemini Helium | medium | `ingest` | 1 |
 | A · Analysis | Gemini 4 Neon | high | `analysis` | 6 |
-| B · Story | Claude Opus 5.5 | xhigh | `opus` | 5 |
+| B · Story | Claude Opus 5.6 | xhigh | `opus` | 5 |
 | C · Framing | GPT-6.3 Astra | xhigh | `coordinator` | 5 |
 | C · Integration to delivery | GPT-6.3 Astra | xhigh | `coordinator` | 18 |
-| D · Viewing | Claude Opus 5.5 | high | `creative` | 0 |
+| D · Viewing | Claude Opus 5.6 | high | `creative` | 0 |
 | E · Timing and framing | GPT-6.3 Astra | high | `editorial` | 0 |
 
 H reads `probe.py` output and writes only `ingest.tsv`. Unclear boundaries go to A. A can use `watch --engine local --no-whisper` and keep intermediates under `analysis/evidence/<method>/`. If the tool cannot stay there, A reports only what local playback reveals.

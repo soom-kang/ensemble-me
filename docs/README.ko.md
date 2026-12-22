@@ -2,19 +2,36 @@
 
 # Ensemble Me
 
-[English](../README.md) · **한국어** · [v1.1.2 릴리즈](https://github.com/soom-kang/ensemble-me/releases/tag/v1.1.2) · [설치와 업데이트](#새-mac에서-환경-준비하기) · [MIT](../LICENSE)
+[English](../README.md) · **한국어** · [v1.1.3 릴리즈](https://github.com/soom-kang/ensemble-me/releases/tag/v1.1.3) · [설치와 업데이트](#새-mac에서-환경-준비하기) · [MIT](../LICENSE)
 
-**Ensemble Me v1.1.2은 AI로 합주 영상을 편집하는 하네스입니다.** 고정 카메라 한 대로 촬영한 재즈 합주에서 연주자의 눈맞춤과 악기 간 응답을 찾아 구도와 컷을 정합니다. 연주 속도와 원음은 그대로 유지합니다.
+**Ensemble Me v1.1.3은 AI로 합주 영상을 편집하는 하네스입니다.** 고정 카메라 한 대로 촬영한 재즈 합주에서 연주자의 눈맞춤과 악기 간 응답을 찾아 구도와 컷을 정합니다. 연주 속도와 원음은 그대로 유지합니다.
 
 Orca에서 전역 스킬 [ensemble-flow](https://github.com/soom-kang/ensemble-flow)와 함께 사용합니다. 전역 스킬은 모델과 작업 순서를 정하고, Ensemble Me는 스킬 27개의 사용 조건과 연출 기준, 렌더링 환경을 제공합니다.
 
-![전역 스킬과 프로젝트 지침을 읽은 C가 각 세션에 작업을 배정합니다.](architecture.ko.svg)
+**이 문서에서** · [시스템 아키텍처](#시스템-아키텍처) · [제작 가이드](#제작-가이드) · [편집 시작](#새-합주-영상-편집하기) · [Mac 준비](#새-mac에서-환경-준비하기)
+
+## 시스템 아키텍처
+
+전역 스킬은 작업 순서와 세션별 모델, Effort를 정합니다. 이 프로젝트의 [스킬 배정표](../style/SKILL_BINDINGS.md)는 역할마다 읽을 수 있는 스킬을 정합니다. C는 두 지침에 따라 전역 스킬의 `dispatch.sh`로 작업을 배정하고 영상을 로컬에서 렌더링합니다.
+
+![C가 전역 스킬과 프로젝트 배정표를 읽고 A, B, D, E에 작업을 맡깁니다. 로컬에서 렌더링하고 최대 v03까지 수정한 뒤 납품합니다. H는 요청할 때만 참여합니다.](architecture.ko.svg)
+
+[HTML](architecture.ko.html) · [SVG](architecture.ko.svg) · [PNG](architecture.ko.png) · [세션 배정표](workflow.ko.md#한-모델이-두-번-등장하는-이유)
+
+B와 D는 모두 `claude-opus-5-6`을 사용합니다. 맡은 일과 Effort는 다릅니다.
+
+| 세션 | Effort | 맡은 일 |
+|---|---|---|
+| B | `xhigh` | 이야기를 제안하고, 렌더링 전에 빠진 아이디어를 한 번 짚습니다. |
+| D | `high` | 새 세션에서 연출안을 보지 않고 확정한 편집본을 검토합니다. |
+
+이 배정은 새 Run부터 적용합니다. 기존 Run을 재개할 때는 처음 정한 Run 계약을 그대로 따릅니다.
 
 ## 제작 가이드
 
 | 문서 | 무엇을 볼 수 있나요? | 다이어그램 |
 |---|---|---|
-| [아키텍처](../style/SKILL_BINDINGS.md) | 전역 스킬과 프로젝트의 역할 | [SVG](architecture.ko.svg) · [HTML](architecture.ko.html) |
+| [아키텍처](../style/SKILL_BINDINGS.md) | 전역 스킬과 프로젝트의 역할 | [SVG](architecture.ko.svg) · [HTML](architecture.ko.html) · [PNG](architecture.ko.png) |
 | [제작 흐름](workflow.ko.md) | 모델과 Effort, 단계별 산출물, 재검수 | [SVG](workflow.ko.svg) · [HTML](workflow.ko.html) |
 | [모델과 스킬](models-and-skills.ko.md) | 각 세션이 스킬을 선택하는 기준 | [SVG](models-and-skills.ko.svg) · [HTML](models-and-skills.ko.html) |
 | [영상 연출](visual-direction.ko.md) | 구도, 컷, 색감과 자막을 고르는 사례 | [SVG](visual-direction.ko.svg) · [HTML](visual-direction.ko.html) |
