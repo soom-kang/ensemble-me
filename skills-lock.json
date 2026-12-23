@@ -15,15 +15,15 @@
       "sourceType": "github"
     },
     "ffmpeg-skill": {
-      "commit": "69925be3fd4041630b760909738442b5b3cdc516",
-      "computedHash": "cab07c40773ade916bd9814f4d256b7e49698801be187cdf283ae8b67662617d",
+      "commit": "6e452fe4f3f1d15787a02c061e4a7736bf1fa2b6",
+      "computedHash": "d08ead84f689a6c78d9f21bbe5764a6a013b2d8cfff5f181138fb86960e2abd2",
       "skillPath": "SKILL.md",
       "source": "kajisho5/ffmpeg-skill",
       "sourceType": "github"
     },
     "hyperframes": {
-      "commit": "4ce36b1c27114a2093c4e803841b95a6bf83eeb6",
-      "computedHash": "2a713415e4d938b872f5cef8737fa58e4eb1febf3660b7d83aaec9ff44ca345b",
+      "commit": "018e93a9156955fb7d081748b811a2be6ee30016",
+      "computedHash": "3c409dfae5864638aba0aadf4ab6fc4ce1556d398f7aaf9795129a19e96cd7e4",
       "skillPath": "skills/hyperframes/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
@@ -36,8 +36,8 @@
       "sourceType": "github"
     },
     "media-use": {
-      "commit": "c5637d3ddb69e96bb6b39b7c9117d4589910ab80",
-      "computedHash": "ffc14973fc6dd7277ecdef1a4f5d02d1f64bd5207ed7fe644e5f731f2b42b475",
+      "commit": "018e93a9156955fb7d081748b811a2be6ee30016",
+      "computedHash": "af0fb1947c22b937fe8a4e91ea748433deb76d964299fb2a2ba3027c89bbb237",
       "skillPath": "skills/media-use/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
