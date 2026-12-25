@@ -1,6 +1,6 @@
 [project]
 name = "ensemble-me"
-version = "2.1.0"
+version = "2.2.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "librosa",
@@ -12,4 +12,14 @@ dependencies = [
     "scenedetect",
     "scipy",
     "soundfile",
+]
+
+[project.optional-dependencies]
+audio = [
+    "demucs==4.0.1",
+    "pedalboard>=0.9.17,<0.10",
+    "torchaudio",
+]
+reference = [
+    "matchering==2.0.6",
 ]

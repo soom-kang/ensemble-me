@@ -22,7 +22,7 @@ The director writes the times and pictures of each song in one plan file, `plan.
 
 Camera shake, new colors and transitions, and comic lines or halftone dots over the whole picture are written as code in the song's `look.h`. Anything the engine lacks is added the same way. Every field is in the [workshop guide](../workshop/README.md#계획-파일) (Korean).
 
-Live picture always shows the same instant as the sound. The sound and its speed never change, and stills are used only as graphics that read as print.
+Live picture always shows the same instant as the sound. Playing speed and pitch stay the same with [the original or a mix](guide/10-mixing-mastering.md). Stills appear only as graphics that read as print.
 
 ## How does it follow the music?
 
@@ -42,7 +42,7 @@ Each shot and graphic chooses its sound with `follow`. Without a person in `foll
 ]
 ```
 
-Only moments confirmed as that person's count. If nobody can tell which guitar answered, the graphic stays still and the director can frame both players or choose the whole band. There is no separate volume for each instrument.
+Only moments confirmed as that person's count. If nobody can tell which guitar answered, the graphic stays still and the director can frame both players or choose the whole band. Graphics follow measured band energy and confirmed events. A stem estimated for mixing cannot supply an individual player’s level.
 
 Where a song has them, HEAD IN and HEAD OUT show the energy of the whole band and a SOLO shows one person's face, hands and instrument. Other songs follow their own form. How they are shown changes with the song. The director asks one question of each: **what can be seen only in this song?**
 

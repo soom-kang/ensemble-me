@@ -32,7 +32,7 @@ If F sits out the next song, leave F off that song’s list only. If C moves mid
 
 A thin edge of the sax can disappear in a cutout. A neighbor’s arm can come along with it. The director can keep both players in front of the lettering or move the type into open space.
 
-A roster can describe six people, but it can’t uncover a hidden hand or give you separate volume controls for instruments in a single mix. The work a shot takes still depends on the recording.
+Sounds overlap too. [Mixing](10-mixing-mastering.md) can estimate instrument groups. If both guitars land in one group, we still don’t know the individual levels of A and B.
 
 ---
 

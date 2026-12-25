@@ -4,7 +4,7 @@
 
 *In our fictional sextet, A sings and plays guitar. B also plays guitar.*
 
-Two cuts of the first song appear on your screen, labeled 1 and 2. One stays with A’s voice. The other splits the screen as the guitar comes in. You find out who made each cut only after you pick one.
+Two cuts of the first song appear on your screen, labeled 1 and 2. One stays with A’s voice. The other splits the screen as the guitar comes in. Both cuts use the same soundtrack. When a mix is available, you [compare X and Y separately](10-mixing-mastering.md). The coordinator reveals the directors after recording both choices and handing over the film.
 
 ## How the team divides the work
 
@@ -15,7 +15,7 @@ Two cuts of the first song appear on your screen, labeled 1 and 2. One stays wit
 | Role | Model | Effort | Job |
 |---|---|---|---|
 | Coordinator | Astra 6.3 | xhigh | Prepares the material, assembles the film and brings decisions to you |
-| Ears | Gemini 4 Neon | high | Listens to every song and writes the music map |
+| Ears | Gemini 4 Neon | high | Maps the originals, then prepares and listens to each requested mix |
 | Director | Opus 5.6 or Astra 6.3 | xhigh | Designs, renders and revises the shots |
 | Audience | A different model family from the director | high | Watches the assembled film once |
 
@@ -37,7 +37,7 @@ That completes the audience review. Later revisions focus on the songs you menti
 
 ## When you watch
 
-You supply names and instruments at the start. The coordinator sorts out who plays on each song. Then you watch **the first song, the whole film at 720p and the 1080p master**. Approving the whole film starts the final render. You decide whether the master is finished.
+You supply names and instruments at the start. The coordinator sorts out who plays on each song. Then you watch **the first song, the whole film at 720p and the 1080p master**. Approving picture and sound together starts the final render. You decide whether the master is finished.
 
 ---
 

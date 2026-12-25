@@ -35,11 +35,25 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "mastering-engineer": {
+      "commit": "f43666fb5885981e3a6bda3f40c59d3295124cea",
+      "computedHash": "61b431137adbf458a284aaf06e992fd2cb90396e57815b32d6b65529b120c099",
+      "skillPath": "skills/mastering-engineer/SKILL.md",
+      "source": "bitwize-music-studio/claude-ai-music-skills",
+      "sourceType": "github"
+    },
     "media-use": {
       "commit": "018e93a9156955fb7d081748b811a2be6ee30016",
       "computedHash": "af0fb1947c22b937fe8a4e91ea748433deb76d964299fb2a2ba3027c89bbb237",
       "skillPath": "skills/media-use/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "mix-engineer": {
+      "commit": "f43666fb5885981e3a6bda3f40c59d3295124cea",
+      "computedHash": "593f07b61a016bc5161b578fccc800dd1d3ce1a32a40723fbfafe4fc718ad298",
+      "skillPath": "skills/mix-engineer/SKILL.md",
+      "source": "bitwize-music-studio/claude-ai-music-skills",
       "sourceType": "github"
     },
     "music-to-video": {

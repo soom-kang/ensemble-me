@@ -6,7 +6,7 @@ A sings and plays guitar. Forty-two seconds into the first song, A holds the las
 
 Both A and B play guitar. Did B answer the singer, or did A play the reply while still singing? With alto sax, bass, drums and keys in the same frame, your eye tends to stay on the singer’s face. By the time you look down, the picking hand has already moved on.
 
-This nine-part guide follows that one moment. The sextet and the scene at 42 seconds are fictional.
+This ten-part guide follows that one moment. The sextet and the scene at 42 seconds are fictional.
 
 ## Where should you look?
 
@@ -14,7 +14,9 @@ Ensemble Me is a workshop for turning a rehearsal shot with one fixed camera int
 
 ## What stays untouched?
 
-The original sound and volume, the speed of the performance and the sync all stay intact. Sync means the action you see matches the sound you hear. To give the reply more impact, the director can bring a hand into close-up. Turning up the guitar or slowing down that hand would change the performance.
+The recording, playing speed and pitch stay intact. A close-up of the guitar reply at 42 seconds comes from that exact instant. When the action matches the sound, they are in sync.
+
+Choosing the original keeps the recorded level. In a new audio-enabled Run you can [compare the original and a mix](10-mixing-mastering.md) and choose the one that lets you follow both the guitar and the backing.
 
 ## When the picture leaves room for doubt
 

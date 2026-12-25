@@ -4,21 +4,19 @@
 
 [English](../README.md) · **한국어** · [Ensemble Flow 설치](#ensemble-flow-설치하기) · [Mac 준비](#mac-준비하기) · [MIT](../LICENSE)
 
-**Ensemble Me는 AI 감독이 고정 카메라로 찍은 재즈 합주를 코믹북 같은 음악 영화로 만드는 제작실입니다.** 카메라와 화면 칸, 글자, 색, 모션그래픽은 감독이 정합니다. 제작실은 떠오른 연출을 바로 시도하고, 보고, 고칠 수 있게 합니다. 원음과 연주 속도는 그대로 둡니다.
+**Ensemble Me는 AI 감독이 고정 카메라로 찍은 재즈 합주를 코믹북 같은 음악 영화로 만드는 제작실입니다.** 카메라와 화면 칸, 글자, 색, 모션그래픽은 감독이 정합니다. 제작실은 떠오른 연출을 바로 시도하고, 보고, 고칠 수 있게 합니다. 촬영 원본과 연주 속도·음정을 보존합니다. 첫 곡에서 원음과 AI 보정본을 들어 보고 화면과 소리를 따로 고를 수 있습니다.
 
-Orca에서 전역 스킬 [ensemble-flow](https://github.com/soom-kang/ensemble-flow) 2.0 이상과 함께 사용합니다.
+이 문서는 **Ensemble Me 2.2.0 후보판**과 Orca에 설치한 같은 버전의 전역 스킬 [Ensemble Flow](https://github.com/soom-kang/ensemble-flow)를 기준으로 합니다.
+
+**자세한 안내** · [제작 흐름](workflow.ko.md) · [믹싱과 마스터링](guide/10-mixing-mastering.ko.md) · [장면을 만드는 방법](visual-direction.ko.md)
 
 ## 영화는 이렇게 만들어집니다
 
-1. **듣기.** 한 모델이 모든 곡을 듣고 형식, 이끌거나 응답하는 사람, 길게 끄는 음, 웃음을 음악 지도에 적습니다.
-2. **첫 곡.** 감독이 한 곡을 완성합니다. 나머지 곡을 만들기 전에 **사용자가 먼저 봅니다.**
-3. **720p 전편.** 감독이 나머지 곡을 저마다 다르게 만듭니다. 처음 보는 관객이 결함과 가장 밋밋한 세 곳을 알려 줍니다.
-4. **사용자가 전편을 봅니다.** 의견이 있는 곡만 다시 만듭니다.
-5. **1080p 최종본.** 사용자가 승인하면 시작합니다. 승인하지 않은 내용은 렌더링하지 않습니다.
-
-이 방식으로 만드는 첫 영화에서는 두 감독이 같은 곡을 하나씩 만들고, 이름을 가린 채 보여 줍니다. 사용자가 고른 쪽이 영화를 맡습니다.
-
-**자세한 안내** · [제작 흐름](workflow.ko.md) · [장면을 만드는 방법](visual-direction.ko.md)
+1. **전곡 듣기.** ‘귀’가 모든 곡의 원음을 듣고 주선율과 반주, 서로 주고받는 순간을 음악 지도에 적습니다.
+2. **첫 곡의 영상과 소리 선택.** 감독을 정하지 않았다면 같은 소리를 쓴 익명 영상 두 편을 보고, 정했다면 한 편을 봅니다. 소리는 음량을 맞춘 원음과 보정본을 X/Y로 비교하거나 원음 유지를 확인합니다.
+3. **720p 전편 제작.** 선택한 감독이 나머지 곡을 만듭니다. 보정을 골랐다면 귀가 곡마다 믹싱하고 제작실이 전편 음량을 맞춥니다. 처음 보는 관객이 조립한 전편을 한 번 점검합니다.
+4. **전편의 화면과 소리 승인.** 의견을 주면 해당 부분을 고쳐 새 전편을 보여 줍니다. 화면과 소리를 함께 승인하면 1080p 렌더링을 시작합니다.
+5. **최종본 확인.** 제작실이 승인한 AAC를 그대로 복사하고 패킷과 재생 시점을 대조합니다. 완성 여부는 사용자가 정합니다.
 
 ### 처음 읽는 Ensemble Me
 
@@ -41,6 +39,7 @@ Orca에서 전역 스킬 [ensemble-flow](https://github.com/soom-kang/ensemble-f
 
 8. [“여기 좀 이상해요” 다음에 무슨 말을 하면 될까?](guide/08-quality.ko.md)
 9. [명단 한 장은 어떻게 영상 한 편이 될까?](guide/09-journey.ko.md)
+10. [믹싱과 마스터링으로 기타 응답과 반주를 함께 살리려면?](guide/10-mixing-mastering.ko.md)
 
 ### 프로젝트 파일
 
@@ -49,13 +48,14 @@ Orca에서 전역 스킬 [ensemble-flow](https://github.com/soom-kang/ensemble-f
 | [AGENTS.md](../AGENTS.md) | 고정 규칙 여섯 가지, 역할, 명령 |
 | [style/DIRECTION.md](../style/DIRECTION.md) | 사용자가 원하는 것을 사용자의 말로 적은 글 |
 | [workshop/](../workshop/README.md) | 렌더 엔진, 음악 지도, 인물 분리, 미리보기 명령 |
+| [workshop/AUDIO.md](../workshop/AUDIO.md) | 음향 설치, 믹스 설정, 청취와 납품 명령 |
 | [workshop/materials/](../workshop/materials/README.md) | 글자, 만화, 레트로 그래픽의 출발점 |
 | [style/REFERENCE_PLAYBOOK.md](../style/REFERENCE_PLAYBOOK.md) | 레퍼런스 영상에 관한 메모. 원할 때 읽습니다. |
 | [style/VISUAL_QA.md](../style/VISUAL_QA.md) | 처음 보는 관객을 위한 한 쪽 안내 |
 
 ## Ensemble Flow 설치하기
 
-Git과 Node.js(npm, npx 포함)를 준비한 뒤 제작을 시작하기 전에 터미널에서 아래 명령을 실행하세요. 기존 설치본이 있다면 진행 중인 Run을 모두 마치고 `~/.agents/skills/ensemble-flow/`를 먼저 백업하세요.
+이미 같은 버전의 2.2.0 후보판이 있다면 그대로 두고 아래에서 두 사본을 대조하세요. 공개 버전을 설치하려면 Git과 Node.js(npm, npx 포함)를 준비하고 제작 전에 다음 명령을 실행합니다. 기존 설치본을 교체할 때는 진행 중인 Run을 모두 마치고 `~/.agents/skills/ensemble-flow/`를 먼저 백업하세요.
 
 ```sh
 npx skills add soom-kang/ensemble-flow -g -a codex
@@ -63,9 +63,14 @@ npx skills add soom-kang/ensemble-flow -g -a codex
 
 설치 여부를 물으면 **Yes**를 선택하세요. 현재 계정의 모든 프로젝트에서 Codex로 사용할 수 있습니다. 선택 사항인 `find-skills`는 설치하지 않아도 됩니다. `npx skills list -g -a codex`를 실행해 목록에 `ensemble-flow`가 있는지 확인하세요. 업데이트와 문제 해결 방법은 [설치 가이드](https://github.com/soom-kang/ensemble-flow/blob/main/docs/setup.ko.md)에 있습니다.
 
-스킬과 이 프로젝트는 Mac에 따로 저장되며, 한쪽을 업데이트해도 다른 쪽은 바뀌지 않습니다. 새 영화를 만들려면 설치한 스킬의 `SKILL.md`와 이 프로젝트의 [workshop/README.md](../workshop/README.md)에 모두 `Ensemble format 2` 지원 표기가 있어야 합니다.
+공개 설치 명령은 배포된 버전을 가져옵니다. 스킬과 프로젝트는 따로 업데이트됩니다. [Mac 준비](#mac-준비하기)를 마친 뒤 **영상 프로젝트 루트**에서 확인하세요.
 
-영상 제작 도구는 별도로 설치합니다. [Mac 준비](#mac-준비하기)를 마친 뒤 Orca에서 새 Codex 세션을 여세요.
+```sh
+bash "$HOME/.agents/skills/ensemble-flow/scripts/dispatch.sh" --identity
+.venv/bin/python workshop/workshop.py audio --help
+```
+
+이번 후보판은 두 버전이 모두 `2.2.0`이어야 합니다. 설치한 스킬의 `SKILL.md`와 프로젝트의 [workshop/README.md](../workshop/README.md)에서 `Ensemble format 2`와 `Ensemble audio 1`을, 명령 출력에서 음향 지원 표기를 확인하세요. 명령이 없거나 표기가 다르면 새 Run을 시작하기 전에 두 사본을 맞춥니다. 이전 Run은 시작할 때의 버전으로 마칩니다.
 
 ## 영화 시작하기
 
@@ -76,9 +81,9 @@ npx skills add soom-kang/ensemble-flow -g -a codex
 $ensemble-flow 오늘 합주를 편집해줘. A가 보컬과 기타, B가 기타, GUEST가 알토 색소폰을 맡았어.
 ```
 
-평소 말하듯 적으면 됩니다. 한 사람이 여러 악기를 맡아도 되고, 여러 사람이 같은 악기를 맡아도 됩니다. 이름과 악기는 `GUEST`까지 적어 준 표기 그대로 씁니다. 곡별로 빠지거나 교대한 사람을 알고 있으면 함께 적어 주세요. 이름이나 악기가 분명하지 않거나, 어떤 곡에 누가 참여했는지 원본으로 확인되지 않을 때만 다시 묻습니다.
+평소 말하듯 적으면 됩니다. 한 사람이 여러 악기를 맡아도 되고, 여러 사람이 같은 악기를 맡아도 됩니다. 이름과 악기는 `GUEST`까지 적어 준 표기 그대로 씁니다. 곡별로 빠지거나 교대한 사람을 알고 있으면 함께 적어 주세요. 이름이나 악기, 곡별 참여자가 불분명하면 진행 담당이 해당 내용을 확인합니다.
 
-완성된 `master.mp4`와 `chapters.txt`는 `output/ensemble-flow/<run-id>/`에 저장됩니다. 자동으로 게시하지 않습니다. 이어서 작업하려면 처음 시작한 세션에 Run ID를 알려 주세요.
+완성된 `master.mp4`와 `chapters.txt`는 `output/ensemble-flow/<run-id>/`에 저장됩니다. 다시 납품할 때는 새 `rNN/` 하위 폴더에 저장합니다. 자동으로 게시하지 않습니다. 이어서 작업하려면 처음 시작한 세션에 Run ID를 알려 주세요.
 
 ## Mac 준비하기
 
@@ -95,10 +100,12 @@ macOS 26.7과 FFmpeg 9.1에서 만들고 사용했습니다. 다른 버전에서
 ```sh
 git clone https://github.com/soom-kang/ensemble-me.git
 cd ensemble-me
-uv sync --locked
+uv sync --locked --inexact
 npm --prefix remotion ci
 mkdir -p input references
 ```
+
+보정하려면 제작 전 [음향 설치와 청취 절차](../workshop/AUDIO.md)에 따라 `audio` 의존성과 Demucs 모델을 준비하세요. Studio에서 참조 비교를 할 때만 `reference`도 추가합니다. 원음만 쓸 때는 선택 의존성과 분리 가중치를 생략할 수 있습니다.
 
 아직 전역 스킬을 설치하지 않았다면 [Ensemble Flow 설치하기](#ensemble-flow-설치하기)를 따라 하세요. 제작 중에는 도구를 설치하지 않습니다.
 

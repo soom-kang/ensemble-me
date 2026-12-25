@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import subprocess as sp
+import tempfile
 import time
 from pathlib import Path
 
@@ -69,6 +70,7 @@ def film_root(folder):
 
 class Song:
     def __init__(self, folder):
+        from . import audio
         self.dir = Path(folder).resolve()
         self.root = film_root(self.dir)
         path = self.dir / "plan.json"
@@ -77,6 +79,14 @@ class Song:
         self.plan = json.loads(path.read_text())
         self.id = self.plan.get("song", self.dir.name)
         self.format, items = performance.listing(self.root)
+        self.session = audio.session(self.root)
+        if self.session is not None:
+            if self.format != 2 or self.id != self.dir.name:
+                raise SystemExit("Ensemble audio 1은 곡 ID와 같은 폴더 및 형식 2가 필요하다")
+            if "sound" in self.plan or "audio" in self.plan:
+                raise SystemExit(f"{self.id}: plan에서 소리를 재정의할 수 없다. fade는 화면에만 적용한다")
+            if self.session["selected"] is None and self.session["firstSong"] != self.id:
+                raise SystemExit("첫 곡의 영상과 소리를 고른 뒤 다른 곡을 만든다")
         self.parts = []
         for i, p in enumerate(self.plan["parts"]):
             src = PROJECT / p["file"]
@@ -148,7 +158,9 @@ class Song:
         return sorted(seen)
 
     def engine_digest(self):
-        files = sorted((HOME / "engine").glob("*.h")) + sorted((HOME / "engine").glob("*.cpp")) + [HOME / "engine" / "sound.py"]
+        files = sorted((HOME / "engine").glob("*.h")) + sorted((HOME / "engine").glob("*.cpp"))
+        if self.session is None:
+            files.append(HOME / "engine" / "sound.py")
         return digest([[p.name, file_digest(p)] for p in files], [[p.name, file_digest(p)] for p in self._look_sources()])
 
     def build(self):
@@ -234,6 +246,8 @@ class Song:
         return dest
 
     def sound_file(self):
+        if self.session is not None:
+            return self.bound_track()[0]
         fade = {"in": .036, "out": (self.plan.get("fade") or {}).get("out", .18), **(self.plan.get("sound") or {})}
         fade = {k: min(float(v), 6) for k, v in fade.items() if k in ("in", "out")}
         key = digest(fade, [[p["file"], p["firstFrame"], p["lastFrame"], big_file(p["path"])] for p in self.parts], file_digest(HOME / "engine" / "sound.py"))[:16]
@@ -245,6 +259,117 @@ class Song:
             tmp.rename(dest)
         return dest
 
+    def bound_track(self):
+        from . import audio
+        wav, track = audio.track(self.root, self.id)
+        parts = [{k: p[k] for k in ("file", "firstFrame", "lastFrame")} for p in self.parts]
+        if track["parts"] != parts or track["frames"] != self.frames:
+            raise SystemExit(f"{self.id}: 영상과 소리의 구간이 다르다")
+        if self.session["selected"] is None:
+            if self.id != self.session["firstSong"] or not track["common"]:
+                raise SystemExit("첫 곡 공통 AAC가 없다. audio compare로 먼저 동결한다")
+        elif track["common"] or track["mode"] != self.session["selected"]:
+            raise SystemExit("①에서 선택한 소리와 다르다")
+        return wav, track
+
+    def _mux(self, silent, dest, wav, track, a, b):
+        from . import delivery
+        source = Path(track["common"]) if track["common"] and (a, b) == (0, self.frames) else None
+        s0, s1 = sound.samples(a), sound.samples(b)
+        if source:
+            frozen = delivery.fingerprint(source)
+            options = delivery.COPY
+        else:
+            options = ["-af", f"atrim=start_sample={s0}:end_sample={s1},asetpts=PTS-STARTPTS",
+                       *delivery.encoder(track["mode"])]
+        sp.run([FFMPEG, "-nostdin", "-v", "error", "-n", "-i", str(silent), "-i", str(source or wav),
+                "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", *options, "-video_track_timescale", "60000",
+                "-movflags", "+faststart", str(dest)], check=True)
+        if source:
+            delivery.verify(dest, frozen, s1 - s0)
+
+    def latest(self, name, silent=False):
+        """이미 보여 준 파일은 덮어쓰지 않는다. latest는 해당 곡 폴더 안에서만 찾는다."""
+        from . import audio_io
+        out = self.dir / "renders"
+        stem = name + (".silent" if silent else "")
+        entry = self._json(out / f"{stem}.latest.json")
+        if not entry:
+            return None
+        if not re.fullmatch(r"(?:r[0-9]{2,}/)?" + re.escape(stem) + r"\.mp4", entry["file"]):
+            raise SystemExit(f"{self.id}: 잘못된 렌더 경로다")
+        path = out / entry["file"]
+        if not path.resolve().is_relative_to(self.dir) or not path.is_file() or audio_io.sha(path) != entry["sha256"]:
+            return None
+        return {**entry, "file": path}
+
+    def _render_version(self, name, size, a, b, plan, content, force, quiet, t0, audio_input):
+        from . import audio_io, delivery
+        out = self.dir / "renders"
+        out.mkdir(exist_ok=True)
+        if out.is_symlink():
+            raise SystemExit(f"{self.id}: renders 링크를 사용하지 않는다")
+        video = digest(content, size, [a, b])
+        common = key = None
+        if audio_input:
+            wav, track = audio_input
+            common = audio_io.sha(Path(track["common"])) if track["common"] else None
+            key = digest(track, common, delivery.encoder(track["mode"]))
+        value = digest(video, key)
+        old = None if force else self.latest(name, silent=True)
+        reuse = old and old["video"] == video
+        if reuse:
+            current = self.latest(name) if audio_input else old
+            if current and (not audio_input or current["render"] == value):
+                if not quiet:
+                    print(f"{self.id} {name}: 바뀐 내용이 없어 기존 파일을 쓴다 → {current['file']}")
+                return {**current, "silent": old["file"], "reused": True}
+        need = (b - a) / RATE * {1080: 20e6, 720: 6e6}.get(size, 2e6) / 8 * 2.4
+        if shutil.disk_usage(out).free < need + 3e9:
+            raise SystemExit(f"디스크가 부족하다. 약 {(need + 3e9) / 1e9:.1f}GB가 필요하다")
+        ready = time.time()
+        with tempfile.TemporaryDirectory(dir=out) as tmp:
+            silent = old["file"] if reuse else Path(tmp) / f"{name}.silent.mp4"
+            if not reuse:
+                r = sp.run([str(self.build()), str(plan), "--size", str(size), "--from", str(a), "--to", str(b),
+                            "--out", str(silent)], stderr=sp.PIPE if quiet else None, text=True)
+                if r.returncode:
+                    raise SystemExit(f"{self.id} 렌더 실패\n{r.stderr or ''}")
+                check_video(silent, size, b - a)
+            if audio_input:
+                final = Path(tmp) / f"{name}.mp4"
+                self._mux(silent, final, wav, track, a, b)
+                check_video(final, size, b - a, sound=True)
+                if self.bound_track()[1] != track or (common and common != audio_io.sha(Path(track["common"]))):
+                    raise SystemExit(f"{self.id}: 렌더 중 소리가 바뀌었다")
+            info = {"song": self.id, "content": content, "render": value, "video": video, "audio": key,
+                    "common": common, "size": size, "frames": b - a, "prepare": round(ready - t0, 1),
+                    "seconds": round(time.time() - t0, 1), "at": time.strftime("%Y-%m-%d %H:%M:%S")}
+            directory = out
+            if any((out / f"{name}{suffix}").exists() for suffix in (".mp4", ".silent.mp4", ".json")):
+                n = max((int(p.name[1:]) for p in out.glob("r*") if p.name[1:].isdigit()), default=0) + 1
+                directory = out / f"r{n:02d}"
+                directory.mkdir()
+
+            def publish(path):
+                target = directory / path.name
+                os.link(path, target)  # 이미 있는 파일을 교체하지 않는다
+                entry = {**info, "file": str(target.relative_to(out)), "sha256": audio_io.sha(target)}
+                pointer = out / f"{target.stem}.latest.json"
+                staged = Path(tmp) / pointer.name
+                staged.write_text(json.dumps(entry, ensure_ascii=False, indent=1) + "\n")
+                staged.replace(pointer)
+                return target
+
+            if not reuse:
+                silent = publish(silent)
+            final = publish(final) if audio_input else silent
+            with (directory / f"{name}.json").open("x") as note:
+                json.dump(info, note, ensure_ascii=False, indent=1)
+        if not quiet:
+            print(f"{self.id} {name}: {info['seconds']}초 → {final}")
+        return {**info, "file": final, "silent": silent, "reused": False}
+
     def render(self, size, start=None, stop=None, force=False, quiet=False, sounded=True):
         """완성 곡이면 renders/<크기>.mp4, 일부 구간이면 renders/<크기>_<시작>-<끝>.mp4를 만든다."""
         a = 0 if start is None else max(0, frame_at(start))
@@ -254,10 +379,13 @@ class Song:
         whole = (a, b) == (0, self.frames)
         span = None if whole else (a, b)
         t0 = time.time()
+        audio_input = self.bound_track() if self.session is not None and sounded else None
         plan, keys = self.resolve(size, span)
         content = self.content(keys)
         value = digest(content, size, [a, b])
         name = str(size) if whole else f"{size}_{start or 0:g}-{stop if stop is not None else self.duration:g}"
+        if self.session is not None:
+            return self._render_version(name, size, a, b, plan, content, force, quiet, t0, audio_input)
         out = self.dir / "renders"
         out.mkdir(exist_ok=True)
         final, silent, note = out / f"{name}.mp4", out / f"{name}.silent.mp4", out / f"{name}.json"

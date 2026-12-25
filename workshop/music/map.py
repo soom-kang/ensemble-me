@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ..engine import sound
+from ..engine import audio_io, sound
 from ..engine.song import CACHE, FFMPEG, PROJECT, RATE, big_file, digest, file_digest
 
 GRID = PROJECT / ".agents/skills/music-to-video/scripts/analyze-beatgrid.py"
@@ -40,7 +40,11 @@ def song_list(root):
 
 def source_key(root, song):
     """곡의 입력을 나타내는 값. Run, 원본의 경로·크기·수정시각, 순서 있는 구간이 같을 때만 같다. song은 songs.json의 항목이다."""
-    return digest(os.path.relpath(Path(root).resolve(), PROJECT), [[p["file"], *big_file(PROJECT / p["file"]), p["firstFrame"], p["lastFrame"]] for p in song["parts"]])
+    parts = [[p["file"], *big_file(PROJECT / p["file"]), p["firstFrame"], p["lastFrame"]] for p in song["parts"]]
+    if audio_io.declared(root):
+        for item in parts:
+            item.append(audio_io.content(PROJECT / item[0]))
+    return digest(os.path.relpath(Path(root).resolve(), PROJECT), parts)
 
 
 def take(root, song):
@@ -70,6 +74,22 @@ def refresh(root, song):
 def wav_for(root, song):
     parts = [{**p, "path": str(PROJECT / p["file"])} for p in song["parts"]]
     dest = CACHE / "sound" / f"raw-{song['song']}-{take(root, song)}.wav"
+    if audio_io.declared(root):
+        frames = sum(p["lastFrame"] - p["firstFrame"] for p in parts)
+        record = dest.with_suffix(".json")
+        with audio_io.exclusive(dest.with_suffix(".cache")):
+            if dest.exists() and record.exists():
+                if audio_io.read(record) == {"sourceKey": source_key(root, song), "hash": audio_io.content(dest)}:
+                    return dest
+            key = source_key(root, song)
+            with tempfile.TemporaryDirectory(dir=dest.parent) as stage:
+                tmp = Path(stage) / dest.name
+                sound.song_sound(FFMPEG, parts, {"in": 0, "out": 0}, tmp)
+                audio_io.pcm_hash(tmp, frames)
+                audio_io.require(source_key(root, song) == key, "원본이 변경됐다. 다시 측정한다")
+                tmp.replace(dest)
+                audio_io.write(record, {"sourceKey": key, "hash": audio_io.content(dest)})
+            return dest
     if not dest.exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
         tmp = dest.with_suffix(f".{os.getpid()}.wav")

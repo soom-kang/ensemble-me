@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="08-audio-title 08-audio-desc" font-family="'Helvetica Neue',Arial,sans-serif" id="d-08-audio-root">
+<title id="08-audio-title">Two choices on the first song, one approved soundtrack</title>
+<desc id="08-audio-desc">Compare two cuts with the same sound and audition the original and mix as X and Y, then approve the full film to keep its AAC in the master.</desc>
+<defs>
+<marker id="d-08-audio-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#31564e"/></marker>
+</defs>
+<rect width="1280" height="720" fill="#fff3d5"/>
+<text x="40" y="64" font-size="36" font-weight="700" fill="#103f37" text-anchor="start">Two choices on the first song, one approved soundtrack</text>
+<path d="M40 88H1240" stroke="#103f37" stroke-width="2"/>
+
+<path d="M424 240H484" fill="none" stroke="#31564e" stroke-width="3" marker-end="url(#d-08-audio-arrow)"/>
+<path d="M856 240H796" fill="none" stroke="#31564e" stroke-width="3" marker-end="url(#d-08-audio-arrow)"/>
+<path d="M640 316V396Q640 404 632 404H240Q232 404 232 412V444" fill="none" stroke="#31564e" stroke-width="3" marker-end="url(#d-08-audio-arrow)"/>
+<path d="M424 536H484" fill="none" stroke="#31564e" stroke-width="3" marker-end="url(#d-08-audio-arrow)"/>
+<path d="M792 536H852" fill="none" stroke="#31564e" stroke-width="3" marker-end="url(#d-08-audio-arrow)"/>
+
+<rect x="40" y="120" width="384" height="240" rx="8" fill="#fffbec" stroke="#103f37" stroke-width="2"/>
+<g aria-hidden="true">
+<path d="M104 148h112v76h-112Z" fill="#103f37"/>
+<path d="M112 156h96M112 216h96" stroke="#fffbec" stroke-width="6" stroke-dasharray="8 8"/>
+<path d="M112 164h96v44h-96Z" fill="#fff3d5"/>
+<text x="160" y="197" font-size="32" font-weight="700" fill="#103f37" text-anchor="middle">1</text>
+</g>
+<g aria-hidden="true">
+<path d="M248 148h112v76h-112Z" fill="#103f37"/>
+<path d="M256 156h96M256 216h96" stroke="#fffbec" stroke-width="6" stroke-dasharray="8 8"/>
+<path d="M256 164h96v44h-96Z" fill="#fff3d5"/>
+<text x="304" y="197" font-size="32" font-weight="700" fill="#103f37" text-anchor="middle">2</text>
+</g>
+<text x="232" y="268" font-size="28" font-weight="700" fill="#103f37" text-anchor="middle">Picture 1 or 2</text>
+<text x="232" y="304" font-size="21" font-weight="500" fill="#31564e" text-anchor="middle">The cuts share a soundtrack.</text>
+<text x="232" y="332" font-size="21" font-weight="500" fill="#31564e" text-anchor="middle">Which shot tells the story?</text>
+
+<rect x="856" y="120" width="384" height="240" rx="8" fill="#fffbec" stroke="#103f37" stroke-width="2"/>
+<g aria-hidden="true">
+<text x="924" y="172" font-size="28" font-weight="700" fill="#103f37" text-anchor="middle">X</text>
+<path d="M960 160v4 M968 158v8 M976 154v16 M984 158v8 M992 148v28 M1000 154v16 M1008 146v32 M1016 156v12 M1024 158v8 M1032 160v4 M1040 156v12 M1048 152v20 M1056 150v24 M1064 156v12 M1072 158v8 M1080 154v16 M1088 158v8 M1096 156v12 M1104 148v28 M1112 154v16 M1120 150v24 M1128 156v12 M1136 158v8 M1144 156v12 M1152 160v4 M1160 158v8 M1168 160v4" stroke="#103f37" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g aria-hidden="true">
+<text x="924" y="216" font-size="28" font-weight="700" fill="#103f37" text-anchor="middle">Y</text>
+<path d="M960 204v4 M968 202v8 M976 200v12 M984 202v8 M992 194v24 M1000 198v16 M1008 190v32 M1016 200v12 M1024 202v8 M1032 204v4 M1040 200v12 M1048 194v24 M1056 192v28 M1064 198v16 M1072 202v8 M1080 198v16 M1088 202v8 M1096 200v12 M1104 194v24 M1112 198v16 M1120 194v24 M1128 200v12 M1136 202v8 M1144 200v12 M1152 204v4 M1160 202v8 M1168 204v4" stroke="#103f37" stroke-width="4" stroke-linecap="round"/>
+</g>
+<text x="1048" y="268" font-size="28" font-weight="700" fill="#103f37" text-anchor="middle">Sound X or Y</text>
+<text x="1048" y="304" font-size="21" font-weight="500" fill="#31564e" text-anchor="middle">Same passage, original vs. mix.</text>
+<text x="1048" y="332" font-size="21" font-weight="500" fill="#31564e" text-anchor="middle">Matched to within 0.2 LU.</text>
+
+<rect x="488" y="164" width="304" height="152" rx="8" fill="#b5381a" stroke="#b5381a" stroke-width="2"/>
+<text x="640" y="204" font-size="20" font-weight="600" fill="#fffbec" text-anchor="middle">Example reply</text>
+<text x="640" y="252" font-size="27" font-weight="700" fill="#fffbec" text-anchor="middle">Picture 2 + sound X</text>
+<text x="640" y="292" font-size="20" font-weight="500" fill="#fffbec" text-anchor="middle">Any pairing works.</text>
+
+<rect x="40" y="448" width="384" height="176" rx="8" fill="#fffbec" stroke="#103f37" stroke-width="2"/>
+<text x="232" y="500" font-size="26" font-weight="700" fill="#103f37" text-anchor="middle">Mixing and mastering</text>
+<text x="232" y="548" font-size="21" font-weight="500" fill="#31564e" text-anchor="middle">Mix each remaining song.</text>
+<text x="232" y="580" font-size="21" font-weight="500" fill="#31564e" text-anchor="middle">Set one gain for the film.</text>
+
+<rect x="488" y="448" width="304" height="176" rx="8" fill="#103f37" stroke="#103f37" stroke-width="2"/>
+<text x="640" y="500" font-size="26" font-weight="700" fill="#fffbec" text-anchor="middle">Approve at 720p</text>
+<text x="640" y="548" font-size="21" font-weight="500" fill="#fffbec" text-anchor="middle">Check both picture</text>
+<text x="640" y="580" font-size="21" font-weight="500" fill="#fffbec" text-anchor="middle">and sound throughout.</text>
+
+<rect x="856" y="448" width="384" height="176" rx="8" fill="#fffbec" stroke="#103f37" stroke-width="2"/>
+<text x="1048" y="500" font-size="26" font-weight="700" fill="#103f37" text-anchor="middle">1080p master</text>
+<text x="1048" y="548" font-size="21" font-weight="500" fill="#31564e" text-anchor="middle">Copy the approved AAC.</text>
+<text x="1048" y="580" font-size="21" font-weight="500" fill="#31564e" text-anchor="middle">Check packets and timing.</text>
+
+<text x="40" y="684" font-size="21" font-weight="500" fill="#31564e" text-anchor="start">Original audio skips mixing and gain changes. Approve both picture and sound at 720p.</text>
+</svg>

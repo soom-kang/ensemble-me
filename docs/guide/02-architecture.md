@@ -14,7 +14,7 @@ The director opens the first song’s folder. The music map says “42 seconds, 
 
 [Full size](figures/01-overview.svg) · [HTML](figures/src/01-overview.html)
 
-The skill and this repository update separately. Before starting a new film, check that both support `Ensemble format 2`, the shared format for describing different lineups.
+The skill and this repository update separately. Before starting a new film, [check both copies](../../README.md#install-ensemble-flow) for `Ensemble format 2` for lineups and `Ensemble audio 1` for sound choices.
 
 ## Four files tell the story
 
@@ -26,6 +26,8 @@ The skill and this repository update separately. Before starting a new film, che
 | `plan.json` | What should the viewer see? |
 
 The first three files hold observations, including open questions. The last one records the director’s choices. If the shot credits the wrong player, check the evidence. If the frame just feels cramped, the director can change the plan.
+
+Sound choices live separately in `audio/session.json`. When [mixing](10-mixing-mastering.md), the ears record which phrases to adjust and why in `audio/S001/mix.json`. A clearer guitar reply leaves the candidate players on the original map intact.
 
 The workshop uses that plan to composite the picture over the footage. The preview and master use the same plan at different resolutions. A mistaken identification can survive both renders, which is why someone still has to watch.
 

@@ -26,7 +26,7 @@ The director chooses **who stays in front** (`who`) separately from **which soun
 
 ## One soundtrack and one clock
 
-However many panels you see, you hear the original recording once. Each view of the performance comes from the instant you hear. Moving a panel or changing its color leaves the playing speed alone.
+However many panels you see, the soundtrack plays once. First-song cuts share one track. The assembled film follows [your sound choice](10-mixing-mastering.md). Each view of the performance comes from the instant you hear. Moving a panel or changing its color leaves the playing speed alone.
 
 A crop can only show what the camera caught. Zooming in on F’s hands at the back of the room may soften the picture. A mic stand will still block the same fingers.
 
